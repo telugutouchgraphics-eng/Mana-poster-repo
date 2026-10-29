@@ -500,6 +500,10 @@ class VedicPanchangamEngine {
         isChandrashtamam: isChandrashtamam,
         remedyDevata: info.$8,
         favorableRating: isChandrashtamam ? 2 : (house == 1 || house == 11 || house == 6 || house == 10 ? 5 : 4),
+        houseCategory: info.$9,
+        luckyColorIndex: info.$10,
+        favorableDirectionIndex: info.$11,
+        remedyDevataIndex: info.$12,
       );
     });
   }
@@ -681,7 +685,7 @@ class VedicPanchangamEngine {
     return null;
   }
 
-  static (String, String, String, String, int, String, String, String)
+  static (String, String, String, String, int, String, String, String, int, int, int, int)
       _generateVedicRasiDetails(int rasiIndex, int house, int weekday) {
     if (house == 8) {
       return (
@@ -692,7 +696,11 @@ class VedicPanchangamEngine {
         8,
         'తెలుపు (White)',
         'ఉత్తరం (North)',
-        'శివ పంచాక్షరీ జపం లేదా హనుమాన్ చాలీసా పారాయణం శుభకరం.'
+        'శివ పంచాక్షరీ జపం లేదా హనుమాన్ చాలీసా పారాయణం శుభకరం.',
+        0, // houseCategory: Chandrashtamam
+        0, // luckyColorIndex: White
+        2, // favorableDirectionIndex: North
+        0, // remedyDevataIndex: Shiva/Hanuman
       );
     }
 
@@ -705,7 +713,11 @@ class VedicPanchangamEngine {
         (rasiIndex * 2 + 3) % 9 + 1,
         'పసుపు లేదా గోల్డ్ (Yellow/Gold)',
         'తూర్పు (East)',
-        'శ్రీ వేంకటేశ్వర స్వామి లేదా శ్రీ లక్ష్మీ దేవి ఆరాధన శ్రేయస్కరం.'
+        'శ్రీ వేంకటేశ్వర స్వామి లేదా శ్రీ లక్ష్మీ దేవి ఆరాధన శ్రేయస్కరం.',
+        1, // houseCategory: High Success
+        1, // luckyColorIndex: Yellow/Gold
+        0, // favorableDirectionIndex: East
+        1, // remedyDevataIndex: Venkateswara/Lakshmi
       );
     }
 
@@ -718,7 +730,11 @@ class VedicPanchangamEngine {
         (rasiIndex * 3 + 1) % 9 + 1,
         'ఎరుపు లేదా కాషాయం (Red/Orange)',
         'ఈశాన్యం (North-East)',
-        'శ్రీ సుబ్రహ్మణ్య స్వామి లేదా ఆంజనేయ స్వామి దర్శనం శుభకరం.'
+        'శ్రీ సుబ్రహ్మణ్య స్వామి లేదా ఆంజనేయ స్వామి దర్శనం శుభకరం.',
+        2, // houseCategory: Career / Recognition
+        2, // luckyColorIndex: Red/Orange
+        1, // favorableDirectionIndex: North-East
+        2, // remedyDevataIndex: Subrahmanya/Anjaneya
       );
     }
 
@@ -730,7 +746,11 @@ class VedicPanchangamEngine {
       (rasiIndex + weekday) % 9 + 1,
       'ఆకుపచ్చ లేదా లేత నీలం (Green/Blue)',
       'పడమర (West)',
-      'ఇష్టదేవతా దర్శనం మరియు గాయత్రీ మంత్ర జపం శాంతిని ప్రసాదిస్తాయి.'
+      'ఇష్టదేవతా దర్శనం మరియు గాయత్రీ మంత్ర జపం శాంతిని ప్రసాదిస్తాయి.',
+      3, // houseCategory: Normal/Steady
+      3, // luckyColorIndex: Green
+      3, // favorableDirectionIndex: West
+      3, // remedyDevataIndex: Navagraha/Ishta Devata
     );
   }
 }

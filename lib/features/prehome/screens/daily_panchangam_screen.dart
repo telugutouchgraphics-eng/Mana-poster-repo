@@ -11,7 +11,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:mana_poster/app/localization/app_language.dart';
 import 'package:mana_poster/features/prehome/models/vedic_panchangam_data.dart';
+import 'package:mana_poster/features/prehome/screens/panchangam_astronomical_translations.dart';
 import 'package:mana_poster/features/prehome/screens/panchangam_localization_helper.dart';
+import 'package:mana_poster/features/prehome/services/personal_horoscope_service.dart';
 import 'package:mana_poster/features/prehome/services/timezone_helper.dart';
 import 'package:mana_poster/features/prehome/services/vedic_panchangam_engine.dart';
 import 'package:mana_poster/features/prehome/widgets/app_screen_back_button.dart';
@@ -28,6 +30,8 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
     with SingleTickerProviderStateMixin, AppLanguageStateMixin {
   late TabController _tabController;
   final ScreenshotController _screenshotController = ScreenshotController();
+  UserBirthProfile? _userBirthProfile;
+  PersonalKundaliData? _userKundaliData;
 
   DateTime _selectedDate = DateTime.now();
   PanchangamLocation? _selectedLocation;
@@ -53,7 +57,11 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
   void initState() {
     super.initState();
     _tabController = TabController(length: 4, vsync: this);
+    _tabController.addListener(() {
+      if (mounted) setState(() {});
+    });
     _loadSavedData();
+    _loadSavedHoroscopeProfile();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _initLiveLocation();
       _initBackgroundAudio();
@@ -101,6 +109,22 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
     }
   }
 
+  Future<void> _loadSavedHoroscopeProfile() async {
+    try {
+      final profile = await PersonalHoroscopeService.instance.loadBirthProfile();
+      if (profile != null && mounted) {
+        final kundali = PersonalHoroscopeService.instance.calculatePersonalHoroscope(
+          profile: profile,
+          forDate: _selectedDate,
+        );
+        setState(() {
+          _userBirthProfile = profile;
+          _userKundaliData = kundali;
+        });
+      }
+    } catch (_) {}
+  }
+
   void _recalculateData() {
     if (_selectedLocation == null) return;
     _panchangam = VedicPanchangamEngine.calculatePanchangam(
@@ -109,6 +133,12 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
     );
     _allRasiPhalalu = VedicPanchangamEngine.calculateAllRasiPhalalu(_panchangam!);
     _festivals = VedicPanchangamEngine.getUpcomingFestivals(_selectedDate);
+    if (_userBirthProfile != null) {
+      _userKundaliData = PersonalHoroscopeService.instance.calculatePersonalHoroscope(
+        profile: _userBirthProfile!,
+        forDate: _selectedDate,
+      );
+    }
   }
 
   Future<void> _loadSavedData() async {
@@ -691,6 +721,353 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
     }
   }
 
+  void _promptFillHoroscope() {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          context.strings.localized(
+            telugu: 'దయచేసి ముందుగా మీ పుట్టిన తేదీ వివరాలను నమోదు చేయండి.',
+            english: 'Please enter your birth details first to share horoscope.',
+            hindi: 'कृपया कुंडली साझा करने के लिए पहले अपने जन्म विवरण दर्ज करें।',
+            tamil: 'ஜாதகத்தைப் பகிர முதலில் உங்கள் பிறந்த விவரங்களை உள்ளிடவும்.',
+            kannada: 'ಜಾತಕ ಹಂಚಿಕೊಳ್ಳಲು ದಯವಿಟ್ಟು ಮೊದಲು ನಿಮ್ಮ ಜನ್ಮ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ.',
+            malayalam: 'ജാതകം പങ്കിടുന്നതിന് ദയവായി ആദ്യം നിങ്ങളുടെ ജനന വിവരങ്ങൾ നൽകുക.',
+            marathi: 'कुंडली शेअर करण्यासाठी कृपया आधी तुमचे जन्म तपशील भरा.',
+            gujarati: 'કુંડળી શેર કરવા માટે કૃપા કરીને પહેલા તમારી જન્મ વિગતો દાખલ કરો.',
+            bengali: 'কুষ্ঠি শেয়ার করতে অনুগ্রহ করে প্রথমে আপনার জন্মের বিবরণ দিন।',
+            punjabi: 'ਕੁੰਡਲੀ ਸਾਂਝੀ ਕਰਨ ਲਈ ਕਿਰਪਾ ਕਰਕੇ ਪਹਿਲਾਂ ਆਪਣੇ ਜਨਮ ਵੇਰਵੇ ਦਰਜ ਕਰੋ।',
+            odia: 'ଜାତକ ସେୟାର କରିବା ପାଇଁ ଦୟାକରି ପ୍ରଥମେ ଆପଣଙ୍କ ଜନ୍ମ ବିବରଣୀ ପ୍ରବେଶ କରନ୍ତୁ।',
+            assamese: 'কুণ্ডলী শ্বেয়াৰ কৰিবলৈ অনুগ্ৰহ কৰি প্ৰথমে আপোনাৰ জন্মৰ বিৱৰণ প্ৰৱেশ কৰক।',
+            konkani: 'कुंडली शेअर करपाक उपकार करून पयलीं तुमची जल्माची म्हायती भरात.',
+            nepali: 'कुण्डली सेयर गर्न कृपया पहिले आफ्नो जन्म विवरण भर्नुहोस्।',
+            meitei: 'কুন্দলী শেয়র তৌনবগীদমক ইহান হান্না অদোমগী পোকপগী অকুপ্পা মরোলশিং ইবীয়ু।',
+            mizo: 'Horoscope sem turin i piancham hriattirna pe hmasa rawh.',
+            kashmiri: 'کُنڈلی شیر کَرنہٕ خٲطرٕ دؠو گوڈٕ پَنُن زَے پیٹھٕ پَتھ۔',
+            ladakhi: 'སྐར་རྩིས་བགོ་བཤའ་བྱེད་པར་སྔོན་ལ་ཁྱེད་ཀྱི་སྐྱེས་ཚེས་གནས་ཚུལ་བཅུག',
+          ),
+        ),
+        backgroundColor: const Color(0xFFF59E0B),
+      ),
+    );
+  }
+
+  Future<void> _shareJathakamWhatsApp(PersonalKundaliData kundali, UserBirthProfile? profile) async {
+    if (_isSharing) return;
+    final strings = context.strings;
+    final locLagna = PanchangamAstronomicalTranslations.getRasi(context, kundali.lagnaIndex);
+    final locRasi = PanchangamAstronomicalTranslations.getRasi(context, kundali.janmaRasiIndex);
+    final locNakshatra = PanchangamAstronomicalTranslations.getNakshatram(context, kundali.janmaNakshatraIndex);
+    final locPada = PanchangamLocalization.pada(context, kundali.nakshatraPada);
+    final locMahaDasha = PanchangamAstronomicalTranslations.getDashaLord(context, kundali.runningMahaDashaLordIndex);
+    final locAntarDasha = PanchangamAstronomicalTranslations.getDashaLord(context, kundali.runningAntarDashaLordIndex);
+    final locHighlight = PanchangamLocalization.dailyHighlight(context, kundali.dailyAuspiciousScore);
+    final locDevata = PanchangamLocalization.remedyDevata(context, kundali.remedyDevataIndex);
+    final locName = (profile?.userName.trim().isNotEmpty ?? false) ? profile!.userName.trim() : locRasi;
+
+    setState(() => _isSharing = true);
+
+    try {
+      final imageBytes = await _screenshotController.captureFromWidget(
+        _buildJathakamStatusPosterCard(kundali, profile),
+        delay: const Duration(milliseconds: 150),
+        pixelRatio: 2.5,
+      );
+
+      final tempDir = await getTemporaryDirectory();
+      final file = File('${tempDir.path}/mana_jathakam_status.png');
+      await file.writeAsBytes(imageBytes);
+
+      final shareText = strings.localized(
+        telugu: '🕉️ నా వైదిక జన్మ జాతకం & నేటి ఫలితం ($locName)\n'
+            '🌟 లగ్నం: $locLagna | రాశి: $locRasi\n'
+            '⭐ నక్షత్రం: $locNakshatra ($locPada)\n'
+            '⏳ నడుస్తున్న మహాదశ: $locMahaDasha - $locAntarDasha\n'
+            '✨ నేటి గ్రహబల సూచిక: ${kundali.dailyAuspiciousScore}% ($locHighlight)\n'
+            '🙏 ఇష్ట దైవం: $locDevata\n\n'
+            'మీ జాతకం తెలుసుకోండి: Mana Poster App',
+        english: '🕉️ My Vedic Birth Horoscope & Daily Transit ($locName)\n'
+            '🌟 Lagna: $locLagna | Rasi: $locRasi\n'
+            '⭐ Nakshatra: $locNakshatra ($locPada)\n'
+            '⏳ Running Mahadasha: $locMahaDasha - $locAntarDasha\n'
+            '✨ Daily Planetary Index: ${kundali.dailyAuspiciousScore}% ($locHighlight)\n'
+            '🙏 Recommended Deity: $locDevata\n\n'
+            'Know your horoscope: Mana Poster App',
+        hindi: '🕉️ मेरी वैदिक जन्म कुंडली और आज का राशिफल ($locName)\n'
+            '🌟 लग्न: $locLagna | राशि: $locRasi\n'
+            '⭐ नक्षत्र: $locNakshatra ($locPada)\n'
+            '⏳ वर्तमान महादशा: $locMahaDasha - $locAntarDasha\n'
+            '✨ आज का ग्रहबल सूचकांक: ${kundali.dailyAuspiciousScore}% ($locHighlight)\n'
+            '🙏 इष्ट देव: $locDevata\n\n'
+            'अपनी जन्म कुंडली जानें: Mana Poster App',
+        tamil: '🕉️ எனது வேத ஜாதகம் & இன்றைய பலன் ($locName)\n'
+            '🌟 லக்னம்: $locLagna | ராசி: $locRasi\n'
+            '⭐ நட்சத்திரம்: $locNakshatra ($locPada)\n'
+            '⏳ தற்போதைய மகாதிசை: $locMahaDasha - $locAntarDasha\n'
+            '✨ இன்றைய கிரக பலன்: ${kundali.dailyAuspiciousScore}% ($locHighlight)\n'
+            '🙏 இஷ்ட தெய்வம்: $locDevata\n\n'
+            'உங்கள் ஜாதகம் அறிய: Mana Poster App',
+        kannada: '🕉️ ನನ್ನ ವೈದಿಕ ಜನ್ಮ ಕುಂಡಲಿ & ಇಂದಿನ ಫಲ ($locName)\n'
+            '🌟 ಲಗ್ನ: $locLagna | ರಾಶಿ: $locRasi\n'
+            '⭐ ನಕ್ಷತ್ರ: $locNakshatra ($locPada)\n'
+            '⏳ ನಡೆಯುತ್ತಿರುವ ಮಹಾದಶಾ: $locMahaDasha - $locAntarDasha\n'
+            '✨ ಇಂದಿನ ಗ್ರಹಬಲ ಸೂಚ್ಯಂಕ: ${kundali.dailyAuspiciousScore}% ($locHighlight)\n'
+            '🙏 ಇಷ್ಟ ದೇವತೆ: $locDevata\n\n'
+            'ನಿಮ್ಮ ಜಾತಕ ತಿಳಿಯಿರಿ: Mana Poster App',
+        malayalam: '🕉️ എന്റെ വൈദിക ജാതകം & ഇന്നത്തെ ഫലം ($locName)\n'
+            '🌟 ലഗ്നം: $locLagna | രാശി: $locRasi\n'
+            '⭐ നക്ഷത്രം: $locNakshatra ($locPada)\n'
+            '⏳ നിലവിലെ മഹാദശ: $locMahaDasha - $locAntarDasha\n'
+            '✨ ഇന്നത്തെ ഗ്രഹബലം: ${kundali.dailyAuspiciousScore}% ($locHighlight)\n'
+            '🙏 ഇഷ്ട ദൈവം: $locDevata\n\n'
+            'നിങ്ങളുടെ ജാതകം അറിയുക: Mana Poster App',
+        marathi: '🕉️ माझी वैदिक जन्मकुंडली आणि आजचे भविष्य ($locName)\n'
+            '🌟 लग्न: $locLagna | राशी: $locRasi\n'
+            '⭐ नक्षत्र: $locNakshatra ($locPada)\n'
+            '⏳ सुरू असलेली महादशा: $locMahaDasha - $locAntarDasha\n'
+            '✨ आजचा ग्रहबल निर्देशांक: ${kundali.dailyAuspiciousScore}% ($locHighlight)\n'
+            '🙏 इष्ट देवता: $locDevata\n\n'
+            'आपली जन्मकुंडली जाणून घ्या: Mana Poster App',
+        gujarati: '🕉️ મારી વૈદિક જન્મ કુંડળી અને આજનું રાશિફળ ($locName)\n'
+            '🌟 લગ્ન: $locLagna | રાશિ: $locRasi\n'
+            '⭐ નક્ષત્ર: $locNakshatra ($locPada)\n'
+            '⏳ વર્તમાન મહાદશા: $locMahaDasha - $locAntarDasha\n'
+            '✨ આજનો ગ્રહ બળ સૂચકાંક: ${kundali.dailyAuspiciousScore}% ($locHighlight)\n'
+            '🙏 ઈષ્ટ દેવ: $locDevata\n\n'
+            'તમારી કુંડળી જાણો: Mana Poster App',
+        bengali: '🕉️ আমার বৈদিক জন্ম কুণ্ডলী ও আজকের রাশিফল ($locName)\n'
+            '🌟 লগ্ন: $locLagna | রাশি: $locRasi\n'
+            '⭐ নক্ষত্র: $locNakshatra ($locPada)\n'
+            '⏳ বর্তমান মহাদশা: $locMahaDasha - $locAntarDasha\n'
+            '✨ আজকের গ্রহ বল সূচক: ${kundali.dailyAuspiciousScore}% ($locHighlight)\n'
+            '🙏 ইষ্ট দেবতা: $locDevata\n\n'
+            'আপনার কুষ্ঠি জানুন: Mana Poster App',
+        punjabi: '🕉️ ਮੇਰੀ ਵੈਦਿਕ ਜਨਮ ਕੁੰਡਲੀ ਅਤੇ ਅੱਜ ਦਾ ਰਾਸ਼ੀਫਲ ($locName)\n'
+            '🌟 ਲਗਨ: $locLagna | ਰਾਸ਼ੀ: $locRasi\n'
+            '⭐ ਨਕਸ਼ਤਰ: $locNakshatra ($locPada)\n'
+            '⏳ ਚੱਲ ਰਹੀ ਮਹਾਦਸ਼ਾ: $locMahaDasha - $locAntarDasha\n'
+            '✨ ਅੱਜ ਦਾ ਗ੍ਰਹਿ ਬਲ: ${kundali.dailyAuspiciousScore}% ($locHighlight)\n'
+            '🙏 ਇਸ਼ਟ ਦੇਵਤਾ: $locDevata\n\n'
+            'ਆਪਣੀ ਕੁੰਡਲੀ ਜਾਣੋ: Mana Poster App',
+        odia: '🕉️ ମୋର ବୈଦିକ ଜନ୍ମ କୁଣ୍ଡଳୀ ଓ ଆଜିର ରାଶିଫଳ ($locName)\n'
+            '🌟 ଲଗ୍ନ: $locLagna | ରାଶି: $locRasi\n'
+            '⭐ ନକ୍ଷତ୍ର: $locNakshatra ($locPada)\n'
+            '⏳ ଚାଲୁଥିବା ମହାଦଶା: $locMahaDasha - $locAntarDasha\n'
+            '✨ ଆଜିର ଗ୍ରହବଳ ସୂଚକାଙ୍କ: ${kundali.dailyAuspiciousScore}% ($locHighlight)\n'
+            '🙏 ଇଷ୍ଟ ଦେବତା: $locDevata\n\n'
+            'ଆପଣଙ୍କ ଜାତକ ଜାଣନ୍ତୁ: Mana Poster App',
+        assamese: '🕉️ মোৰ বৈদিক জন্ম কুণ্ডলী আৰু আজিৰ ৰাশিফল ($locName)\n'
+            '🌟 লগ্ন: $locLagna | ৰাশি: $locRasi\n'
+            '⭐ নক্ষত্ৰ: $locNakshatra ($locPada)\n'
+            '⏳ বৰ্তমানৰ মহাদশা: $locMahaDasha - $locAntarDasha\n'
+            '✨ আজিৰ গ্ৰহবল সূচক: ${kundali.dailyAuspiciousScore}% ($locHighlight)\n'
+            '🙏 ইষ্ট দেৱতা: $locDevata\n\n'
+            'আপোনাৰ জন্ম কুণ্ডলী জানক: Mana Poster App',
+        konkani: '🕉️ म्हजी वैदीक जल्मकुंडली आनी आयचें भविष्य ($locName)\n'
+            '🌟 लग्न: $locLagna | राशी: $locRasi\n'
+            '⭐ नक्षत्र: $locNakshatra ($locPada)\n'
+            '⏳ सद्याची महादशा: $locMahaDasha - $locAntarDasha\n'
+            '✨ आयचो ग्रहबळ निर्देशांक: ${kundali.dailyAuspiciousScore}% ($locHighlight)\n'
+            '🙏 ईश्ट देवता: $locDevata\n\n'
+            'तुमची कुंडली जाणून घेयात: Mana Poster App',
+        nepali: '🕉️ मेरो वैदिक जन्म कुण्डली र आजको राशिफल ($locName)\n'
+            '🌟 लग्न: $locLagna | राशि: $locRasi\n'
+            '⭐ नक्षत्र: $locNakshatra ($locPada)\n'
+            '⏳ वर्तमान महादशा: $locMahaDasha - $locAntarDasha\n'
+            '✨ आजको ग्रहबल सूचकांक: ${kundali.dailyAuspiciousScore}% ($locHighlight)\n'
+            '🙏 इष्ट देव: $locDevata\n\n'
+            'आफ्नो कुण्डली जान्नुहोस्: Mana Poster App',
+        meitei: '🕉️ ঐগী বৈদিক পোকপগী কুন্দলী অমসুং ঙসিগী ফল ($locName)\n'
+            '🌟 লগ্ন: $locLagna | রাসি: $locRasi\n'
+            '⭐ থৌগল: $locNakshatra ($locPada)\n'
+            '⏳ হৌজিক চত্থরিবা মহাদসা: $locMahaDasha - $locAntarDasha\n'
+            '✨ ঙসিগী গ্রহগী শক্তি: ${kundali.dailyAuspiciousScore}% ($locHighlight)\n'
+            '🙏 লাইনিংবা লাই: $locDevata\n\n'
+            'অদোমগী কুন্দলী খঙবীয়ু: Mana Poster App',
+        mizo: '🕉️ Ka Vedic Piancham Kundali leh Vawiin Thilthleng ($locName)\n'
+            '🌟 Lagna: $locLagna | Rasi: $locRasi\n'
+            '⭐ Nakshatra: $locNakshatra ($locPada)\n'
+            '⏳ Mahadasha: $locMahaDasha - $locAntarDasha\n'
+            '✨ Planetary Index: ${kundali.dailyAuspiciousScore}% ($locHighlight)\n'
+            '🙏 Pathian biak tur: $locDevata\n\n'
+            'I horoscope hre rawh: Mana Poster App',
+        kashmiri: '🕉️ مےٲنسی وےٚدِک زَنم کُنڈلی تہٕ اَزُک پھل ($locName)\n'
+            '🌟 لَگن: $locLagna | راشِ: $locRasi\n'
+            '⭐ نَکشَتر: $locNakshatra ($locPada)\n'
+            '⏳ مَہادَشا: $locMahaDasha - $locAntarDasha\n'
+            '✨ سِتارَن ہُنٛد اَزُک زوٗر: ${kundali.dailyAuspiciousScore}% ($locHighlight)\n'
+            '🙏 دؠووتَہ: $locDevata\n\n'
+            'پَنُن جَنٛم کُنڈلی زٲنِو: Mana Poster App',
+        ladakhi: '🕉️ ངའི་སྐར་རྩིས་ལོ་ཐོ་དང་དེ་རིང་གི་ལྟས ($locName)\n'
+            '🌟 ལགྣ: $locLagna | རཱཤི: $locRasi\n'
+            '⭐ སྐར་མ: $locNakshatra ($locPada)\n'
+            '⏳ དུས་སྐོར: $locMahaDasha - $locAntarDasha\n'
+            '✨ གཟའ་སྐར་སྟོབས: ${kundali.dailyAuspiciousScore}% ($locHighlight)\n'
+            '🙏 ཡི་དམ: $locDevata\n\n'
+            'ཁྱེད་རང་གི་ཚེ་རབས་ཤེས་པར་མཛོད: Mana Poster App',
+      );
+
+      await SharePlus.instance.share(
+        ShareParams(
+          text: shareText,
+          files: [XFile(file.path)],
+        ),
+      );
+    } catch (e) {
+      debugPrint('Error sharing Jathakam poster: $e');
+    } finally {
+      if (mounted) setState(() => _isSharing = false);
+    }
+  }
+
+  Future<void> _shareRasiPhalamWhatsApp() async {
+    if (_isSharing || _allRasiPhalalu.isEmpty) return;
+    final rasi = _allRasiPhalalu[_selectedRasiIndex];
+    final strings = context.strings;
+    final locRasiName = PanchangamAstronomicalTranslations.getRasi(context, rasi.rasiIndex);
+    final locOverview = PanchangamLocalization.generalOverview(context, rasi.houseCategory);
+    final locCareer = PanchangamLocalization.careerWork(context, rasi.houseCategory);
+    final locLuckyColor = PanchangamLocalization.luckyColor(context, rasi.luckyColorIndex);
+    final locLuckyDirection = PanchangamLocalization.favorableDirection(context, rasi.favorableDirectionIndex);
+    final locDevata = PanchangamLocalization.remedyDevata(context, rasi.remedyDevataIndex);
+
+    setState(() => _isSharing = true);
+
+    try {
+      final imageBytes = await _screenshotController.captureFromWidget(
+        _buildRasiPhalamStatusPosterCard(rasi),
+        delay: const Duration(milliseconds: 150),
+        pixelRatio: 2.5,
+      );
+
+      final tempDir = await getTemporaryDirectory();
+      final file = File('${tempDir.path}/mana_rasiphalam_status.png');
+      await file.writeAsBytes(imageBytes);
+
+      final shareText = strings.localized(
+        telugu: '✨ నేటి రాశి ఫలాలు: ${rasi.symbol} $locRasiName\n'
+            '📜 గోచారం: $locOverview\n'
+            '💼 కెరీర్ & ఉద్యోగం: $locCareer\n'
+            '🎨 అదృష్ట రంగు: $locLuckyColor | 🧭 దిశ: $locLuckyDirection\n'
+            '🪔 ఇష్ట దైవారాధన: $locDevata\n\n'
+            'డౌన్‌లోడ్ చేయండి: Mana Poster App',
+        english: '✨ Daily Horoscope: ${rasi.symbol} $locRasiName\n'
+            '📜 Overview: $locOverview\n'
+            '💼 Career & Work: $locCareer\n'
+            '🎨 Lucky Color: $locLuckyColor | 🧭 Direction: $locLuckyDirection\n'
+            '🪔 Daily Prayer: $locDevata\n\n'
+            'Download: Mana Poster App',
+        hindi: '✨ आज का राशिफल: ${rasi.symbol} $locRasiName\n'
+            '📜 फलादेश: $locOverview\n'
+            '💼 करियर और कार्य: $locCareer\n'
+            '🎨 शुभ रंग: $locLuckyColor | 🧭 दिशा: $locLuckyDirection\n'
+            '🪔 इष्ट देव पूजा: $locDevata\n\n'
+            'डाउनलोड करें: Mana Poster App',
+        tamil: '✨ இன்றைய ராசி பலன்: ${rasi.symbol} $locRasiName\n'
+            '📜 பொதுப் பலன்: $locOverview\n'
+            '💼 தொழில் & பணி: $locCareer\n'
+            '🎨 அதிர்ஷ்ட நிறம்: $locLuckyColor | 🧭 திசை: $locLuckyDirection\n'
+            '🪔 வழிபட வேண்டிய தெய்வம்: $locDevata\n\n'
+            'பதிவிறக்கம் செய்யுங்கள்: Mana Poster App',
+        kannada: '✨ ಇಂದಿನ ರಾಶಿ ಫಲ: ${rasi.symbol} $locRasiName\n'
+            '📜 ಸಾಮಾನ್ಯ ಫಲ: $locOverview\n'
+            '💼 ವೃತ್ತಿ ಮತ್ತು ಕೆಲಸ: $locCareer\n'
+            '🎨 ಅದೃಷ್ಟ ಬಣ್ಣ: $locLuckyColor | 🧭 ದಿಕ್ಕು: $locLuckyDirection\n'
+            '🪔 ನಿತ್ಯ ಪ್ರಾರ್ಥನೆ: $locDevata\n\n'
+            'ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ: Mana Poster App',
+        malayalam: '✨ ഇന്നത്തെ രാശിഫലം: ${rasi.symbol} $locRasiName\n'
+            '📜 പൊതുഫലം: $locOverview\n'
+            '💼 കരിയർ & ജോലി: $locCareer\n'
+            '🎨 ഭാഗ്യനിറം: $locLuckyColor | 🧭 ദിശ: $locLuckyDirection\n'
+            '🪔 പ്രാർത്ഥന: $locDevata\n\n'
+            'ഡൗൺലോഡ് ചെയ്യുക: Mana Poster App',
+        marathi: '✨ आजचे राशीभविष्य: ${rasi.symbol} $locRasiName\n'
+            '📜 सर्वसाधारण फळ: $locOverview\n'
+            '💼 करिअर आणि काम: $locCareer\n'
+            '🎨 भाग्यवान रंग: $locLuckyColor | 🧭 दिशा: $locLuckyDirection\n'
+            '🪔 इष्ट देव प्रार्थना: $locDevata\n\n'
+            'डाउनलोड करा: Mana Poster App',
+        gujarati: '✨ આજનું રાશિફળ: ${rasi.symbol} $locRasiName\n'
+            '📜 રાશિફળ: $locOverview\n'
+            '💼 કારકિર્દી અને કામ: $locCareer\n'
+            '🎨 શુભ રંગ: $locLuckyColor | 🧭 દિશા: $locLuckyDirection\n'
+            '🪔 ઈષ્ટ દેવ પૂજા: $locDevata\n\n'
+            'ડાઉનલોડ કરો: Mana Poster App',
+        bengali: '✨ আজকের রাশিফল: ${rasi.symbol} $locRasiName\n'
+            '📜 বিবরণ: $locOverview\n'
+            '💼 কর্মজীবন ও কাজ: $locCareer\n'
+            '🎨 শুভ রঙ: $locLuckyColor | 🧭 দিক: $locLuckyDirection\n'
+            '🪔 প্রার্থনা: $locDevata\n\n'
+            'ডাউনলোড করুন: Mana Poster App',
+        punjabi: '✨ ਅੱਜ ਦਾ ਰਾਸ਼ੀਫਲ: ${rasi.symbol} $locRasiName\n'
+            '📜 ਫਲਾਦੇਸ਼: $locOverview\n'
+            '💼 ਕੈਰੀਅਰ ਅਤੇ ਕੰਮ: $locCareer\n'
+            '🎨 ਖੁਸ਼ਕਿਸਮਤ ਰੰਗ: $locLuckyColor | 🧭 ਦਿਸ਼ਾ: $locLuckyDirection\n'
+            '🪔 ਰੋਜ਼ਾਨਾ ਪ੍ਰਾਰਥਨਾ: $locDevata\n\n'
+            'ਡਾਊਨਲੋਡ ਕਰੋ: Mana Poster App',
+        odia: '✨ ଆଜିର ରାଶିଫଳ: ${rasi.symbol} $locRasiName\n'
+            '📜 ସାଧାରଣ ଫଳ: $locOverview\n'
+            '💼 କ୍ୟାରିୟର ଓ କାର୍ଯ୍ୟ: $locCareer\n'
+            '🎨 ଶୁଭ ରଙ୍ଗ: $locLuckyColor | 🧭 ଦିଗ: $locLuckyDirection\n'
+            '🪔 ଇଷ୍ଟ ଦେବ ପ୍ରାର୍ଥନା: $locDevata\n\n'
+            'ଡାଉନଲୋଡ୍ କରନ୍ତୁ: Mana Poster App',
+        assamese: '✨ আজিৰ ৰাশিফল: ${rasi.symbol} $locRasiName\n'
+            '📜 ফলাফল: $locOverview\n'
+            '💼 কেৰিয়াৰ আৰু কাম: $locCareer\n'
+            '🎨 শুভ ৰং: $locLuckyColor | 🧭 দিশ: $locLuckyDirection\n'
+            '🪔 দৈনিক প্ৰাৰ্থনা: $locDevata\n\n'
+            'ডাউনলোড কৰক: Mana Poster App',
+        konkani: '✨ आयचें राशीभविष्य: ${rasi.symbol} $locRasiName\n'
+            '📜 फळादेश: $locOverview\n'
+            '💼 करिअर आनी काम: $locCareer\n'
+            '🎨 भाग्यवान रंग: $locLuckyColor | 🧭 दिशा: $locLuckyDirection\n'
+            '🪔 नित्य प्रार्थना: $locDevata\n\n'
+            'डाऊनलोड करात: Mana Poster App',
+        nepali: '✨ आजको राशिफल: ${rasi.symbol} $locRasiName\n'
+            '📜 फलादेश: $locOverview\n'
+            '💼 करियर र कार्य: $locCareer\n'
+            '🎨 शुभ रंग: $locLuckyColor | 🧭 दिशा: $locLuckyDirection\n'
+            '🪔 नित्य प्रार्थना: $locDevata\n\n'
+            'डाउनलोड गर्नुहोस्: Mana Poster App',
+        meitei: '✨ ঙসিগী রাশিফল: ${rasi.symbol} $locRasiName\n'
+            '📜 ফল: $locOverview\n'
+            '💼 থবক অমসুং ক্যেরিয়র: $locCareer\n'
+            '🎨 লাইবক ফবা মচু: $locLuckyColor | 🧭 নাকল: $locLuckyDirection\n'
+            '🪔 লোয়শিনবা লাইনিং: $locDevata\n\n'
+            'ডাউনলোড তৌবীয়ু: Mana Poster App',
+        mizo: '✨ Vawiin Horoscope: ${rasi.symbol} $locRasiName\n'
+            '📜 Thilthleng tur: $locOverview\n'
+            '💼 Hna & Eizawnna: $locCareer\n'
+            '🎨 Vanneihna rawng: $locLuckyColor | 🧭 Hmun: $locLuckyDirection\n'
+            '🪔 Tawngtai: $locDevata\n\n'
+            'Download rawh: Mana Poster App',
+        kashmiri: '✨ اَزُک راشِ پھل: ${rasi.symbol} $locRasiName\n'
+            '📜 حالات: $locOverview\n'
+            '💼 روزگار تہٕ کٲم: $locCareer\n'
+            '🎨 جان رَنٛگ: $locLuckyColor | 🧭 دِشا: $locLuckyDirection\n'
+            '🪔 دُعا: $locDevata\n\n'
+            'ڈاوٗنلوڈ کٔرِو: Mana Poster App',
+        ladakhi: '✨ དེ་རིང་གི་སྐར་རྩིས: ${rasi.symbol} $locRasiName\n'
+            '📜 གནས་བབས: $locOverview\n'
+            '💼 ལས་ཀ: $locCareer\n'
+            '🎨 བཀྲ་ཤིས་པའི་ཚོན: $locLuckyColor | 🧭 ཕྱོགས: $locLuckyDirection\n'
+            '🪔 སྨོན་ལམ: $locDevata\n\n'
+            'ཕབ་ལེན་མཛོད: Mana Poster App',
+      );
+
+      await SharePlus.instance.share(
+        ShareParams(
+          text: shareText,
+          files: [XFile(file.path)],
+        ),
+      );
+    } catch (e) {
+      debugPrint('Error sharing Rasi Phalam poster: $e');
+    } finally {
+      if (mounted) setState(() => _isSharing = false);
+    }
+  }
+
+
   @override
   Widget build(BuildContext context) {
     final now = DateTime.now();
@@ -957,7 +1334,19 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
                 _buildPanchangamTab(),
                 PersonalHoroscopeViewWidget(
                   targetDate: _selectedDate,
-                  onProfileUpdated: () => setState(() {}),
+                  onProfileUpdated: () {
+                    _loadSavedHoroscopeProfile();
+                    setState(() {});
+                  },
+                  onDataCalculated: (profile, data) {
+                    setState(() {
+                      _userBirthProfile = profile;
+                      _userKundaliData = data;
+                    });
+                  },
+                  onShareRequested: (kundali, profile) {
+                    _shareJathakamWhatsApp(kundali, profile);
+                  },
                 ),
                 _buildRasiPhalaluTab(),
                 _buildFestivalsTab(),
@@ -1263,7 +1652,7 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
                         Text(r.symbol, style: const TextStyle(fontSize: 22)),
                         const SizedBox(height: 2),
                         Text(
-                          r.rasiTelugu,
+                          PanchangamAstronomicalTranslations.getRasi(context, r.rasiIndex),
                           style: TextStyle(
                             color: isSelected ? Colors.black : Colors.white,
                             fontSize: 12,
@@ -1361,7 +1750,7 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              PanchangamLocalization.rasiTitle(context, rasi.rasiTelugu, rasi.rasiEnglish),
+                              PanchangamLocalization.rasiTitle(context, rasi.rasiIndex),
                               style: const TextStyle(color: Color(0xFFF59E0B), fontSize: 18, fontWeight: FontWeight.bold),
                             ),
                             Text(
@@ -1410,10 +1799,10 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
                 const SizedBox(height: 10),
 
                 // 4 Prediction Categories
-                _buildPredictionSection(PanchangamLocalization.generalOverviewSection(context), rasi.generalOverview),
-                _buildPredictionSection(PanchangamLocalization.careerSection(context), rasi.careerWork),
-                _buildPredictionSection(PanchangamLocalization.wealthSection(context), rasi.wealthFinance),
-                _buildPredictionSection(PanchangamLocalization.familySection(context), rasi.healthFamily),
+                _buildPredictionSection(PanchangamLocalization.generalOverviewSection(context), PanchangamLocalization.generalOverview(context, rasi.houseCategory)),
+                _buildPredictionSection(PanchangamLocalization.careerSection(context), PanchangamLocalization.careerWork(context, rasi.houseCategory)),
+                _buildPredictionSection(PanchangamLocalization.wealthSection(context), PanchangamLocalization.wealthFinance(context, rasi.houseCategory)),
+                _buildPredictionSection(PanchangamLocalization.familySection(context), PanchangamLocalization.healthFamily(context, rasi.houseCategory)),
 
                 const SizedBox(height: 14),
                 const Divider(color: Color(0xFF334155)),
@@ -1425,8 +1814,8 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
                   runSpacing: 10,
                   children: [
                     _buildBadge(PanchangamLocalization.luckyNumber(context), '${rasi.luckyNumber}'),
-                    _buildBadge(PanchangamLocalization.luckyColor(context), rasi.luckyColor),
-                    _buildBadge(PanchangamLocalization.favorableDirection(context), rasi.favorableDirection),
+                    _buildBadge(PanchangamLocalization.luckyColor(context), PanchangamLocalization.luckyColor(context, rasi.luckyColorIndex)),
+                    _buildBadge(PanchangamLocalization.favorableDirection(context), PanchangamLocalization.favorableDirection(context, rasi.favorableDirectionIndex)),
                   ],
                 ),
 
@@ -1447,7 +1836,7 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
                       const Text('🪔 ', style: TextStyle(fontSize: 16)),
                       Expanded(
                         child: Text(
-                          '${PanchangamLocalization.dailyPrayer(context)}: ${rasi.remedyDevata}',
+                          '${PanchangamLocalization.dailyPrayer(context)}: ${PanchangamLocalization.remedyDevata(context, rasi.remedyDevataIndex)}',
                           style: const TextStyle(color: Color(0xFFFDE68A), fontSize: 13, height: 1.3),
                         ),
                       ),
@@ -1540,6 +1929,27 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
 
   // --- STICKY BOTTOM SHARE BAR ---
   Widget _buildBottomShareBar() {
+    final activeTab = _tabController.index;
+    final String shareLabel;
+    final VoidCallback shareAction;
+
+    if (activeTab == 1) {
+      shareLabel = PanchangamLocalization.jathakamShareButton(context);
+      shareAction = () {
+        if (_userKundaliData != null) {
+          _shareJathakamWhatsApp(_userKundaliData!, _userBirthProfile);
+        } else {
+          _promptFillHoroscope();
+        }
+      };
+    } else if (activeTab == 2) {
+      shareLabel = PanchangamLocalization.rasiPhalamShareButton(context);
+      shareAction = _shareRasiPhalamWhatsApp;
+    } else {
+      shareLabel = PanchangamLocalization.panchangamShareButton(context);
+      shareAction = _shareWhatsAppStatusPoster;
+    }
+
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
       decoration: const BoxDecoration(
@@ -1549,7 +1959,7 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
       child: SafeArea(
         top: false,
         child: ElevatedButton.icon(
-          onPressed: _shareWhatsAppStatusPoster,
+          onPressed: shareAction,
           style: ElevatedButton.styleFrom(
             backgroundColor: const Color(0xFF10B981),
             foregroundColor: Colors.white,
@@ -1561,26 +1971,7 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
               ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
               : const Icon(Icons.share, size: 20),
           label: Text(
-            context.strings.localized(
-              telugu: '📲 వాట్సాప్ స్టేటస్ పోస్టర్ చేయండి (1-Click Share)',
-              english: 'Share WhatsApp Status Poster',
-              hindi: 'व्हाट्सएप स्टेटस पोस्टर शेयर करें',
-              tamil: 'வாட்ஸ்அப் ஸ்டேட்டஸ் போஸ்டர் பகிரவும்',
-              kannada: 'ವಾಟ್ಸಾಪ್ ಸ್ಟೇಟಸ್ ಪೋಸ್ಟರ್ ಹಂಚಿಕೊಳ್ಳಿ',
-              malayalam: 'വാട്ട്സ്ആപ്പ് സ്റ്റാറ്റസ് പോസ്റ്റർ പങ്കിടുക',
-              marathi: 'व्हॉट्सॲप स्टेटस पोस्टर शेअर करा',
-              gujarati: 'વોટ્સએપ સ્ટેટસ પોસ્ટર શેર કરો',
-              bengali: 'হোয়াটসঅ্যাপ স্ট্যাটাস পোস্টার শেয়ার করুন',
-              punjabi: 'ਵ੍ਹਟਸਐਪ ਸਟੇਟਸ ਪੋਸਟਰ ਸਾਂਝਾ ਕਰੋ',
-              odia: 'ହ୍ୱାଟ୍ସଆପ୍ ଷ୍ଟାଟସ୍ ପୋଷ୍ଟର ସେୟାର କରନ୍ତୁ',
-              assamese: 'হোৱাটছএপ ষ্টেটাছ পষ্টাৰ শ্বেয়াৰ কৰক',
-              konkani: 'व्हॉट्सॲप स्टेटस पोस्टर शेअर करा',
-              nepali: 'ह्वाट्सएप स्टेटस पोस्टर सेयर गर्नुहोस्',
-              meitei: 'ৱাটসএপ স্তেতস পোস্তর শেয়র তৌবীয়ু',
-              mizo: 'WhatsApp Status Poster sem rawh',
-              kashmiri: 'واٹس ایپ سٹیٹس پوسٹر شیر کٔرو',
-              ladakhi: 'ཝ་ཊས་ཨེབ་གནས་བབས་པར་བྱང་བགོ་བཤའ་བྱེད',
-            ),
+            shareLabel,
             style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
           ),
         ),
@@ -1658,23 +2049,263 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '${rasi.symbol} ${PanchangamLocalization.rasiDailyHoroscope(context, rasi.rasiTelugu)}',
+                  '${rasi.symbol} ${PanchangamLocalization.rasiDailyHoroscope(context, rasi.rasiIndex)}',
                   style: const TextStyle(color: Color(0xFFF59E0B), fontSize: 14, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  rasi.generalOverview,
+                  PanchangamLocalization.generalOverview(context, rasi.houseCategory),
                   style: const TextStyle(color: Colors.white, fontSize: 11.5),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  '${PanchangamLocalization.luckyNumber(context)}: ${rasi.luckyNumber}  |  ${PanchangamLocalization.luckyColor(context)}: ${rasi.luckyColor}',
+                  '${PanchangamLocalization.luckyNumber(context)}: ${rasi.luckyNumber}  |  ${PanchangamLocalization.luckyColor(context)}: ${PanchangamLocalization.luckyColor(context, rasi.luckyColorIndex)}',
                   style: const TextStyle(color: Color(0xFFFDE68A), fontSize: 11, fontWeight: FontWeight.bold),
                 ),
               ],
             ),
+          ),
+          const SizedBox(height: 16),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Image.asset('assets/images/app_logo.png', width: 22, height: 22, errorBuilder: (ctx, err, stack) => const Icon(Icons.stars, color: Color(0xFFF59E0B), size: 20)),
+              const SizedBox(width: 8),
+              Text(
+                PanchangamLocalization.posterFooter(context),
+                style: const TextStyle(color: Color(0xFF94A3B8), fontSize: 11, fontWeight: FontWeight.bold),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+
+  // --- OFF-SCREEN JATHAKAM STATUS POSTER COMPOSITOR ---
+  Widget _buildJathakamStatusPosterCard(PersonalKundaliData kundali, UserBirthProfile? profile) {
+    final locLagna = PanchangamAstronomicalTranslations.getRasi(context, kundali.lagnaIndex);
+    final locRasi = PanchangamAstronomicalTranslations.getRasi(context, kundali.janmaRasiIndex);
+    final locNakshatra = PanchangamAstronomicalTranslations.getNakshatram(context, kundali.janmaNakshatraIndex);
+    final locPada = PanchangamLocalization.pada(context, kundali.nakshatraPada);
+    final locMaha = PanchangamAstronomicalTranslations.getDashaLord(context, kundali.runningMahaDashaLordIndex);
+    final locAntar = PanchangamAstronomicalTranslations.getDashaLord(context, kundali.runningAntarDashaLordIndex);
+    final locHighlight = PanchangamLocalization.dailyHighlight(context, kundali.dailyAuspiciousScore);
+    final locCareer = PanchangamLocalization.careerWork(context, kundali.isChandrashtamam ? 0 : (kundali.dailyAuspiciousScore >= 70 ? 1 : 2));
+    final locWealth = PanchangamLocalization.wealthFinance(context, kundali.isChandrashtamam ? 0 : (kundali.dailyAuspiciousScore >= 70 ? 1 : 2));
+    final locDevata = PanchangamLocalization.remedyDevata(context, kundali.remedyDevataIndex);
+    final locName = (profile?.userName.trim().isNotEmpty ?? false) ? profile!.userName.trim() : locRasi;
+
+    return Container(
+      width: 420,
+      padding: const EdgeInsets.all(24),
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          colors: [Color(0xFF0F172A), Color(0xFF1E1B4B)],
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+        ),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          const Text('🕉️ 卐 🕉️', style: TextStyle(fontSize: 26)),
+          const SizedBox(height: 6),
+          Text(
+            PanchangamLocalization.jathakamPosterTitle(context),
+            style: const TextStyle(color: Color(0xFFF59E0B), fontSize: 20, fontWeight: FontWeight.bold),
+          ),
+          Text(
+            locName,
+            style: const TextStyle(color: Color(0xFFCBD5E1), fontSize: 13, fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: Colors.black.withValues(alpha: 0.3),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: const Color(0xFFF59E0B).withValues(alpha: 0.4)),
+            ),
+            child: Column(
+              children: [
+                _buildPosterRow(PanchangamLocalization.lagnaLabel(context), locLagna),
+                _buildPosterRow(PanchangamLocalization.rasiLabel(context), locRasi),
+                _buildPosterRow(PanchangamLocalization.nakshatram(context), '$locNakshatra ($locPada)'),
+                _buildPosterRow(
+                  context.strings.localized(
+                    telugu: 'నడుస్తున్న దశ',
+                    english: 'Running Dasha',
+                    hindi: 'वर्तमान दशा',
+                    tamil: 'தசா காலம்',
+                    kannada: 'ನಡೆಯುತ್ತಿರುವ ದಶಾ',
+                    malayalam: 'ദശാകാലം',
+                    marathi: 'सध्याची दशा',
+                    gujarati: 'વર્તમાન દશા',
+                    bengali: 'বর্তমান দশা',
+                    punjabi: 'ਚੱਲ ਰਹੀ ਦਸ਼ਾ',
+                    odia: 'ଚାଲୁଥିବା ଦଶା',
+                    assamese: 'বৰ্তমানৰ দশা',
+                    konkani: 'सद्याची दशा',
+                    nepali: 'वर्तमान दशा',
+                    meitei: 'মহাদসা',
+                    mizo: 'Mahadasha',
+                    kashmiri: 'مَہادَشا',
+                    ladakhi: 'དུས་སྐོར',
+                  ),
+                  '$locMaha - $locAntar',
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF59E0B).withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: const Color(0xFFF59E0B)),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '⭐ $locHighlight (${kundali.dailyAuspiciousScore}%)',
+                  style: const TextStyle(color: Color(0xFFF59E0B), fontSize: 13, fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  '💼 $locCareer',
+                  style: const TextStyle(color: Colors.white, fontSize: 11.5),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  '💰 $locWealth',
+                  style: const TextStyle(color: Color(0xFFCBD5E1), fontSize: 11.5),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  '🪔 $locDevata',
+                  style: const TextStyle(color: Color(0xFFFDE68A), fontSize: 11, fontWeight: FontWeight.bold),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Image.asset('assets/images/app_logo.png', width: 22, height: 22, errorBuilder: (ctx, err, stack) => const Icon(Icons.stars, color: Color(0xFFF59E0B), size: 20)),
+              const SizedBox(width: 8),
+              Text(
+                PanchangamLocalization.posterFooter(context),
+                style: const TextStyle(color: Color(0xFF94A3B8), fontSize: 11, fontWeight: FontWeight.bold),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  // --- OFF-SCREEN RASI PHALAM STATUS POSTER COMPOSITOR ---
+  Widget _buildRasiPhalamStatusPosterCard(RasiPhalamData rasi) {
+    final locOverview = PanchangamLocalization.generalOverview(context, rasi.houseCategory);
+    final locCareer = PanchangamLocalization.careerWork(context, rasi.houseCategory);
+    final locLuckyColor = PanchangamLocalization.luckyColor(context, rasi.luckyColorIndex);
+    final locLuckyDirection = PanchangamLocalization.favorableDirection(context, rasi.favorableDirectionIndex);
+    final locDevata = PanchangamLocalization.remedyDevata(context, rasi.remedyDevataIndex);
+
+    return Container(
+      width: 420,
+      padding: const EdgeInsets.all(24),
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          colors: [Color(0xFF0F172A), Color(0xFF1E293B)],
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+        ),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Text(rasi.symbol, style: const TextStyle(fontSize: 32)),
+          const SizedBox(height: 6),
+          Text(
+            PanchangamLocalization.rasiTitle(context, rasi.rasiIndex),
+            style: const TextStyle(color: Color(0xFFF59E0B), fontSize: 20, fontWeight: FontWeight.bold),
+          ),
+          Text(
+            '${_selectedDate.day}-${_selectedDate.month}-${_selectedDate.year} • ${'⭐' * rasi.favorableRating}',
+            style: const TextStyle(color: Color(0xFFCBD5E1), fontSize: 12),
+          ),
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: Colors.black.withValues(alpha: 0.3),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: const Color(0xFFF59E0B).withValues(alpha: 0.4)),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  locOverview,
+                  style: const TextStyle(color: Colors.white, fontSize: 12, height: 1.35),
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  '💼 $locCareer',
+                  style: const TextStyle(color: Color(0xFFCBD5E1), fontSize: 11.5),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF59E0B).withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: const Color(0xFFF59E0B)),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                Text(
+                  '${PanchangamLocalization.luckyNumber(context)}: ${rasi.luckyNumber}',
+                  style: const TextStyle(color: Color(0xFFFDE68A), fontSize: 11, fontWeight: FontWeight.bold),
+                ),
+                Text(
+                  '${PanchangamLocalization.luckyColor(context)}: $locLuckyColor',
+                  style: const TextStyle(color: Color(0xFFFDE68A), fontSize: 11, fontWeight: FontWeight.bold),
+                ),
+                Text(
+                  '${PanchangamLocalization.favorableDirection(context)}: $locLuckyDirection',
+                  style: const TextStyle(color: Color(0xFFFDE68A), fontSize: 11, fontWeight: FontWeight.bold),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            '🪔 $locDevata',
+            style: const TextStyle(color: Color(0xFFF59E0B), fontSize: 11.5, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 16),
           Row(

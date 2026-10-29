@@ -3,6 +3,7 @@ import 'package:geocoding/geocoding.dart';
 
 import 'package:mana_poster/app/localization/app_language.dart';
 import 'package:mana_poster/features/prehome/models/vedic_panchangam_data.dart';
+import 'package:mana_poster/features/prehome/screens/panchangam_astronomical_translations.dart';
 import 'package:mana_poster/features/prehome/screens/panchangam_localization_helper.dart';
 import 'package:mana_poster/features/prehome/services/personal_horoscope_service.dart';
 import 'package:mana_poster/features/prehome/services/timezone_helper.dart';
@@ -13,10 +14,14 @@ class PersonalHoroscopeViewWidget extends StatefulWidget {
     super.key,
     required this.targetDate,
     required this.onProfileUpdated,
+    this.onDataCalculated,
+    this.onShareRequested,
   });
 
   final DateTime targetDate;
   final VoidCallback onProfileUpdated;
+  final void Function(UserBirthProfile? profile, PersonalKundaliData? data)? onDataCalculated;
+  final void Function(PersonalKundaliData data, UserBirthProfile? profile)? onShareRequested;
 
   @override
   State<PersonalHoroscopeViewWidget> createState() => _PersonalHoroscopeViewWidgetState();
@@ -74,6 +79,9 @@ class _PersonalHoroscopeViewWidgetState extends State<PersonalHoroscopeViewWidge
           _formExactTime = saved.hasExactTime;
           _nameController.text = saved.userName;
           _calculateData(saved);
+        } else {
+          _kundaliData = null;
+          widget.onDataCalculated?.call(null, null);
         }
       });
     }
@@ -87,6 +95,7 @@ class _PersonalHoroscopeViewWidgetState extends State<PersonalHoroscopeViewWidge
     setState(() {
       _kundaliData = data;
     });
+    widget.onDataCalculated?.call(profile, data);
   }
 
   Future<void> _pickDob() async {
@@ -818,75 +827,18 @@ class _PersonalHoroscopeViewWidgetState extends State<PersonalHoroscopeViewWidge
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
                     _buildPillItem(
-                      strings.localized(
-                        telugu: 'లగ్నం',
-                        english: 'Lagna',
-                        hindi: 'लग्न',
-                        tamil: 'லக்னம்',
-                        kannada: 'ಲಗ್ನ',
-                        malayalam: 'ലഗ്നം',
-                        marathi: 'लग्न',
-                        gujarati: 'લગ્ન',
-                        bengali: 'লগ্ন',
-                        punjabi: 'ਲਗਨ',
-                        odia: 'ଲଗ୍ନ',
-                        assamese: 'লগ্ন',
-                        konkani: 'लग्न',
-                        nepali: 'लग्न',
-                        meitei: 'লগ্ন',
-                        mizo: 'Lagna',
-                        kashmiri: 'لَگن',
-                        ladakhi: 'ལགྣ',
-                      ),
-                      data.lagnaNameTelugu,
+                      PanchangamLocalization.lagnaLabel(context),
+                      PanchangamAstronomicalTranslations.getRasi(context, data.lagnaIndex),
                       data.isBirthTimeEstimated ? PanchangamLocalization.chandraLagna(context) : '${data.lagnaDegree.toStringAsFixed(1)}°',
                     ),
                     _buildPillItem(
-                      strings.localized(
-                        telugu: 'జన్మ రాశి',
-                        english: 'Rasi',
-                        hindi: 'राशि',
-                        tamil: 'ராசி',
-                        kannada: 'ರಾಶಿ',
-                        malayalam: 'രാശി',
-                        marathi: 'राशी',
-                        gujarati: 'રાશિ',
-                        bengali: 'রাশি',
-                        punjabi: 'ਰਾਸ਼ੀ',
-                        odia: 'ରାଶି',
-                        assamese: 'ৰাশি',
-                        konkani: 'राशी',
-                        nepali: 'राशि',
-                        meitei: 'রাসি',
-                        mizo: 'Rasi',
-                        kashmiri: 'راشِ',
-                        ladakhi: 'རཱཤི',
-                      ),
-                      data.janmaRasiTelugu,
+                      PanchangamLocalization.rasiLabel(context),
+                      PanchangamAstronomicalTranslations.getRasi(context, data.janmaRasiIndex),
                       data.janmaRasiEnglish,
                     ),
                     _buildPillItem(
-                      strings.localized(
-                        telugu: 'నక్షత్రం',
-                        english: 'Nakshatra',
-                        hindi: 'नक्षत्र',
-                        tamil: 'நட்சத்திரம்',
-                        kannada: 'ನಕ್ಷತ್ರ',
-                        malayalam: 'നക്ഷത്രം',
-                        marathi: 'नक्षत्र',
-                        gujarati: 'નક્ષત્ર',
-                        bengali: 'নক্ষত্র',
-                        punjabi: 'ਨਕਸ਼ਤਰ',
-                        odia: 'ନକ୍ଷତ୍ର',
-                        assamese: 'নক্ষত্ৰ',
-                        konkani: 'नक्षत्र',
-                        nepali: 'नक्षत्र',
-                        meitei: 'থৌবাং',
-                        mizo: 'Nakshatra',
-                        kashmiri: 'نَکشَتر',
-                        ladakhi: 'སྐར་མ',
-                      ),
-                      data.janmaNakshatraTelugu,
+                      PanchangamLocalization.nakshatram(context),
+                      PanchangamAstronomicalTranslations.getNakshatram(context, data.janmaNakshatraIndex),
                       PanchangamLocalization.pada(context, data.nakshatraPada),
                     ),
                   ],
@@ -943,7 +895,7 @@ class _PersonalHoroscopeViewWidgetState extends State<PersonalHoroscopeViewWidge
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  '${data.runningMahaDashaLordTelugu} — ${data.runningAntarDashaLordTelugu}',
+                  '${PanchangamAstronomicalTranslations.getDashaLord(context, data.runningMahaDashaLordIndex)} — ${PanchangamAstronomicalTranslations.getDashaLord(context, data.runningAntarDashaLordIndex)}',
                   style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 4),
@@ -1033,7 +985,7 @@ class _PersonalHoroscopeViewWidgetState extends State<PersonalHoroscopeViewWidge
                       Text(PanchangamLocalization.saturnGochara(context), style: const TextStyle(color: Color(0xFF94A3B8), fontSize: 11)),
                       const SizedBox(height: 4),
                       Text(
-                        data.sadeSatiStatusTelugu,
+                        PanchangamLocalization.sadeSatiStatus(context, data.sadeSatiStatusIndex),
                         style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold),
                       ),
                     ],
@@ -1055,7 +1007,7 @@ class _PersonalHoroscopeViewWidgetState extends State<PersonalHoroscopeViewWidge
                       Text(PanchangamLocalization.jupiterBalam(context), style: const TextStyle(color: Color(0xFF94A3B8), fontSize: 11)),
                       const SizedBox(height: 4),
                       Text(
-                        data.guruBalamStatusTelugu,
+                        PanchangamLocalization.guruBalamStatus(context, data.guruBalamStatusIndex),
                         style: const TextStyle(color: Color(0xFF10B981), fontSize: 12, fontWeight: FontWeight.bold),
                       ),
                     ],
@@ -1133,7 +1085,7 @@ class _PersonalHoroscopeViewWidgetState extends State<PersonalHoroscopeViewWidge
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  data.dailyHighlightTelugu,
+                  PanchangamLocalization.dailyHighlight(context, data.dailyAuspiciousScore),
                   style: const TextStyle(color: Color(0xFFF59E0B), fontSize: 13, fontWeight: FontWeight.w600),
                 ),
               ],
@@ -1142,13 +1094,29 @@ class _PersonalHoroscopeViewWidgetState extends State<PersonalHoroscopeViewWidge
           const SizedBox(height: 16),
 
           // 6. Detailed 4 Life Spheres
-          _buildDetailCard(PanchangamLocalization.careerWorkTitle(context), data.careerWorkTelugu, const Color(0xFF38BDF8)),
+          _buildDetailCard(
+            PanchangamLocalization.careerWorkTitle(context),
+            PanchangamLocalization.careerWork(context, data.isChandrashtamam ? 0 : (data.dailyAuspiciousScore >= 70 ? 1 : 2)),
+            const Color(0xFF38BDF8),
+          ),
           const SizedBox(height: 10),
-          _buildDetailCard(PanchangamLocalization.wealthFinanceTitle(context), data.wealthFinanceTelugu, const Color(0xFF10B981)),
+          _buildDetailCard(
+            PanchangamLocalization.wealthFinanceTitle(context),
+            PanchangamLocalization.wealthFinance(context, data.isChandrashtamam ? 0 : (data.dailyAuspiciousScore >= 70 ? 1 : 2)),
+            const Color(0xFF10B981),
+          ),
           const SizedBox(height: 10),
-          _buildDetailCard(PanchangamLocalization.healthWellnessTitle(context), data.healthWellnessTelugu, const Color(0xFFEC4899)),
+          _buildDetailCard(
+            PanchangamLocalization.healthWellnessTitle(context),
+            PanchangamLocalization.healthFamily(context, data.isChandrashtamam ? 0 : (data.dailyAuspiciousScore >= 70 ? 1 : 2)),
+            const Color(0xFFEC4899),
+          ),
           const SizedBox(height: 10),
-          _buildDetailCard(PanchangamLocalization.familyRelationshipsTitle(context), data.familyRelationshipsTelugu, const Color(0xFFA855F7)),
+          _buildDetailCard(
+            PanchangamLocalization.familyRelationshipsTitle(context),
+            PanchangamLocalization.healthFamily(context, data.isChandrashtamam ? 0 : (data.dailyAuspiciousScore >= 70 ? 2 : 1)),
+            const Color(0xFFA855F7),
+          ),
           const SizedBox(height: 16),
 
           // 7. Auspicious & Cautionary Hours
@@ -1221,18 +1189,41 @@ class _PersonalHoroscopeViewWidgetState extends State<PersonalHoroscopeViewWidge
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  '${PanchangamLocalization.deityPrayerLabel(context)}${data.remedyDevataTelugu}',
+                  '${PanchangamLocalization.deityPrayerLabel(context)}${PanchangamLocalization.remedyDevata(context, data.remedyDevataIndex)}',
                   style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '${PanchangamLocalization.dailyMantraLabel(context)}${data.remedyMantraTelugu}',
+                  '${PanchangamLocalization.dailyMantraLabel(context)}${context.strings.isTelugu ? data.remedyMantraTelugu : data.remedyMantraEnglish}',
                   style: const TextStyle(color: Color(0xFFF59E0B), fontSize: 13, fontStyle: FontStyle.italic),
                 ),
               ],
             ),
           ),
           const SizedBox(height: 20),
+
+          // 8.5. 1-Click WhatsApp Status Poster Share Button
+          if (widget.onShareRequested != null) ...[
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton.icon(
+                onPressed: () => widget.onShareRequested!(data, _profile),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF10B981),
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  elevation: 4,
+                ),
+                icon: const Icon(Icons.share, size: 20),
+                label: Text(
+                  PanchangamLocalization.jathakamShareButton(context),
+                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+          ],
 
           // 9. Mandatory Google Play Legal Safety Disclaimer
           Container(

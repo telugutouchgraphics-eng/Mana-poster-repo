@@ -560,7 +560,10 @@ class PanchangamLocalization {
     );
   }
 
-  static String luckyColor(BuildContext context) {
+  static String luckyColor(BuildContext context, [int? colorIndex]) {
+    if (colorIndex != null) {
+      return PanchangamAstronomicalTranslations.getColor(context, colorIndex);
+    }
     return context.strings.localized(
       telugu: '🎨 లక్కీ కలర్',
       english: '🎨 Lucky Color',
@@ -583,7 +586,10 @@ class PanchangamLocalization {
     );
   }
 
-  static String favorableDirection(BuildContext context) {
+  static String favorableDirection(BuildContext context, [int? directionIndex]) {
+    if (directionIndex != null) {
+      return PanchangamAstronomicalTranslations.getDirection(context, directionIndex);
+    }
     return context.strings.localized(
       telugu: '🧭 అనుకూల దిశ',
       english: '🧭 Favorable Direction',
@@ -698,53 +704,77 @@ class PanchangamLocalization {
     );
   }
 
-  static String rasiTitle(BuildContext context, String rasiTelugu, String rasiEnglish) {
+    static int _rasiNameToIndex(String name) {
+    const names = [
+      'మేషం', 'వృషభం', 'మిథునం', 'కర్కాటకం', 'సింహం', 'కన్య',
+      'తుల', 'వృశ్చికం', 'ధనుస్సు', 'మకరం', 'కుంభం', 'మీనం'
+    ];
+    const enNames = [
+      'aries', 'taurus', 'gemini', 'cancer', 'leo', 'virgo',
+      'libra', 'scorpio', 'sagittarius', 'capricorn', 'aquarius', 'pisces'
+    ];
+    final trimmed = name.trim().toLowerCase();
+    final enIdx = enNames.indexOf(trimmed);
+    if (enIdx != -1) return enIdx;
+    final teIdx = names.indexOf(name.trim());
+    if (teIdx != -1) return teIdx;
+    return 0;
+  }
+
+  static String rasiName(BuildContext context, int rasiIndex) =>
+      PanchangamAstronomicalTranslations.getRasi(context, rasiIndex);
+
+  static String rasiTitle(BuildContext context, dynamic rasi, [String? rasiEnglish]) {
+    final int index = rasi is int ? rasi : (rasiEnglish != null ? _rasiNameToIndex(rasiEnglish) : (rasi is String ? _rasiNameToIndex(rasi) : 0));
+    final locRasi = rasiName(context, index);
     return context.strings.localized(
-      telugu: '$rasiTelugu రాశి ($rasiEnglish)',
-      english: '$rasiEnglish ($rasiTelugu)',
-      hindi: '$rasiTelugu राशि ($rasiEnglish)',
-      tamil: '$rasiTelugu ராசி ($rasiEnglish)',
-      kannada: '$rasiTelugu ರಾಶಿ ($rasiEnglish)',
-      malayalam: '$rasiTelugu രാശി ($rasiEnglish)',
-      marathi: '$rasiTelugu रास ($rasiEnglish)',
-      gujarati: '$rasiTelugu રાશિ ($rasiEnglish)',
-      bengali: '$rasiTelugu রাশি ($rasiEnglish)',
-      punjabi: '$rasiTelugu ਰਾਸ਼ੀ ($rasiEnglish)',
-      odia: '$rasiTelugu ରାଶି ($rasiEnglish)',
-      assamese: '$rasiTelugu ৰাশি ($rasiEnglish)',
-      konkani: '$rasiTelugu रास ($rasiEnglish)',
-      nepali: '$rasiTelugu राशि ($rasiEnglish)',
-      meitei: '$rasiTelugu রাসি ($rasiEnglish)',
-      mizo: '$rasiEnglish ($rasiTelugu)',
-      kashmiri: '$rasiTelugu راش ($rasiEnglish)',
-      ladakhi: '$rasiTelugu སྐར་མ ($rasiEnglish)',
+      telugu: '$locRasi రాశి',
+      english: locRasi,
+      hindi: '$locRasi राशि',
+      tamil: '$locRasi ராசி',
+      kannada: '$locRasi ರಾಶಿ',
+      malayalam: '$locRasi രാശി',
+      marathi: '$locRasi रास',
+      gujarati: '$locRasi રાશિ',
+      bengali: '$locRasi রাশি',
+      punjabi: '$locRasi ਰਾਸ਼ੀ',
+      odia: '$locRasi ରାଶି',
+      assamese: '$locRasi ৰাশি',
+      konkani: '$locRasi रास',
+      nepali: '$locRasi राशि',
+      meitei: '$locRasi রাসি',
+      mizo: locRasi,
+      kashmiri: '$locRasi راشِ',
+      ladakhi: '$locRasi རཱཤི',
     );
   }
 
-  static String rasiDailyHoroscope(BuildContext context, String rasiName) {
+  static String rasiDailyHoroscope(BuildContext context, dynamic rasi) {
+    final int index = rasi is int ? rasi : (rasi is String ? _rasiNameToIndex(rasi) : 0);
+    final locRasi = rasiName(context, index);
     return context.strings.localized(
-      telugu: '$rasiName రాశి దినఫలం',
-      english: '$rasiName Daily Horoscope',
-      hindi: '$rasiName दैनिक राशिफल',
-      tamil: '$rasiName தினசரி ராசிபலன்',
-      kannada: '$rasiName ದಿನ ಭವಿಷ್ಯ',
-      malayalam: '$rasiName ദിവസേനയുള്ള രാശിഫലം',
-      marathi: '$rasiName दैनिक राशीभविष्य',
-      gujarati: '$rasiName દૈનિક રાશિફળ',
-      bengali: '$rasiName দৈনিক রাশিফল',
-      punjabi: '$rasiName ਰੋਜ਼ਾਨਾ ਰਾਸ਼ੀਫਲ',
-      odia: '$rasiName ଦୈନିକ ରାଶିଫଳ',
-      assamese: '$rasiName দৈনিক ৰাশিফল',
-      konkani: '$rasiName दिसाळें राशीभविष्य',
-      nepali: '$rasiName दैनिक राशिफल',
-      meitei: '$rasiName নুমিৎ খুদিংগী রাসিফল',
-      mizo: '$rasiName Ni tin Horoscope',
-      kashmiri: '$rasiName روزانہ راشِ پھل',
-      ladakhi: '$rasiName ཉིན་རེའི་སྐར་རྩིས',
+      telugu: '$locRasi రాశి దినఫలం',
+      english: '$locRasi Daily Horoscope',
+      hindi: '$locRasi दैनिक राशिफल',
+      tamil: '$locRasi தினசரி ராசிபலன்',
+      kannada: '$locRasi ದಿನ ಭವಿಷ್ಯ',
+      malayalam: '$locRasi ദിവസേനയുള്ള രാശിഫലം',
+      marathi: '$locRasi दैनिक राशीभविष्य',
+      gujarati: '$locRasi દૈનિક રાશિફળ',
+      bengali: '$locRasi দৈনিক রাশিফল',
+      punjabi: '$locRasi ਰੋਜ਼ਾਨਾ ਰਾਸ਼ੀਫਲ',
+      odia: '$locRasi ଦୈନିକ ରାଶିଫଳ',
+      assamese: '$locRasi দৈনিক ৰাশিফল',
+      konkani: '$locRasi दिसाळें राशीभविष्य',
+      nepali: '$locRasi दैनिक राशिफल',
+      meitei: '$locRasi নুমিৎ খুদিংগী রাসিফল',
+      mizo: '$locRasi Daily Horoscope',
+      kashmiri: '$locRasi روزانہ راشِ پھل',
+      ladakhi: '$locRasi ཉིན་རེའི་སྐར་རྩིས',
     );
   }
 
-  static String detectingLocationTitle(BuildContext context) {
+static String detectingLocationTitle(BuildContext context) {
     return context.strings.localized(
       telugu: '📍 మీ రియల్ లొకేషన్‌ను గుర్తిస్తున్నాం...',
       english: '📍 Detecting your live GPS location...',
@@ -1506,4 +1536,315 @@ class PanchangamLocalization {
 
   static String locationName(BuildContext context, PanchangamLocation location) =>
       PanchangamAstronomicalTranslations.getLocationName(context, location);
+
+  static String dashaLord(BuildContext context, int lordIndex) =>
+      PanchangamAstronomicalTranslations.getDashaLord(context, lordIndex);
+
+
+
+  static String remedyDevata(BuildContext context, int deityIndex) =>
+      PanchangamAstronomicalTranslations.getDeity(context, deityIndex);
+
+  static String generalOverview(BuildContext context, int categoryIndex) =>
+      PanchangamAstronomicalTranslations.getGeneralOverview(context, categoryIndex);
+
+  static String careerWork(BuildContext context, int categoryIndex) =>
+      PanchangamAstronomicalTranslations.getCareer(context, categoryIndex);
+
+  static String wealthFinance(BuildContext context, int categoryIndex) =>
+      PanchangamAstronomicalTranslations.getWealth(context, categoryIndex);
+
+  static String healthFamily(BuildContext context, int categoryIndex) =>
+      PanchangamAstronomicalTranslations.getHealth(context, categoryIndex);
+
+  static String sadeSatiStatus(BuildContext context, int statusIndex) {
+    if (statusIndex == 1) {
+      return context.strings.localized(
+        telugu: 'ఏలినాటి శని ప్రభావం ఉంది',
+        english: 'Sade Sati Phase Active',
+        hindi: 'साढ़े साती का प्रभाव सक्रिय है',
+        tamil: 'ஏழரை சனி தாக்கம் உள்ளது',
+        kannada: 'ಏಳರೆ ಶನಿ ಪ್ರಭಾವವಿದೆ',
+        malayalam: 'ഏഴര ശനി സ്വാധീനമുണ്ട്',
+        marathi: 'साडेसातीचा प्रभाव सुरू आहे',
+        gujarati: 'સાડા સાતીનો પ્રભાવ છે',
+        bengali: 'সাড়ে সাতির প্রভাব সক্রিয়',
+        punjabi: 'ਸਾਢੇਸਤੀ ਦਾ ਪ੍ਰਭਾਵ ਹੈ',
+        odia: 'ସାଢ଼େସାତୀ ପ୍ରଭାବ ରହିଛି',
+        assamese: 'সাঢ়ে সাতীৰ প্ৰভাৱ সক্ৰিয়',
+        konkani: 'साडेसातीचो प्रभाव आसा',
+        nepali: 'साढेसातीको प्रभाव सक्रिय छ',
+        meitei: 'সাদে সাতিগী প্রভাব লৈ',
+        mizo: 'Sade Sati a awm mek',
+        kashmiri: 'ساڈھ ساستی ہُنٛد اَثَر',
+        ladakhi: 'སྤེན་པའི་གནོད་པ་ཡོད',
+      );
+    }
+    if (statusIndex == 2) {
+      return context.strings.localized(
+        telugu: 'అష్టమ శని ప్రభావం ఉంది (జాగ్రత్త అవసరం)',
+        english: 'Ashtama Shani Influence (Caution Advised)',
+        hindi: 'अष्टम शनि का प्रभाव (सावधानी आवश्यक)',
+        tamil: 'அஷ்டம சனி தாக்கம் (எச்சரிக்கை தேவை)',
+        kannada: 'ಅಷ್ಟಮ ಶನಿ ಪ್ರಭಾವ (ಎಚ್ಚರಿಕೆ ಅಗತ್ಯ)',
+        malayalam: 'അഷ്ടമ ശനി സ്വാധീനം (ശ്രദ്ധിക്കുക)',
+        marathi: 'अष्टम शनीचा प्रभाव (सावधगिरी बाळगा)',
+        gujarati: 'અષ્ટમ શનિ પ્રભાવ (સાવચેતી જરૂરી)',
+        bengali: 'অষ্টম শনির প্রভাব (সতর্কতা প্রয়োজন)',
+        punjabi: 'ਅਸ਼ਟਮ ਸ਼ਨੀ ਪ੍ਰਭਾਵ (ਸਾਵਧਾਨੀ ਜ਼ਰੂਰੀ)',
+        odia: 'ଅଷ୍ଟମ ଶନି ପ୍ରଭାବ (ସତର୍କତା ଆବଶ୍ୟକ)',
+        assamese: 'অষ্টম শনিৰ প্ৰভাৱ (সতৰ্কতা প্ৰয়োজন)',
+        konkani: 'अश्टम शनीचो प्रभाव (यतनाय घेयात)',
+        nepali: 'अष्टम शनिको प्रभाव (सतर्कता आवश्यक)',
+        meitei: 'অষ্টম শনিগী প্রভাব',
+        mizo: 'Ashtama Shani a awm mek',
+        kashmiri: 'اَشٹَم شَنِ اَثَر',
+        ladakhi: 'སྤེན་པའི་ཉེན་ཁ་ཡོད',
+      );
+    }
+    return context.strings.localized(
+      telugu: 'ఏలినాటి శని ప్రభావం లేదు',
+      english: 'No Sade Sati Influence',
+      hindi: 'साढ़े साती का प्रभाव नहीं है',
+      tamil: 'ஏழரை சனி தாக்கம் இல்லை',
+      kannada: 'ಏಳರೆ ಶನಿ ಪ್ರಭಾವವಿಲ್ಲ',
+      malayalam: 'ഏഴര ശനി സ്വാധീനമില്ല',
+      marathi: 'साडेसातीचा प्रभाव नाही',
+      gujarati: 'સાડા સાતીનો પ્રભાવ નથી',
+      bengali: 'সাড়ে সাতির কোনো প্রভাব নেই',
+      punjabi: 'ਸਾਢੇਸਤੀ ਦਾ ਕੋਈ ਪ੍ਰਭਾਵ ਨਹੀਂ',
+      odia: 'ସାଢ଼େସାତୀ ପ୍ରଭାବ ନାହିଁ',
+      assamese: 'সাঢ়ে সাতীৰ কোনো প্ৰভাৱ নাই',
+      konkani: 'साडेसातीचो प्रभाव ना',
+      nepali: 'साढेसातीको कुनै प्रभाव छैन',
+      meitei: 'সাদে সাতিগী প্রভাব লৈতে',
+      mizo: 'Sade Sati a awm lo',
+      kashmiri: 'کانٛہہ ساڈھ ساستی اَثَر چھُ نہ',
+      ladakhi: 'སྤེན་པའི་གནོད་པ་མེད',
+    );
+  }
+
+  static String guruBalamStatus(BuildContext context, int statusIndex) {
+    if (statusIndex == 0) {
+      return context.strings.localized(
+        telugu: 'గురు బలం సంపూర్ణంగా ఉంది',
+        english: 'Favorable Jupiter Transit',
+        hindi: 'शुभ गुरु बल प्राप्त है',
+        tamil: 'சுப குரு பலம் உள்ளது',
+        kannada: 'ಶುಭ ಗುರು ಬಲವಿದೆ',
+        malayalam: 'അനുകൂല ഗുരു ബലമുണ്ട്',
+        marathi: 'शुभ गुरुबल अनुकूल आहे',
+        gujarati: 'શુભ ગુરુ બળ સાનુકૂળ છે',
+        bengali: 'অনুকূল বৃহস্পতি বল রয়েছে',
+        punjabi: 'ਸ਼ੁਭ ਗੁਰੂ ਬਲ ਅਨੁਕੂਲ ਹੈ',
+        odia: 'ଅନୁକୂଳ ଗୁରୁ ବଳ ରହିଛି',
+        assamese: 'অনুকূল বৃহস্পতি বল আছে',
+        konkani: 'बरें गुरुबळ आसा',
+        nepali: 'अनुकूल गुरु बल छ',
+        meitei: 'অফবা বৃহস্পতিগী শক্তি লৈ',
+        mizo: 'Jupiter chakna a tha',
+        kashmiri: 'گُروٗ بَل چھُ اَصٕل',
+        ladakhi: 'ཕུར་བུའི་སྟོབས་བཟང་',
+      );
+    }
+    return context.strings.localized(
+      telugu: 'సాధారణ గురు గోచారం (దైవారాధన శుభం)',
+      english: 'Moderate Jupiter Transit (Prayer Beneficial)',
+      hindi: 'सामान्य गुरु गोचर (पूजा लाभदायक)',
+      tamil: 'சாதாரண குரு பெயர்ச்சி (வழிபாடு நல்லது)',
+      kannada: 'ಸಾಮಾನ್ಯ ಗುರು ಗೋಚಾರ (ಪೂಜೆ ಶ್ರೇಯಸ್ಕರ)',
+      malayalam: 'സാധാരണ ഗുരു ഗോചാരം (പ്രാർത്ഥന ഉത്തമം)',
+      marathi: 'मध्यम गुरु गोचर (उपासना श्रेयस्कर)',
+      gujarati: 'સામાન્ય ગુરુ ગોચર (પૂજા હિતાવહ)',
+      bengali: 'সাধারণ বৃহস্পতি গোচর (প্রার্থনা শুভ)',
+      punjabi: 'ਆਮ ਗੁਰੂ ਗੋਚਰ (ਪੂਜਾ ਲਾਭਕਾਰੀ)',
+      odia: 'ସାଧାରଣ ଗୁରୁ ଗୋଚର (ପୂଜା ଶୁଭ)',
+      assamese: 'সাধাৰণ বৃহস্পতি গোচৰ (প্ৰাৰ্থনা শুভ)',
+      konkani: 'मध्यम गुरु गोचर (पुजा बरी)',
+      nepali: 'सामान्य गुरु गोचर (पूजा शुभ)',
+      meitei: 'সাধারন বৃহস্পতিগী খোঙচৎ',
+      mizo: 'Jupiter a pangngai (Tawngtai a tha)',
+      kashmiri: 'گُروٗ روزِ سادٕ (عِبادت اَصٕل)',
+      ladakhi: 'ཕུར་བུ་འོས་འཚམ (གསོལ་འདེབས་བཟང)',
+    );
+  }
+
+  static String dailyHighlight(BuildContext context, int score) {
+    if (score >= 70) {
+      return context.strings.localized(
+        telugu: 'గ్రహబలం అత్యంత అనుకూలంగా ఉంది. ఆత్మవిశ్వాసంతో ముందడుగు వేయండి.',
+        english: 'Planetary strength is highly favorable today. Move forward with confidence.',
+        hindi: 'आज ग्रह बल अत्यंत अनुकूल है। आत्मविश्वास के साथ आगे बढ़ें।',
+        tamil: 'இன்று கிரக பலம் மிகவும் சாதகமாக உள்ளது. தன்னம்பிக்கையுடன் செயல்படுங்கள்.',
+        kannada: 'ಗ್ರಹಬಲವು ಅತ್ಯಂತ ಅನುಕೂಲಕರವಾಗಿದೆ. ಆತ್ಮವಿಶ್ವಾಸದಿಂದ ಮುನ್ನಡೆಯಿರಿ.',
+        malayalam: 'ഗ്രഹബലം ഏറ്റവും അനുകൂലമാണ്. ആത്മവിശ്വാസത്തോടെ മുന്നേറുക.',
+        marathi: 'आज ग्रहबल अत्यंत अनुकूल आहे. आत्मविश्वासाने पाऊल उचला.',
+        gujarati: 'આજે ગ્રહ બળ ખૂબ અનુકૂળ છે. આત્મવિશ્વાસ સાથે આગળ વધો.',
+        bengali: 'আজ গ্রহ বল অত্যন্ত অনুকূল। আত্মবিশ্বাসের সাথে এগিয়ে যান।',
+        punjabi: 'ਅੱਜ ਗ੍ਰਹਿ ਬਲ ਬਹੁਤ ਅਨੁਕੂਲ ਹੈ। ਆਤਮ ਵਿਸ਼ਵਾਸ ਨਾਲ ਅੱਗੇ ਵਧੋ।',
+        odia: 'ଆଜି ଗ୍ରହବଳ ଅତ୍ୟନ୍ତ ଅନୁକୂଳ ଅଛି। ଆତ୍ମବିଶ୍ୱାସର ସହିତ ଆଗକୁ ବଢ଼ନ୍ତୁ।',
+        assamese: 'আজি গ্ৰহ বল অত্যন্ত অনুকূল। আত্মবিশ্বাসেৰে আগবাঢ়ক।',
+        konkani: 'ग्रहबळ खूब अनुकूल आसा. आत्मविश्वासन फुडें वचात.',
+        nepali: 'आज ग्रह बल धेरै अनुकूल छ। आत्मविश्वासका साथ अघि बढ्नुहोस्।',
+        meitei: 'ঙসি গ্রহগী শক্তি য়াম্না ফৈ। থাজবগা লোয়ননা আগ থাংজিনবীয়ু।',
+        mizo: 'Planet an tha hle. Inrintawk takin kal rawh.',
+        kashmiri: 'اَز چھُ سِتارَن ہُنٛد زور اَصٕل۔ حَوصلہٕ سٕتۍ اگاہ کٔرِو۔',
+        ladakhi: 'དེ་རིང་གཟའ་སྐར་སྟོབས་བཟང་བས་གདེང་ཚོད་ལྡན་པའི་སྒོ་ནས་མདུན་དུ་སྐྱོད',
+      );
+    }
+    if (score >= 50) {
+      return context.strings.localized(
+        telugu: 'దినచర్య సాధారణంగా, ప్రశాంతంగా సాగుతుంది. ప్రణాళికతో పనిచేయండి.',
+        english: 'A steady and peaceful day. Plan your activities carefully.',
+        hindi: 'दिनचर्या सामान्य और शांत रहेगी। योजनाबद्ध तरीके से काम करें।',
+        tamil: 'நாள் அமைதியாகவும் சுமுகமாகவும் இருக்கும். திட்டமிட்டு செயல்படவும்.',
+        kannada: 'ದಿನಚರಿಯು ಸಾಮಾನ್ಯವಾಗಿ ಸಾಗಲಿದೆ. ಯೋಜನೆಯೊಂದಿಗೆ ಕಾರ್ಯನಿರ್ವಹಿಸಿ.',
+        malayalam: 'ദിവസം ശാന്തമായി കടന്നുപോകും. കൃത്യമായ ആസൂത്രണം പാലിക്കുക.',
+        marathi: 'दिवस शांत आणि स्थिर राहील. नियोजनानुसार काम करा.',
+        gujarati: 'દિવસ સામાન્ય અને શાંત રહેશે. આયોજનપૂર્વક કાર્ય કરો.',
+        bengali: 'দিনটি স্বাভাবিক ও শান্তিপূর্ণ থাকবে। পরিকল্পিতভাবে কাজ করুন।',
+        punjabi: 'ਦਿਨ ਸ਼ਾਂਤ ਅਤੇ ਆਮ ਰਹੇਗਾ। ਯੋਜਨਾ ਨਾਲ ਕੰਮ ਕਰੋ।',
+        odia: 'ଦିନଟି ସାଧାରଣ ଓ ଶାନ୍ତ ରହିବ। ଯୋଜନା ଅନୁସାରେ କାମ କରନ୍ତୁ।',
+        assamese: 'দিনটো স্বাভাৱিক আৰু শান্তিপূৰ্ণ থাকিব। পৰিকল্পনামতে কাম কৰক।',
+        konkani: 'दीस सामान्य आनी शांत रावतलो. येवजण करून वावर करात.',
+        nepali: 'दिन सामान्य र शान्त रहनेछ। योजना अनुसार काम गर्नुहोस्।',
+        meitei: 'নুমিৎ অসি শান্তিপুংফানা চত্থগনি। প্লান তৌদুনা থবক তৌবীয়ু।',
+        mizo: 'Ni a muanawm ang. Ruahmanna fel takin thawk rawh.',
+        kashmiri: 'دۄہ روزِ سادٕ تہٕ پُر اَمن۔ تَجویٖز مُطٲبِق کٲم کٔرِو۔',
+        ladakhi: 'ཉིན་མོ་འདི་ཞི་འཇམ་ཡོད་པས་འཆར་གཞི་བཞིན་ལས་དོན་གཉེར',
+      );
+    }
+    return context.strings.localized(
+      telugu: 'ముఖ్యమైన నిర్ణయాలలో సంయమనం పాటించండి. దైవ ప్రార్థన శ్రేయస్కరం.',
+      english: 'Exercise caution in major decisions. Prayer and patience are beneficial.',
+      hindi: 'महत्वपूर्ण निर्णयों में धैर्य रखें। ईश्वर की प्रार्थना फलदायी होगी।',
+      tamil: 'முக்கிய முடிவுகளில் பொறுமையைக் கடைப்பிடிக்கவும். இறை வழிபாடு நன்மை தரும்.',
+      kannada: 'ಪ್ರಮುಖ ನಿರ್ಧಾರಗಳಲ್ಲಿ ತಾಳ್ಮೆಯಿರಲಿ. ದೈವ ಪ್ರಾರ್ಥನೆ ಶುಭಕರ.',
+      malayalam: 'പ്രധാന തീരുമാനങ്ങളിൽ ക്ഷമ പാലിക്കുക. ഈശ്വര പ്രാർത്ഥന ഉത്തമം.',
+      marathi: 'महत्त्वाच्या निर्णयात संयम ठेवा. ईशस्तवन लाभदायी ठरेल.',
+      gujarati: 'મહત્વના નિર્ણયોમાં ધીરજ રાખો. ઈશ્વર પ્રાર્થના લાભદાયી રહેશે.',
+      bengali: 'গুরুত্বপূর্ণ সিদ্ধান্তে ধৈর্য ধরুন। ঈশ্বর আরাধনা শুভ।',
+      punjabi: 'ਵੱਡੇ ਫੈਸਲਿਆਂ ਵਿੱਚ ਸਬਰ ਰੱਖੋ। ਪ੍ਰਮਾਤਮਾ ਦੀ ਪ੍ਰਾਰਥਨਾ ਲਾਭਦਾਇਕ ਹੈ।',
+      odia: 'ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ ନିଷ୍ପତ୍ତିରେ ଧୈର୍ଯ୍ୟ ରଖନ୍ତୁ। ଈଶ୍ୱର ପ୍ରାର୍ଥନା ଶୁଭ।',
+      assamese: 'গুৰুত্বপূৰ্ণ সিদ্ধান্তত ধৈৰ্য্য ধৰক। ঈশ্বৰৰ প্ৰাৰ্থনা শুভ।',
+      konkani: 'म्हत्वाच्या निर्णयांत सोंशीक रावात. देवाचें स्मरण बरें.',
+      nepali: 'महत्वपूर्ण निर्णयहरूमा धैर्य राख्नुहोस्। ईश्वरको प्रार्थना लाभदायक छ।',
+      meitei: 'মরুওইবা ৱারেপশিংদা চপনা লৈবীয়ু। ঈশ্বরগী থৌনিজবা ফৈ।',
+      mizo: 'Thutluknaah fimkhur rawh. Tawngtai a tha e.',
+      kashmiri: 'بَڈؠن فٲصلَن منٛز صَبر تھٲوِو۔ خۄداے سٕنٛز عِبادت اَصٕل۔',
+      ladakhi: 'ཐག་གཅོད་ཆེན་པོར་གཟབ་ནན་དང་དཀོན་མཆོག་ལ་གསོལ་འདེབས་མཛོད',
+    );
+  }
+
+  static String jathakamShareButton(BuildContext context) {
+    return context.strings.localized(
+      telugu: '📲 నా జాతకం వాట్సాప్ లో షేర్ చేయండి',
+      english: '📲 Share My Horoscope on WhatsApp',
+      hindi: '📲 मेरी जन्म कुंडली व्हाट्सएप पर शेयर करें',
+      tamil: '📲 எனது ஜாதகத்தை வாட்ஸ்அப்பில் பகிரவும்',
+      kannada: '📲 ನನ್ನ ಜಾತಕವನ್ನು ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ',
+      malayalam: '📲 എന്റെ ജാതകം വാട്ട്സ്ആപ്പിൽ പങ്കിടുക',
+      marathi: '📲 माझी जन्मकुंडली व्हॉट्सॲपवर शेअर करा',
+      gujarati: '📲 મારી જન્મ કુંડળી વોટ્સએપ પર શેર કરો',
+      bengali: '📲 আমার জন্ম কুণ্ডলী হোয়াটসঅ্যাপে শেয়ার করুন',
+      punjabi: '📲 ਮੇਰੀ ਕੁੰਡਲੀ ਵਟਸਐਪ ਤੇ ਸਾਂਝੀ ਕਰੋ',
+      odia: '📲 ମୋର କୁଣ୍ଡଳୀ ହ୍ୱାଟ୍ସଆପ୍‌ରେ ଶେୟାର କରନ୍ତୁ',
+      assamese: '📲 মোৰ কুণ্ডলী হোৱাটছএপত শ্বেয়াৰ কৰক',
+      konkani: '📲 म्हजी कुंडली व्हॉट्सॲपार वांटा',
+      nepali: '📲 मेरो कुण्डली व्हाट्सएपमा सेयर गर्नुहोस्',
+      meitei: '📲 ঐগী কুন্দলি হোৱাতসএপতা শিয়র তৌবীয়ু',
+      mizo: '📲 Ka Horoscope hi WhatsApp-ah sem rawh',
+      kashmiri: '📲 مؠأنۍ کُنڈلی کٔرِو واٹس ایپَس پؠٹھ شیئر',
+      ladakhi: '📲 ངའི་སྐར་རྩིས་WhatsAppཐོག་བགོ་འགྲེམས་མཛོད',
+    );
+  }
+
+  static String panchangamShareButton(BuildContext context) {
+    return context.strings.localized(
+      telugu: '📲 వాట్సాప్ పంచాంగం స్టేటస్ పోస్టర్ (1-Click Share)',
+      english: '📲 Share Panchangam WhatsApp Status Poster',
+      hindi: '📲 व्हाट्सएप पंचांग स्टेटस पोस्टर शेयर करें',
+      tamil: '📲 வாட்ஸ்அப் பஞ்சாங்கம் ஸ்டேட்டஸ் போஸ்டர் பகிரவும்',
+      kannada: '📲 ವಾಟ್ಸಾಪ್ ಪಂಚಾಂಗ ಸ್ಟೇಟಸ್ ಪೋಸ್ಟರ್ ಹಂಚಿಕೊಳ್ಳಿ',
+      malayalam: '📲 വാട്ട്സ്ആപ്പ് പഞ്ചാംഗം സ്റ്റാറ്റസ് പോസ്റ്റർ പങ്കിടുക',
+      marathi: '📲 व्हॉट्सॲप पंचांग स्टेटस पोस्टर शेअर करा',
+      gujarati: '📲 વોટ્સએપ પંચાંગ સ્ટેટસ પોસ્ટર શેર કરો',
+      bengali: '📲 হোয়াটসঅ্যাপ পঞ্চাঙ্গ স্ট্যাটাস পোস্টার শেয়ার করুন',
+      punjabi: '📲 ਵਟਸਐਪ ਪੰਚਾਂਗ ਸਟੇਟਸ ਪੋਸਟਰ ਸਾਂਝਾ ਕਰੋ',
+      odia: '📲 ହ୍ୱାଟ୍ସଆପ୍ ପଞ୍ଚାଙ୍ଗ ଷ୍ଟାଟସ୍ ପୋଷ୍ଟର ଶେୟାର କରନ୍ତୁ',
+      assamese: '📲 হোৱাটছএপ পঞ্চাঙ্গ ষ্টেটাছ পোষ্টাৰ শ্বেয়াৰ কৰক',
+      konkani: '📲 व्हॉट्सॲप पंचांग स्टेटस पोस्टर वांटा',
+      nepali: '📲 व्हाट्सएप पञ्चाङ्ग स्टेटस पोस्टर सेयर गर्नुहोस्',
+      meitei: '📲 হোৱাতসএপ পঞ্চাঙ্গ স্তেতস পোস্তর শিয়র তৌবীয়ু',
+      mizo: '📲 WhatsApp Panchangam Status Poster sem rawh',
+      kashmiri: '📲 واٹس ایپ پنچانگ سٹیٹَس پوسٹَر شیئر کٔرِو',
+      ladakhi: '📲 ལོ་ཐོའི་WhatsAppབྱང་བུ་བགོ་འགྲེམས་མཛོད',
+    );
+  }
+
+  static String rasiPhalamShareButton(BuildContext context) {
+    return context.strings.localized(
+      telugu: '📲 రాశి ఫలాలు వాట్సాప్ స్టేటస్ పోస్టర్',
+      english: '📲 Share Daily Horoscope WhatsApp Status',
+      hindi: '📲 दैनिक राशिफल व्हाट्सएप स्टेटस शेयर करें',
+      tamil: '📲 தினசரி ராசிபலன் வாட்ஸ்அப் ஸ்டேட்டஸ் பகிரவும்',
+      kannada: '📲 ದಿನ ಭವಿಷ್ಯ ವಾಟ್ಸಾಪ್ ಸ್ಟೇಟಸ್ ಹಂಚಿಕೊಳ್ಳಿ',
+      malayalam: '📲 രാശിഫലം വാട്ട്സ്ആപ്പ് സ്റ്റാറ്റസ് പങ്കിടുക',
+      marathi: '📲 राशीभविष्य व्हॉट्सॲप स्टेटस शेअर करा',
+      gujarati: '📲 રાશિફળ વોટ્સએપ સ્ટેટસ શેર કરો',
+      bengali: '📲 রাশিফল হোয়াটসঅ্যাপ স্ট্যাটাস শেয়ার করুন',
+      punjabi: '📲 ਰਾਸ਼ੀਫਲ ਵਟਸਐਪ ਸਟੇਟਸ ਸਾਂਝਾ ਕਰੋ',
+      odia: '📲 ରାଶିଫଳ ହ୍ୱାଟ୍ସଆପ୍ ଷ୍ଟାଟସ୍ ଶେୟାର କରନ୍ତୁ',
+      assamese: '📲 ৰাশিফল হোৱাটছএপ ষ্টেটাছ শ্বেয়াৰ কৰক',
+      konkani: '📲 राशीभविष्य व्हॉट्सॲप स्टेटस वांटा',
+      nepali: '📲 राशिफल व्हाट्सएप स्टेटस सेयर गर्नुहोस्',
+      meitei: '📲 রাশিফল হোৱাতসএপ স্তেতস শিয়র তৌবীয়ু',
+      mizo: '📲 Horoscope WhatsApp Status sem rawh',
+      kashmiri: '📲 راشِ پھَل واٹس ایپ سٹیٹَس شیئر کٔرِو',
+      ladakhi: '📲 སྐར་རྩིས་WhatsAppབྱང་བུ་བགོ་འགྲེམས་མཛོད',
+    );
+  }
+
+  static String jathakamPosterTitle(BuildContext context) {
+    return context.strings.localized(
+      telugu: 'మీ వైదిక జన్మ కుండలి & జాతక చక్రం',
+      english: 'Your Vedic Horoscope & Natal Chart',
+      hindi: 'आपकी वैदिक जन्म कुंडली और राशिफल',
+      tamil: 'உங்கள் வேத ஜாதகம் & பிறப்பு விளக்கப்படம்',
+      kannada: 'ನಿಮ್ಮ ವೈದಿಕ ಜನ್ಮ ಕುಂಡಲಿ ಮತ್ತು ಜಾತಕ',
+      malayalam: 'നിങ്ങളുടെ വേദിക് ജാതകവും ജനന ചാർട്ടും',
+      marathi: 'तुमची वैदिक जन्मकुंडली आणि राशीभविष्य',
+      gujarati: 'તમારી વૈદિક જન્મ કુંડળી અને રાશિફળ',
+      bengali: 'আপনার বৈদিক জন্ম কুণ্ডলী ও রাশিফল',
+      punjabi: 'ਤੁਹਾਡੀ ਵੈਦਿਕ ਜਨਮ ਕੁੰਡਲੀ ਅਤੇ ਰਾਸ਼ੀਫਲ',
+      odia: 'ଆପଣଙ୍କ ବୈଦିକ ଜନ୍ମ କୁଣ୍ଡଳୀ ଓ ରାଶିଫଳ',
+      assamese: 'আপোনাৰ বৈদিক জন্ম কুণ্ডলী আৰু ৰাশিফল',
+      konkani: 'तुमची वैदीक जल्म कुंडली आनी राशीभविष्य',
+      nepali: 'तपाईंको वैदिक जन्म कुण्डली र राशिफल',
+      meitei: 'নহাক্কী বৈদিক কুন্দলি অমসুং রাশিফল',
+      mizo: 'I Vedic Horoscope leh Pian Ni Chart',
+      kashmiri: 'تُہنٛز کُنڈلی تہٕ راشِ پھَل',
+      ladakhi: 'ཁྱེད་ཀྱི་སྐར་རྩིས་དང་སྐྱེས་ཐོ',
+    );
+  }
+
+  static String lagnaLabel(BuildContext context) {
+    return context.strings.localized(
+      telugu: 'లగ్నం', english: 'Lagna', hindi: 'लग्न', tamil: 'லக்னம்',
+      kannada: 'ಲಗ್ನ', malayalam: 'ലഗ്നം', marathi: 'लग्न', gujarati: 'લગ્ન',
+      bengali: 'লগ্ন', punjabi: 'ਲਗਨ', odia: 'ଲଗ୍ନ', assamese: 'লগ্ন',
+      konkani: 'लग्न', nepali: 'लग्न', meitei: 'লগ্ন', mizo: 'Lagna',
+      kashmiri: 'لَگن', ladakhi: 'ལགྣ',
+    );
+  }
+
+  static String rasiLabel(BuildContext context) {
+    return context.strings.localized(
+      telugu: 'జన్మ రాశి', english: 'Moon Sign (Rasi)', hindi: 'जन्म राशि', tamil: 'ஜென்ம ராசி',
+      kannada: 'ಜನ್ಮ ರಾಶಿ', malayalam: 'ജന്മരാശി', marathi: 'जन्म रास', gujarati: 'જન્મ રાશિ',
+      bengali: 'জন্ম রাশি', punjabi: 'ਜਨਮ ਰਾਸ਼ੀ', odia: 'ଜନ୍ମ ରାଶି', assamese: 'জন্ম ৰাশি',
+      konkani: 'जल्म रास', nepali: 'जन्म राशि', meitei: 'পোকপগী রাশি', mizo: 'Rasi',
+      kashmiri: 'زَنٛم راشِ', ladakhi: 'སྐྱེས་རཱཤི',
+    );
+  }
 }

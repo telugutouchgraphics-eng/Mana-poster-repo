@@ -129,6 +129,10 @@ class RasiPhalamData {
     required this.isChandrashtamam,
     required this.remedyDevata,
     required this.favorableRating, // 1 to 5 stars
+    this.houseCategory = 3,
+    this.luckyColorIndex = 0,
+    this.favorableDirectionIndex = 0,
+    this.remedyDevataIndex = 0,
   });
 
   final int rasiIndex;
@@ -145,6 +149,10 @@ class RasiPhalamData {
   final bool isChandrashtamam;
   final String remedyDevata;
   final int favorableRating;
+  final int houseCategory;
+  final int luckyColorIndex;
+  final int favorableDirectionIndex;
+  final int remedyDevataIndex;
 }
 
 /// Upcoming traditional Hindu festivals and vratams
@@ -295,6 +303,11 @@ class PersonalKundaliData {
     required this.isBirthTimeEstimated,
     required this.disclaimerTelugu,
     required this.disclaimerEnglish,
+    this.runningMahaDashaLordIndex = 0,
+    this.runningAntarDashaLordIndex = 0,
+    this.sadeSatiStatusIndex = 0,
+    this.guruBalamStatusIndex = 0,
+    this.remedyDevataIndex = 0,
   });
 
   final int lagnaIndex;
@@ -340,4 +353,9 @@ class PersonalKundaliData {
   final bool isBirthTimeEstimated;
   final String disclaimerTelugu;
   final String disclaimerEnglish;
+  final int runningMahaDashaLordIndex;
+  final int runningAntarDashaLordIndex;
+  final int sadeSatiStatusIndex;
+  final int guruBalamStatusIndex;
+  final int remedyDevataIndex;
 }

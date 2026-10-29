@@ -277,6 +277,12 @@ class PersonalHoroscopeService {
         ? 'Favorable Jupiter Transit (House $jupiterHouseFromJanma)'
         : 'Moderate Jupiter Transit (House $jupiterHouseFromJanma)';
 
+    final sadeSatiStatusIndex = (saturnHouseFromJanma == 12 || saturnHouseFromJanma == 1 || saturnHouseFromJanma == 2)
+        ? 1
+        : (saturnHouseFromJanma == 8 || saturnHouseFromJanma == 4 ? 2 : 0);
+    final guruBalamStatusIndex = hasGuruBalam ? 0 : 1;
+    final remedyDevataIndex = isChandrashtamam ? 0 : (sadeSatiStatusIndex != 0 ? 0 : (hasGuruBalam ? 1 : 2));
+
     // 6. Daily Auspicious Score
     var score = 72;
     if (hasGuruBalam) score += 12;
@@ -338,7 +344,7 @@ class PersonalHoroscopeService {
       familyRelationshipsEnglish: highlights.$10,
       favorableHoursTelugu: todayPanchangam.abhijitMuhurtham,
       favorableHoursEnglish: todayPanchangam.abhijitMuhurtham,
-      cautionHoursTelugu: isChandrashtamam ? '${todayPanchangam.rahuKalam} మరియు ${todayPanchangam.varjyam}' : todayPanchangam.rahuKalam,
+      cautionHoursTelugu: isChandrashtamam ? '${todayPanchangam.rahuKalam}, ${todayPanchangam.varjyam}' : todayPanchangam.rahuKalam,
       cautionHoursEnglish: isChandrashtamam ? '${todayPanchangam.rahuKalam} and ${todayPanchangam.varjyam}' : todayPanchangam.rahuKalam,
       remedyDevataTelugu: remedies.$1,
       remedyDevataEnglish: remedies.$2,
@@ -347,6 +353,11 @@ class PersonalHoroscopeService {
       isBirthTimeEstimated: isBirthTimeEstimated,
       disclaimerTelugu: disclaimerTe,
       disclaimerEnglish: disclaimerEn,
+      runningMahaDashaLordIndex: currentMahaIndex,
+      runningAntarDashaLordIndex: currentAntarIndex,
+      sadeSatiStatusIndex: sadeSatiStatusIndex,
+      guruBalamStatusIndex: guruBalamStatusIndex,
+      remedyDevataIndex: remedyDevataIndex,
     );
   }
 
