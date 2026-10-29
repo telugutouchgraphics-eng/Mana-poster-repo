@@ -971,4 +971,50 @@ class PanchangamLocalization {
       ladakhi: 'ས་གནས་འདེམས་པ',
     );
   }
+
+  static String audioMuteTooltip(BuildContext context) {
+    return context.strings.localized(
+      telugu: 'భక్తి సంగీతం ఆపండి (Mute)',
+      english: 'Mute Spiritual Audio',
+      hindi: 'भक्ति संगीत बंद करें',
+      tamil: 'பக்தி இசையை முடக்கு',
+      kannada: 'ಭಕ್ತಿ ಸಂಗೀತ ನಿಲ್ಲಿಸಿ',
+      malayalam: 'ഭക്തി സംഗീതം നിശബ്ദമാക്കുക',
+      marathi: 'भक्ती संगीत बंद करा',
+      gujarati: 'ભક્તિ સંગીત બંધ કરો',
+      bengali: 'ভক্তি সঙ্গীত বন্ধ করুন',
+      punjabi: 'ਭਗਤੀ ਸੰਗੀਤ ਬੰਦ ਕਰੋ',
+      odia: 'ଭକ୍ତି ସଙ୍ଗୀତ ବନ୍ଦ କରନ୍ତୁ',
+      assamese: 'ভক্তি সঙ্গীত বন্ধ কৰক',
+      konkani: 'भक्ती संगीत बंद कराት',
+      nepali: 'भक्ति संगीत बन्द गर्नुहोस्',
+      meitei: 'ভক্তিসঙ্গীত থিংবীয়ু',
+      mizo: 'Pathian hla ti tawp rawh',
+      kashmiri: 'بَھگتی موٗسیٖقی کٔرِو بَند',
+      ladakhi: 'དད་པའི་རོལ་མོ་ཁ་བསྡུམས',
+    );
+  }
+
+  static String audioPlayTooltip(BuildContext context) {
+    return context.strings.localized(
+      telugu: 'భక్తి సంగీతం ప్లే చేయండి (Play)',
+      english: 'Play Spiritual Audio',
+      hindi: 'भक्ति संगीत चलाएं',
+      tamil: 'பக்தி இசையை இயக்கு',
+      kannada: 'ಭಕ್ತಿ ಸಂಗೀತ ಪ್ಲೇ ಮಾಡಿ',
+      malayalam: 'ഭക്തി സംഗീതം കേൾക്കുക',
+      marathi: 'भक्ती संगीत सुरू करा',
+      gujarati: 'ભક્તિ સંગીત ચાલુ કરો',
+      bengali: 'ভক্তি সঙ্গীত চালান',
+      punjabi: 'ਭਗਤੀ ਸੰਗੀਤ ਚਲਾਓ',
+      odia: 'ଭକ୍ତି ସଙ୍ଗୀତ ଚଲାନ୍ତୁ',
+      assamese: 'ভক্তি সঙ্গীত চলাওক',
+      konkani: 'भक्ती संगीत सुरू कराት',
+      nepali: 'भक्ति संगीत बजाउनुहोस्',
+      meitei: 'ভক্তিসঙ্গীত খোয়াহল্লু',
+      mizo: 'Pathian hla play rawh',
+      kashmiri: 'بَھگتی موٗسیٖقی کٔرِو چالوٗ',
+      ladakhi: 'དད་པའི་རོལ་མོ་གཏོང་བ',
+    );
+  }
 }

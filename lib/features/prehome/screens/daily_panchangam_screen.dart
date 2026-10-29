@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
@@ -34,6 +35,8 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
   bool _isSharing = false;
   bool _isFetchingLocation = false;
   bool _isDetectingLocation = true;
+  AudioPlayer? _audioPlayer;
+  bool _isAudioPlaying = false;
 
   PanchangamDayData? _panchangam;
   List<RasiPhalamData> _allRasiPhalalu = const [];
@@ -53,13 +56,49 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
     _loadSavedData();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _initLiveLocation();
+      _initBackgroundAudio();
     });
   }
 
   @override
   void dispose() {
     _tabController.dispose();
+    _audioPlayer?.stop();
+    _audioPlayer?.dispose();
     super.dispose();
+  }
+
+  Future<void> _initBackgroundAudio() async {
+    try {
+      final player = AudioPlayer();
+      _audioPlayer = player;
+      await player.setReleaseMode(ReleaseMode.loop);
+      await player.setVolume(0.35);
+      await player.play(AssetSource('audio/panchangam/om_chanting_ambient.m4a'));
+      if (mounted) {
+        setState(() {
+          _isAudioPlaying = true;
+        });
+      }
+    } catch (e) {
+      debugPrint('Background audio init error: $e');
+    }
+  }
+
+  Future<void> _toggleAudio() async {
+    final player = _audioPlayer;
+    if (player == null) return;
+    try {
+      if (_isAudioPlaying) {
+        await player.pause();
+        if (mounted) setState(() => _isAudioPlaying = false);
+      } else {
+        await player.resume();
+        if (mounted) setState(() => _isAudioPlaying = true);
+      }
+    } catch (e) {
+      debugPrint('Audio toggle error: $e');
+    }
   }
 
   void _recalculateData() {
@@ -623,6 +662,17 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
           ),
         ),
         actions: [
+          IconButton(
+            icon: Icon(
+              _isAudioPlaying ? Icons.volume_up_rounded : Icons.volume_off_rounded,
+              color: _isAudioPlaying ? const Color(0xFFF59E0B) : const Color(0xFF94A3B8),
+              size: 22,
+            ),
+            tooltip: _isAudioPlaying
+                ? PanchangamLocalization.audioMuteTooltip(context)
+                : PanchangamLocalization.audioPlayTooltip(context),
+            onPressed: _toggleAudio,
+          ),
           Padding(
             padding: const EdgeInsets.only(right: 10),
             child: InkWell(

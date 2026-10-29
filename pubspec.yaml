@@ -107,6 +107,7 @@ flutter:
     - assets/category_icons/
     - assets/admin_category_icons/
     - assets/audio/onboarding/
+    - assets/audio/panchangam/
     - assets/elements/political/party_logos/
     - assets/elements/regions/logos/
 
