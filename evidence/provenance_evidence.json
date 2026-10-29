@@ -1,0 +1,33 @@
+{
+  "astronomy_engine_v2_1_8": {
+    "astronomy_license": {
+      "url": "https://raw.githubusercontent.com/cosinekitty/astronomy/v2.1.8/LICENSE",
+      "sha256": "b4d9dd0fd80fce3879c4cd9e3754364f74fc5ec046f33276475ba3876785c8b7",
+      "size_bytes": 1095,
+      "verified": true
+    },
+    "astronomy_h": {
+      "url": "https://raw.githubusercontent.com/cosinekitty/astronomy/v2.1.8/source/c/astronomy.h",
+      "sha256": "392d6a06633158715a157a1987085aa21fd636fe635d7ad519b365244e4ab34f",
+      "size_bytes": 62052,
+      "verified": true
+    },
+    "astronomy_c": {
+      "url": "https://raw.githubusercontent.com/cosinekitty/astronomy/v2.1.8/source/c/astronomy.c",
+      "sha256": "838a4cca4ea5eec72480dd5cd7f9b7a2aa5af2bed8e82944eab8e256743cd633",
+      "size_bytes": 464661,
+      "verified": true
+    }
+  },
+  "calendar_reform_committee_1955": {
+    "identifier": "dli.csl.963",
+    "meta_xml_url": "https://archive.org/download/dli.csl.963/dli.csl.963_meta.xml",
+    "meta_xml_sha256": "abaae2510ac31aaded2c7e945f7131a8bc62dcea625bcac46325d2d660a9f653",
+    "verified": true
+  },
+  "nasa_jpl_horizons_dev_validation": {
+    "source": "NASA/JPL Horizons API",
+    "version": "1.2",
+    "status": "LIVE_VERIFIED"
+  }
+}

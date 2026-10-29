@@ -7762,6 +7762,34 @@ class _HomeScreenState extends State<HomeScreen>
       dynamicCategories,
       partyCategories,
     );
+    if (_religionPreference == AppReligionPreference.hindu ||
+        _religionPreference == AppReligionPreference.all) {
+      final panchangamChip = _CategoryChipData(
+        slug: 'daily_panchangam',
+        label: context.strings.localized(
+          telugu: '🪔 పంచాంగం & జాతకం',
+          english: '🪔 Panchangam & Horoscope',
+          hindi: '🪔 पंचांग और राशिफल',
+          tamil: '🪔 பஞ்சாங்கம் & ஜாதகம்',
+          kannada: '🪔 ಪಂಚಾಂಗ & ಜಾತಕ',
+          malayalam: '🪔 പഞ്ചാംഗവും ജാതകവും',
+          marathi: '🪔 पंचांग आणि भविष्य',
+          gujarati: '🪔 પંચાંગ અને રાશિફળ',
+          bengali: '🪔 পঞ্চাঙ্গ ও রাশিফল',
+          punjabi: '🪔 ਪੰਚਾਂਗ ਅਤੇ ਰਾਸ਼ੀਫਲ',
+          odia: '🪔 ପଞ୍ଚାଙ୍ଗ ଓ ରାଶିଫଳ',
+          assamese: '🪔 পঞ্চাঙ্গ আৰু ৰাশিফল',
+          konkani: '🪔 पंचांग आनी राशीभविष्य',
+          nepali: '🪔 पञ्चाङ्ग र राशिफल',
+          meitei: '🪔 পনচাং অমসুং রাসিফল',
+          mizo: '🪔 Panchangam & Horoscope',
+          kashmiri: '🪔 پنچانگ تہٕ راشِ پھل',
+          ladakhi: '🪔 ལོ་ཐོ་དང་སྐར་རྩིས',
+        ),
+      );
+      final insertIndex = categories.length > 1 ? 1 : 0;
+      categories.insert(insertIndex, panchangamChip);
+    }
     _homeDebugLog(
       '[CategoryList] slugs=${categories.map((item) => _normalizeTag(item.slug)).join(",")}',
     );
@@ -8605,6 +8633,10 @@ class _HomeScreenState extends State<HomeScreen>
   }
 
   void _selectCategory(String slug) {
+    if (slug == 'daily_panchangam' || slug == 'panchangam') {
+      Navigator.pushNamed(context, AppRoutes.dailyPanchangam);
+      return;
+    }
     if (slug == _moreCategorySlug) {
       unawaited(_openMoreCategorySheet());
       return;
