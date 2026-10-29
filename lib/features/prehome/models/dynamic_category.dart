@@ -25,11 +25,41 @@ class DynamicLocalizedTitle {
     required this.telugu,
     required this.english,
     required this.hindi,
+    this.tamil,
+    this.kannada,
+    this.malayalam,
+    this.marathi,
+    this.gujarati,
+    this.bengali,
+    this.punjabi,
+    this.odia,
+    this.assamese,
+    this.konkani,
+    this.nepali,
+    this.meitei,
+    this.mizo,
+    this.kashmiri,
+    this.ladakhi,
   });
 
   final String telugu;
   final String english;
   final String hindi;
+  final String? tamil;
+  final String? kannada;
+  final String? malayalam;
+  final String? marathi;
+  final String? gujarati;
+  final String? bengali;
+  final String? punjabi;
+  final String? odia;
+  final String? assamese;
+  final String? konkani;
+  final String? nepali;
+  final String? meitei;
+  final String? mizo;
+  final String? kashmiri;
+  final String? ladakhi;
 
   String resolve(AppLanguage language) => AppStrings(
     language,
@@ -37,21 +67,21 @@ class DynamicLocalizedTitle {
     telugu: telugu,
     english: english,
     hindi: hindi,
-    tamil: english,
-    kannada: english,
-    malayalam: english,
-    marathi: hindi,
-    gujarati: hindi,
-    bengali: english,
-    punjabi: hindi,
-    odia: english,
-    assamese: english,
-    konkani: hindi,
-    nepali: hindi,
-    meitei: english,
-    mizo: english,
-    kashmiri: hindi,
-    ladakhi: english,
+    tamil: tamil,
+    kannada: kannada,
+    malayalam: malayalam,
+    marathi: marathi,
+    gujarati: gujarati,
+    bengali: bengali,
+    punjabi: punjabi,
+    odia: odia,
+    assamese: assamese,
+    konkani: konkani,
+    nepali: nepali,
+    meitei: meitei,
+    mizo: mizo,
+    kashmiri: kashmiri,
+    ladakhi: ladakhi,
   );
 }
 

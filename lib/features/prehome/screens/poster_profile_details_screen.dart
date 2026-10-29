@@ -3131,13 +3131,33 @@ class _ProfileSavedCutoutTileState extends State<_ProfileSavedCutoutTile> {
       if (!mounted) {
         return;
       }
+      final cropTitle = context.strings.localized(
+        telugu: 'ఫోటో క్రాప్ చేయండి',
+        english: 'Crop Photo',
+        hindi: 'फोटो क्रॉप करें',
+        tamil: 'புகைப்படத்தை செதுக்கு',
+        kannada: 'ಫೋಟೋ ಕ್ರಾಪ್ ಮಾಡಿ',
+        malayalam: 'ഫോട്ടോ ക്രോപ്പ് ചെയ്യുക',
+        marathi: 'फोटो क्रॉप करा',
+        gujarati: 'ફોટો ક્રોપ કરો',
+        bengali: 'ছবি ক্রপ করুন',
+        punjabi: 'ਫੋਟੋ ਕ੍ਰੌਪ ਕਰੋ',
+        odia: 'ଫଟୋ କ୍ରପ୍ କରନ୍ତୁ',
+        assamese: 'ফটো ক্ৰপ কৰক',
+        konkani: 'फोटो क्रॉप करात',
+        nepali: 'फोटो क्रप गर्नुहोस्',
+        meitei: 'ফোতো ক্রোপ তৌবীয়ু',
+        mizo: 'Thlalak tan rawh',
+        kashmiri: 'فوٹوٗ کٔرِو کراپ',
+        ladakhi: 'འདྲ་པར་བཅད་གཏུབ་བྱེད',
+      );
       final cropped = await ImageCropper().cropImage(
         sourcePath: stagedCropSourceFile.path,
         compressFormat: ImageCompressFormat.png,
         compressQuality: 100,
         uiSettings: <PlatformUiSettings>[
           AndroidUiSettings(
-            toolbarTitle: 'Crop Photo',
+            toolbarTitle: cropTitle,
             toolbarColor: const Color(0xFF0F172A),
             toolbarWidgetColor: Colors.white,
             backgroundColor: const Color(0xFF0F172A),
@@ -3146,7 +3166,7 @@ class _ProfileSavedCutoutTileState extends State<_ProfileSavedCutoutTile> {
             lockAspectRatio: false,
           ),
           IOSUiSettings(
-            title: 'Crop Photo',
+            title: cropTitle,
             aspectRatioLockEnabled: false,
             rotateButtonsHidden: false,
           ),

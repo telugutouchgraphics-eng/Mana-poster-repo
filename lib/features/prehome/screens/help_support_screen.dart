@@ -563,8 +563,6 @@ class _HelpSupportCopy {
 
   final AppLanguage language;
 
-  bool get _isTelugu => language == AppLanguage.telugu;
-
   static const Map<String, Map<AppLanguage, String>> _helpDictionary = {
     'Help & Support': {
       AppLanguage.hindi: 'सहायता और समर्थन',
@@ -1048,59 +1046,219 @@ class _HelpSupportCopy {
         '\u0C38\u0C2A\u0C4B\u0C30\u0C4D\u0C1F\u0C4D \u0C07\u0C2E\u0C46\u0C2F\u0C3F\u0C32\u0C4D \u0C15\u0C3E\u0C2A\u0C40 \u0C05\u0C2F\u0C3F\u0C02\u0C26\u0C3F.',
     english: 'Support email copied.',
   );
-  List<_HelpFaqItem> get faqs => _isTelugu
-      ? const <_HelpFaqItem>[
-          _HelpFaqItem(
-            question: 'లాగిన్ పనిచేయకపోతే ఏమి చేయాలి?',
-            answer:
-                '1) ఇంటర్నెట్ కనెక్షన్ సరిగ్గా ఉందో చూడండి.\n2) ఇమెయిల్, పాస్‌వర్డ్ సరిగా ఇచ్చారో పరిశీలించండి.\n3) అవసరమైతే Forgot Password ఉపయోగించండి.\n4) Google Sign-In అయితే account permission ఇవ్వబడిందో చూడండి.',
-          ),
-          _HelpFaqItem(
-            question: 'Community image/quote upload పనిచేయకపోతే?',
-            answer:
-                '1) Image upload అయితే Photos లేదా media permission ఇచ్చారో చూడండి.\n2) Quote-only అయితే text ఖాళీగా లేకుండా ఉందో చూడండి.\n3) చాలా పెద్ద image అయితే చిన్న ఫైల్‌తో ప్రయత్నించండి.\n4) Submit అయిన తర్వాత manager review పూర్తయ్యాక మాత్రమే poster app category లో కనిపిస్తుంది.',
-          ),
-          _HelpFaqItem(
-            question: 'పోస్టర్ సేవ్ లేదా ఎగుమతి విఫలమైతే?',
-            answer:
-                '1) ఫోన్‌లో ఖాళీ స్టోరేజ్ ఉందో చూడండి.\n2) సేవ్ లేదా ఎగుమతి జరుగుతున్న సమయంలో యాప్‌ను వెనుకకు పంపకండి.\n3) మరోసారి ప్రయత్నించండి.\n4) సమస్య అలాగే ఉంటే స్క్రీన్‌షాట్‌తో సపోర్ట్‌కు మెయిల్ పంపండి.',
-          ),
-          _HelpFaqItem(
-            question: 'సబ్‌స్క్రిప్షన్ గురించి సందేహం ఉంటే?',
-            answer:
-                'ట్రయల్ ప్లాన్ ${SubscriptionPlanConfig.trialDays} రోజులకు ${SubscriptionPlanConfig.trialPriceDisplay}. ${SubscriptionPlanConfig.trialDays} రోజుల లోపు క్యాన్సిల్ చేయకపోతే నెలకు ${SubscriptionPlanConfig.monthlyPriceDisplay} ఆటో రిన్యువల్ ఉంటుంది. ఈ ప్లాన్ పోస్టర్ క్రియేషన్ మరియు ఎగుమతులకు ఉపయోగపడుతుంది.',
-          ),
-          _HelpFaqItem(
-            question: 'యాప్ స్లోగా ఉంటే లేదా వింతగా ప్రవర్తిస్తే?',
-            answer:
-                '1) యాప్‌ను పూర్తిగా మూసి మళ్లీ తెరవండి.\n2) ఫోన్‌ను రీస్టార్ట్ చేయండి.\n3) వెనుక భాగంలో నడుస్తున్న పెద్ద apps ను మూసివేయండి.\n4) సమస్య ఏ దశలో వస్తుందో సపోర్ట్‌కు పంపండి.',
-          ),
-        ]
-      : const <_HelpFaqItem>[
-          _HelpFaqItem(
-            question: 'What should I do if login fails?',
-            answer:
-                '1) Check your internet connection.\n2) Confirm the email and password.\n3) Use Forgot Password if needed.\n4) For Google Sign-In, make sure account permissions are granted.',
-          ),
-          _HelpFaqItem(
-            question: 'What if community image/quote upload is not working?',
-            answer:
-                '1) For image upload, check photos or media permission.\n2) For quote-only upload, make sure the text is not empty.\n3) Try a smaller image file if needed.\n4) After submit, the poster appears in the app category only after manager review.',
-          ),
-          _HelpFaqItem(
-            question: 'What if save or export fails?',
-            answer:
-                '1) Make sure the device has enough free storage.\n2) Keep the app in the foreground while exporting.\n3) Try again once.\n4) If the issue continues, email support with a screenshot.',
-          ),
-          _HelpFaqItem(
-            question: 'What if I have subscription-related doubts?',
-            answer:
-                'The trial plan is ${SubscriptionPlanConfig.trialPriceDisplay} for ${SubscriptionPlanConfig.trialDays} days. If not cancelled within ${SubscriptionPlanConfig.trialDays} days, the subscription auto-renews at ${SubscriptionPlanConfig.monthlyPriceDisplay} per month. The plan supports poster creation and exports.',
-          ),
-          _HelpFaqItem(
-            question: 'What if the app is slow or behaving unexpectedly?',
-            answer:
-                '1) Fully close and reopen the app.\n2) Restart the device.\n3) Close heavy background apps.\n4) Send the exact steps of the issue to support.',
-          ),
-        ];
+  List<_HelpFaqItem> get faqs {
+    final s = AppStrings(language);
+    return <_HelpFaqItem>[
+      _HelpFaqItem(
+        question: s.localized(
+          telugu: 'లాగిన్ పనిచేయకపోతే ఏమి చేయాలి?',
+          english: 'What should I do if login fails?',
+          hindi: 'यदि लॉगिन काम न करे तो क्या करें?',
+          tamil: 'உள்நுழைவு தோல்வியடைந்தால் என்ன செய்வது?',
+          kannada: 'ಲಾಗಿನ್ ವಿಫಲವಾದರೆ ಏನು ಮಾಡಬೇಕು?',
+          malayalam: 'ലോഗിൻ പരാജയപ്പെട്ടാൽ എന്തുചെയ്യണം?',
+          marathi: 'लॉगिन अयशस्वी झाल्यास काय करावे?',
+          gujarati: 'જો લૉગિન નિષ્ફળ જાય તો શું કરવું?',
+          bengali: 'লগইন ব্যর্থ হলে কী করবেন?',
+          punjabi: 'ਜੇ ਲੌਗਇਨ ਅਸਫ਼ਲ ਰਹੇ ਤਾਂ ਕੀ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ?',
+          odia: 'ଲଗଇନ୍ ବିଫଳ ହେଲେ କ’ଣ କରିବେ?',
+          assamese: 'লগইন ব্যৰ্থ হ’লে কি কৰিব?',
+          konkani: 'लॉगिन जालें ना जाल्यार कितें करचें?',
+          nepali: 'लगइन असफल भएमा के गर्ने?',
+          meitei: 'লগইন য়াদবা তারবদি করি তৌগদগে?',
+          mizo: 'Login theih loh chuan engtin nge tih tur?',
+          kashmiri: 'اگر لاگ اِن گۆم نہٕ تَلِہ کیاہ کَرُن؟',
+          ladakhi: 'ནང་འཛུལ་མ་ཐུབ་ན་ཅི་ཞིག་བྱེད་དགོས།',
+        ),
+        answer: s.localized(
+          telugu: '1) ఇంటర్నెట్ కనెక్షన్ సరిగ్గా ఉందో చూడండి.\n2) ఇమెయిల్, పాస్‌వర్డ్ సరిగా ఇచ్చారో పరిశీలించండి.\n3) అవసరమైతే Forgot Password ఉపయోగించండి.\n4) Google Sign-In అయితే account permission ఇవ్వబడిందో చూడండి.',
+          english: '1) Check your internet connection.\n2) Confirm the email and password.\n3) Use Forgot Password if needed.\n4) For Google Sign-In, make sure account permissions are granted.',
+          hindi: '1) इंटरनेट कनेक्शन जांचें।\n2) ईमेल और पासवर्ड की पुष्टि करें।\n3) जरूरत पड़ने पर Forgot Password का उपयोग करें।\n4) Google Sign-In के लिए अकाउंट अनुमति जांचें।',
+          tamil: '1) இணைய இணைப்பைச் சரிபார்க்கவும்.\n2) மின்னஞ்சல் மற்றும் கடவுச்சொல்லை உறுதிப்படுத்தவும்.\n3) தேவைப்பட்டால் Forgot Password பயன்படுத்தவும்.\n4) Google Sign-In அனுமதி வழங்கப்பட்டுள்ளதா எனப் பார்க்கவும்.',
+          kannada: '1) ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ.\n2) ಇಮೇಲ್ ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಸರಿಯಾಗಿದೆಯೇ ಖಚಿತಪಡಿಸಿ.\n3) ಅಗತ್ಯವಿದ್ದರೆ Forgot Password ಬಳಸಿ.\n4) Google Sign-In ಅನುಮತಿ ನೀಡಲಾಗಿದೆಯೇ ನೋಡಿ.',
+          malayalam: '1) ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കുക.\n2) ഇമെയിലും പാസ്‌വേഡും സ്ഥിരീകരിക്കുക.\n3) ആവശ്യമെങ്കിൽ Forgot Password ഉപയോഗിക്കുക.\n4) Google Sign-In അനുമതി നൽകിയിട്ടുണ്ടോ എന്ന് പരിശോധിക്കുക.',
+          marathi: '1) इंटरनेट कनेक्शन तपासा.\n2) ईमेल आणि पासवर्ड तपासा.\n3) आवश्यक असल्यास Forgot Password वापरा.\n4) Google Sign-In साठी परवानगी दिली आहे का ते तपासा.',
+          gujarati: '1) ઇન્ટરનેટ કનેક્શન તપાસો.\n2) ઇમેઇલ અને પાસવર્ડ ચકાસો.\n3) જરૂર હોય તો Forgot Password નો ઉપયોગ કરો.\n4) Google Sign-In માટે એકાઉન્ટ પરવાનગી આપી છે કે નહીં તે જુઓ.',
+          bengali: '1) ইন্টারনেট সংযোগ পরীক্ষা করুন।\n2) ইমেল এবং পাসওয়ার্ড নিশ্চিত করুন।\n3) প্রয়োজনে Forgot Password ব্যবহার করুন।\n4) Google Sign-In এর জন্য অনুমতি দেওয়া আছে কিনা দেখুন।',
+          punjabi: '1) ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਦੀ ਜਾਂਚ ਕਰੋ।\n2) ਈਮੇਲ ਅਤੇ ਪਾਸਵਰਡ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ।\n3) ਲੋੜ ਪੈਣ ਤੇ Forgot Password ਵਰਤੋ।\n4) Google Sign-In ਇਜਾਜ਼ਤ ਦੀ ਜਾਂਚ ਕਰੋ।',
+          odia: '1) ଇଣ୍ଟରନେଟ୍ ସଂଯୋଗ ଯାଞ୍ଚ କରନ୍ତୁ।\n2) ଇମେଲ୍ ଏବଂ ପାସୱାର୍ଡ ନିଶ୍ଚିତ କରନ୍ତୁ।\n3) ଆବଶ୍ୟକ ହେଲେ Forgot Password ବ୍ୟବହାର କରନ୍ତୁ।\n4) Google Sign-In ଅନୁମତି ଯାଞ୍ଚ କରନ୍ତୁ।',
+          assamese: '1) ইণ্টাৰনেট সংযোগ পৰীক্ষা কৰক।\n2) ইমেইল আৰু পাছৱৰ্ড নিশ্চিত কৰক।\n3) প্ৰয়োজন হ’লে Forgot Password ব্যৱহাৰ কৰক।\n4) Google Sign-In অনুমতি পৰীক্ষা কৰক।',
+          konkani: '1) इंटरनेट कनेक्शन तपासा.\n2) ईमेल आनी पासवर्ड खात्री करात.\n3) गरज पडल्यार Forgot Password वापरा.\n4) Google Sign-In खातीर परवानगी दिल्या काय ना तें पळयात.',
+          nepali: '1) इन्टरनेट जडान जाँच गर्नुहोस्।\n2) इमेल र पासवर्ड पुष्टि गर्नुहोस्।\n3) आवश्यक भएमा Forgot Password प्रयोग गर्नुहोस्।\n4) Google Sign-In अनुमतिको पुष्टि गर्नुहोस्।',
+          meitei: '1) ইন্টারনেট কন্নেক্সন য়েংবীয়ু।\n2) ইমেল অমসুং পাসৱার্দ চুম্ব্রা য়েংবীয়ু।\n3) মথৌ তারবদি Forgot Password শীজিন্নবীয়ু।\n4) Google Sign-In পার্মিসন য়াওব্রা য়েংবীয়ু।',
+          mizo: '1) Internet connection check rawh.\n2) Email leh password confirm rawh.\n3) A ngaih chuan Forgot Password hmang rawh.\n4) Google Sign-In permission pe em tih en rawh.',
+          kashmiri: '1) اِنٹرنیٚٹ کَنیکشن کٔرِو چیک۔\n2) ای میل تہٕ پاسوَرڈ کٔرِو پَکَہ۔\n3) ضروٗرتھ پؠنہٕ پؠٹھ کٔریو Forgot Password اِستعمال۔\n4) Google Sign-In اِجازت کٔرِو چیک۔',
+          ladakhi: '1) དྲ་རྒྱའི་མཐུད་ལམ་ཞིབ་བཤེར་གྱིས།\n2) གློག་འཕྲིན་དང་གསང་ཚིག་ངེས་གཏན་བཟོས།\n3) དགོས་གལ་བྱུང་ན་ Forgot Password སྤྱོད།\n4) Google Sign-In ཆོག་མཆན་ཡོད་མེད་ལྟོས།',
+        ),
+      ),
+      _HelpFaqItem(
+        question: s.localized(
+          telugu: 'Community image/quote upload పనిచేయకపోతే?',
+          english: 'What if community image/quote upload is not working?',
+          hindi: 'यदि कम्युनिटी इमेज/कोट अपलोड काम न करे तो?',
+          tamil: 'சமூக படம்/மேற்கோள் பதிவேற்றம் வேலை செய்யவில்லை என்றால்?',
+          kannada: 'ಕಮ್ಯುನಿಟಿ ಇಮೇಜ್/ಕೋಟ್ ಅಪ್‌ಲೋಡ್ ಕೆಲಸ ಮಾಡದಿದ್ದರೆ?',
+          malayalam: 'കമ്മ്യൂണിറ്റി ഇമേജ്/കോട്ട് അപ്‌ലോഡ് പ്രവർത്തിക്കുന്നില്ലെങ്കിൽ?',
+          marathi: 'कम्युनिटी इमेज/कोट अपलोड काम करत नसल्यास?',
+          gujarati: 'જો સમુદાય ઇમેજ/કોટ અપલોડ કામ ન કરતું હોય તો?',
+          bengali: 'কমিউনিটি ছবি/উদ্ধৃতি আপলোড কাজ না করলে কী করবেন?',
+          punjabi: 'ਜੇ ਕਮਿਊਨਿਟੀ ਚਿੱਤਰ/ਕੋਟ ਅੱਪਲੋਡ ਕੰਮ ਨਾ ਕਰੇ ਤਾਂ?',
+          odia: 'କମ୍ୟୁନିଟି ଇମେଜ୍/କୋଟ୍ ଅପଲୋଡ୍ କାମ ନକଲେ?',
+          assamese: 'কমিউনিটি ফটো/উদ্ধৃতি আপলোড কাম নকৰিলে?',
+          konkani: 'कम्युनिटी इमेज/कोट अपलोड कामाक येना जाल्यार?',
+          nepali: 'कम्युनिटी फोटो/उद्धरण अपलोड काम नगरेमा?',
+          meitei: 'কম্যুনিটি ইমেজ/কোট অপলোদ তৌবা য়াদরবদি?',
+          mizo: 'Community image/quote upload a theih loh chuan?',
+          kashmiri: 'اگر کمِیوٗنِٹی تصویٖر یا کوٹ اَپلوڈ گۆم نہٕ؟',
+          ladakhi: 'སྤྱི་ཚོགས་འདྲ་པར་རམ་ལུང་འདྲེན་ཡར་འཇུག་མ་ཐུབ་ན།',
+        ),
+        answer: s.localized(
+          telugu: '1) Image upload అయితే Photos లేదా media permission ఇచ్చారో చూడండి.\n2) Quote-only అయితే text ఖాళీగా లేకుండా ఉందో చూడండి.\n3) చాలా పెద్ద image అయితే చిన్న ఫైల్‌తో ప్రయత్నించండి.\n4) Submit అయిన తర్వాత manager review పూర్తయ్యాక మాత్రమే poster app category లో కనిపిస్తుంది.',
+          english: '1) For image upload, check photos or media permission.\n2) For quote-only upload, make sure the text is not empty.\n3) Try a smaller image file if needed.\n4) After submit, the poster appears in the app category only after manager review.',
+          hindi: '1) इमेज अपलोड के लिए फोटो या मीडिया अनुमति जांचें।\n2) केवल कोट अपलोड के लिए टेक्स्ट खाली न हो।\n3) जरूरत पड़ने पर छोटी इमेज फाइल से प्रयास करें।\n4) सबमिट के बाद मैनेजर रिव्यू पूरा होने पर ही पोस्टर ऐप में दिखेगा।',
+          tamil: '1) பட பதிவேற்றத்திற்கு மீடியா அனுமதியைச் சரிபார்க்கவும்.\n2) மேற்கோளுக்கு உரை காலியாக இல்லாமல் இருப்பதை உறுதிசெய்யவும்.\n3) சிறிய கோப்புடன் முயற்சிக்கவும்.\n4) மதிப்பாய்வு முடிந்த பிறகே போஸ்டர் தோன்றும்.',
+          kannada: '1) ಫೋಟೋ ಅಪ್‌ಲೋಡ್‌ಗಾಗಿ ಮೀಡಿಯಾ ಅನುಮತಿಯನ್ನು ಪರಿಶೀಲಿಸಿ.\n2) ಕೋಟ್‌ಗಾಗಿ ಪಠ್ಯ ಖಾಲಿಯಾಗಿಲ್ಲವೇ ಖಚಿತಪಡಿಸಿ.\n3) ಸಣ್ಣ ಇಮೇಜ್ ಫೈಲ್‌ನೊಂದಿಗೆ ಪ್ರಯತ್ನಿಸಿ.\n4) ಪರಿಶೀಲನೆ ಪೂರ್ಣಗೊಂಡ ನಂತರವೇ ಪೋಸ್ಟರ್ ಕಾಣಿಸುತ್ತದೆ.',
+          malayalam: '1) ഇമേജ് അപ്‌ലോഡിനായി മീഡിയ അനുമതി നൽകിയിട്ടുണ്ടോ എന്ന് പരിശോധിക്കുക.\n2) ടെക്സ്റ്റ് ശൂന്യമല്ലെന്ന് ഉറപ്പാക്കുക.\n3) ചെറിയ ഫയൽ ഉപയോഗിച്ച് ശ്രമിക്കുക.\n4) അവലോകനം പൂർത്തിയായ ശേഷമേ പോസ്റ്റർ കാണിക്കൂ.',
+          marathi: '1) इमेज अपलोडसाठी मीडिया परवानगी दिली आहे का ते तपासा.\n2) कोटसाठी मजकूर रिकामा नाही याची खात्री करा.\n3) लहान फाइलने प्रयत्न करा.\n4) पुनरावलोकन पूर्ण झाल्यावरच पोस्टर श्रेणीमध्ये दिसेल.',
+          gujarati: '1) ઇમેજ અપલોડ માટે મીડિયા પરવાનગી ચકાસો.\n2) લખાણ ખાલી નથી તેની ખાતરી કરો.\n3) નાની ફાઇલ સાથે પ્રયાસ કરો.\n4) સમીક્ષા પછી જ પોસ્ટર એપ્લિકેશનમાં દેખાશે.',
+          bengali: '1) ছবি আপলোডের জন্য মিডিয়ার অনুমতি পরীক্ষা করুন।\n2) উদ্ধৃতিটির টেক্সট খালি নেই তা নিশ্চিত করুন।\n3) ছোট ফাইল দিয়ে চেষ্টা করুন।\n4) পর্যালোচনার পরেই পোস্টারটি অ্যাপে দেখা যাবে।',
+          punjabi: '1) ਚਿੱਤਰ ਅੱਪਲੋਡ ਲਈ ਮੀਡੀਆ ਇਜਾਜ਼ਤ ਦੀ ਜਾਂਚ ਕਰੋ।\n2) ਕੋਟ ਲਈ ਟੈਕਸਟ ਖਾਲੀ ਨਾ ਹੋਵੇ।\n3) ਛੋਟੀ ਫਾਈਲ ਨਾਲ ਕੋਸ਼ਿਸ਼ ਕਰੋ।\n4) ਸਮੀਖਿਆ ਤੋਂ ਬਾਅਦ ਹੀ ਪੋਸਟਰ ਐਪ ਵਿੱਚ ਦਿਖਾਈ ਦੇਵੇਗਾ।',
+          odia: '1) ଫଟୋ ଅପଲୋଡ୍ ପାଇଁ ମିଡିଆ ଅନୁମତି ଯାଞ୍ଚ କରନ୍ତୁ।\n2) ଲେଖା ଖାଲି ନାହିଁ ତାହା ନିଶ୍ଚିତ କରନ୍ତୁ।\n3) ଛୋଟ ଫାଇଲ୍ ସହିତ ଚେଷ୍ଟା କରନ୍ତୁ।\n4) ସମୀକ୍ଷା ପରେ ହିଁ ପୋଷ୍ଟର ଦେଖାଯିବ।',
+          assamese: '1) ফটো আপলোডৰ বাবে মিডিয়া অনুমতি পৰীক্ষা কৰক।\n2) পাঠ খালী নহয় বুলি নিশ্চিত কৰক।\n3) সৰু ফাইল ব্যৱহাৰ কৰক।\n4) পৰ্যালোচনাৰ পিছতহে পোষ্টাৰখন দেখুওৱা হ’ব।',
+          konkani: '1) फोटो अपलोड खातीर मीडिया परवानगी दिल्या काय ना तें पळयात.\n2) कोट खातीर मजकूर रितो ना हाची खात्री करात.\n3) ल्हान फायली सयत यत्न करात.\n4) तपासून जाल्या उपरांतच पोस्टर दिसतलो.',
+          nepali: '1) फोटो अपलोडका लागि मिडिया अनुमति जाँच गर्नुहोस्।\n2) कोटको लागि पाठ खाली छैन भनी सुनिश्चित गर्नुहोस्।\n3) सानो फाइल प्रयोग गर्नुहोस्।\n4) समीक्षा पूरा भएपछि मात्र पोस्टर देखिनेछ।',
+          meitei: '1) ফোতো অপলোদকীদমক মেদিয়া পার্মিসন য়েংবীয়ু।\n2) কোত অদু হাংদনা লৈব্রা য়েংবীয়ু।\n3) অপীকপা ফাইলেগা হোৎনবীয়ু।\n4) রিভ্যু তৌরবা মতুংদা পোস্তর উদোক্কনি।',
+          mizo: '1) Image upload tan media permission en rawh.\n2) Quote upload tan thu a awm ngei em tih en rawh.\n3) File te zawk hmang la.\n4) En chian a nih hnuah chauh poster a lang ang.',
+          kashmiri: '1) فوٹوٗ اَپلوڈ خٲطِر مِیٖڈیا اِجازت کٔرِو چیک۔\n2) کوٹ خٲطِر ٹؠکسٹ خٲلی مَہ آسِو۔\n3) لۄکٕٹ فٲیل کٔرِو کوشِش۔\n4) ریویو پتہٕ ظٲہِر گژھِ پۄسٹر۔',
+          ladakhi: '1) འདྲ་པར་ཡར་འཇུག་ལ་བརྒྱུད་ལམ་ཆོག་མཆན་ལྟོས།\n2) ལུང་འདྲེན་ཡི་གེ་སྟོང་པ་མེད་པ་གཏན་འཁེལ་བྱོས།\n3) ཡིག་ཆ་ཆུང་བའི་ཐོག་ནས་འབད་བརྩོན་གྱིས།\n4) བསྐྱར་ཞིབ་བྱས་རྗེས་པོསྚར་ཐོན་ཡོང་།',
+        ),
+      ),
+      _HelpFaqItem(
+        question: s.localized(
+          telugu: 'పోస్టర్ సేవ్ లేదా ఎగుమతి విఫలమైతే?',
+          english: 'What if save or export fails?',
+          hindi: 'यदि पोस्टर सेव या एक्सपोर्ट विफल हो जाए तो?',
+          tamil: 'போஸ்டரை சேமிக்க அல்லது ஏற்றுமதி செய்ய முடியாவிட்டால்?',
+          kannada: 'ಪೋಸ್ಟರ್ ಸೇವ್ ಅಥವಾ ಎಕ್ಸ್‌ಪೋರ್ಟ್ ವಿಫಲವಾದರೆ?',
+          malayalam: 'പോസ്റ്റർ സേവ് അല്ലെങ്കിൽ എക്സ്പോർട്ട് പരാജയപ്പെട്ടാൽ?',
+          marathi: 'पोस्टर सेव्ह किंवा एक्सपोर्ट अयशस्वी झाल्यास?',
+          gujarati: 'જો પોસ્ટર સેવ અથવા એક્સપોર્ટ નિષ્ફળ જાય તો?',
+          bengali: 'পোস্টার সংরক্ষণ বা এক্সপোর্ট ব্যর্থ হলে কী করবেন?',
+          punjabi: 'ਜੇ ਪੋਸਟਰ ਸੇਵ ਜਾਂ ਐਕਸਪੋਰਟ ਅਸਫ਼ਲ ਰਹੇ ਤਾਂ?',
+          odia: 'ପୋଷ୍ଟର ସେଭ୍ କିମ୍ବା ଏକ୍ସପୋର୍ଟ ବିଫଳ ହେଲେ?',
+          assamese: 'পোষ্টাৰ সংৰক্ষণ বা এক্সপ’ৰ্ট ব্যৰ্থ হ’লে?',
+          konkani: 'पोस्टर जतन वा एक्सपोर्ट जालें ना जाल्यार?',
+          nepali: 'पोस्टर बचत वा निर्यात असफल भएमा?',
+          meitei: 'পোস্তর সেভ নত্রগা এক্সপোর্ত তৌবা য়াদরবদি?',
+          mizo: 'Save emaw export theih loh chuan?',
+          kashmiri: 'اگر پۄسٹر سیو یا اؠکسپورٹ گۆم نہٕ؟',
+          ladakhi: 'པོསྚར་ཉར་ཚགས་སམ་ཕྱིར་འདྲེན་མ་ཐུབ་ན།',
+        ),
+        answer: s.localized(
+          telugu: '1) ఫోన్‌లో ఖాళీ స్టోరేజ్ ఉందో చూడండి.\n2) సేవ్ లేదా ఎగుమతి జరుగుతున్న సమయంలో యాప్‌ను వెనుకకు పంపకండి.\n3) మరోసారి ప్రయత్నించండి.\n4) సమస్య అలాగే ఉంటే స్క్రీన్‌షాట్‌తో సపోర్ట్‌కు మెయిల్ పంపండి.',
+          english: '1) Make sure the device has enough free storage.\n2) Keep the app in the foreground while exporting.\n3) Try again once.\n4) If the issue continues, email support with a screenshot.',
+          hindi: '1) सुनिश्चित करें कि डिवाइस में पर्याप्त खाली स्टोरेज है।\n2) एक्सपोर्ट के दौरान ऐप को बैकग्राउंड में न भेजें।\n3) एक बार फिर प्रयास करें।\n4) समस्या बनी रहने पर स्क्रीनशॉट के साथ सपोर्ट को ईमेल करें।',
+          tamil: '1) சாதனத்தில் போதிய சேமிப்பக இடம் உள்ளதா எனப் பார்க்கவும்.\n2) ஏற்றுமதியின் போது செயலியைப் பின்னணியில் அனுப்ப வேண்டாம்.\n3) மீண்டும் முயற்சிக்கவும்.\n4) சிக்கல் தொடர்ந்தால் ஆதரவுக்கு மின்னஞ்சல் அனுப்பவும்.',
+          kannada: '1) ಸಾಧನದಲ್ಲಿ ಸಾಕಷ್ಟು ಉಚಿತ ಸಂಗ್ರಹಣೆ ಇದೆಯೇ ನೋಡಿ.\n2) ಎಕ್ಸ್‌ಪೋರ್ಟ್ ಸಮಯದಲ್ಲಿ ಆಪ್ ಹಿನ್ನೆಲೆಗೆ ಕಳುಹಿಸಬೇಡಿ.\n3) ಮತ್ತೊಮ್ಮೆ ಪ್ರಯತ್ನಿಸಿ.\n4) ಸಮಸ್ಯೆ ಮುಂದುವರಿದರೆ ಬೆಂಬಲಕ್ಕೆ ಇಮೇಲ್ ಮಾಡಿ.',
+          malayalam: '1) ഉപകരണത്തിൽ ആവശ്യത്തിന് സംഭരണസ്ഥലം ഉണ്ടെന്ന് ഉറപ്പാക്കുക.\n2) എക്സ്പോർട്ടിനിടയിൽ ആപ്പ് പശ്ചാത്തലത്തിലേക്ക് വിടരുത്.\n3) വീണ്ടും ശ്രമിക്കുക.\n4) പ്രശ്നം തുടരുകയാണെങ്കിൽ പിന്തുണയ്ക്ക് ഇമെയിൽ ചെയ്യുക.',
+          marathi: '1) डिव्हाइसवर पुरेशी जागा उपलब्ध असल्याची खात्री करा.\n2) एक्सपोर्ट करताना अ‍ॅप बॅकग्राउंडमध्ये पाठवू नका.\n3) पुन्हा एकदा प्रयत्न करा.\n4) समस्या कायम राहिल्यास स्क्रीनशॉटसह सपोर्टला ईमेल करा.',
+          gujarati: '1) ખાતરી કરો કે ડિવાઇસમાં પૂરતો સ્ટોરેજ છે.\n2) એક્સપોર્ટ દરમિયાન એપ્લિકેશનને બેકગ્રાઉન્ડમાં ન મોકલો.\n3) ફરી પ્રયાસ કરો.\n4) સમસ્યા ચાલુ રહે તો સ્ક્રીનશોટ સાથે સપોર્ટને ઇમેઇલ કરો.',
+          bengali: '1) ডিভাইসে পর্যাপ্ত ফাঁকা স্টোরেজ আছে কিনা নিশ্চিত করুন।\n2) এক্সপোর্টের সময় অ্যাপটিকে ব্যাকগ্রাউন্ডে পাঠাবেন না।\n3) আবার চেষ্টা করুন।\n4) সমস্যা অব্যাহত থাকলে স্ক্রিনশট সহ সাপোর্টে ইমেল করুন।',
+          punjabi: '1) ਜਾਂਚ ਕਰੋ ਕਿ ਡਿਵਾਈਸ ਵਿੱਚ ਲੋੜੀਂਦੀ ਸਟੋਰੇਜ ਹੈ।\n2) ਐਕਸਪੋਰਟ ਦੇ ਸਮੇਂ ਐਪ ਨੂੰ ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਨਾ ਭੇਜੋ।\n3) ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।\n4) ਜੇਕਰ ਸਮੱਸਿਆ ਬਣੀ ਰਹਿੰਦੀ ਹੈ ਤਾਂ ਸਕ੍ਰੀਨਸ਼ੌਟ ਨਾਲ ਸਹਾਇਤਾ ਨੂੰ ਈਮੇਲ ਕਰੋ।',
+          odia: '1) ଡିଭାଇସରେ ଯଥେଷ୍ଟ ଷ୍ଟୋରେଜ୍ ଅଛି କି ନାହିଁ ଯାଞ୍ଚ କରନ୍ତୁ।\n2) ଏକ୍ସପୋର୍ଟ ସମୟରେ ଆପ୍ ବନ୍ଦ କରନ୍ତୁ ନାହିଁ।\n3) ପୁନର୍ବାର ଚେଷ୍ଟା କରନ୍ତୁ।\n4) ସମସ୍ୟା ରହିଲେ ସ୍କ୍ରିନସଟ୍ ସହିତ ସହାୟତାକୁ ଇମେଲ୍ କରନ୍ତୁ।',
+          assamese: '1) ডিভাইচত পৰ্যাপ্ত খালী ষ্ট’ৰেজ আছে নে নাই চাওক।\n2) এক্সপ’ৰ্ট হোৱাৰ সময়ত এপটো বন্ধ নকৰিব।\n3) পুনৰ চেষ্টা কৰক।\n4) সমস্যা থাকিলে স্ক্ৰীণশ্বটসহ সহায়তালৈ ইমেইল কৰক।',
+          konkani: '1) डिव्हायसाचेर पुरो इतली सुवात आसा काय ना तें पळयात.\n2) एक्सपोर्ट चालू आसताना अ‍ॅप बंद करूं नाकात.\n3) परतून यत्न करात.\n4) अडचण तशीच उरल्यार स्क्रीनशॉट सयत सपोर्टाक ईमेल करात.',
+          nepali: '1) उपकरणमा पर्याप्त खाली भण्डारण छ भनी सुनिश्चित गर्नुहोस्।\n2) निर्यात गर्दा एपलाई पृष्ठभूमिमा नपठाउनुहोस्।\n3) पुन: प्रयास गर्नुहोस्।\n4) समस्या जारी रहेमा स्क्रिनसट सहित समर्थनलाई इमेल गर्नुहोस्।',
+          meitei: '1) দিভাইসতা তোরেজ অহেনবা লৈব্রা য়েংবীয়ু।\n2) এক্সপোর্ত তৌরিঙৈদা এপ থাদোক্পা তৌগনু।\n3) অমুক হোৎনবীয়ু।\n4) খুদোংচাদবা লৈরবদি স্ক্রিনসোত্কা লোয়ননা সপোর্ত্তা ইমেল তৌবীয়ু।',
+          mizo: '1) Phone-ah hmun awl a tawk em tih en rawh.\n2) Export laiin app khar suh.\n3) Han ti tha leh rawh.\n4) A la theih loh cheu chuan support lamah screenshot nen email rawh.',
+          kashmiri: '1) فونس مَنٛز جایہِ آسٕنۍ ضروٗری۔\n2) اؠکسپورٹ وَقٕت ایپ مَہ کٔریو بَند۔\n3) دُبارٕ کٔریو کوشِش۔\n4) سکرین شاٹ سٕتۍ کٔریو سَپورٹَس ای میل।',
+          ladakhi: '1) ཡོ་བྱད་དུ་གནས་སྟོང་འདང་ངེས་ཡོད་མེད་ལྟོས།\n2) ཕྱིར་འདྲེན་སྐབས་ཉེར་སྤྱོད་རྒྱབ་ལྗོངས་སུ་མ་གཏོང་།\n3) ཡང་བསྐྱར་འབད་བརྩོན་གྱིས།\n4) དཀའ་ངལ་ཡོད་ན་འདྲ་པར་དང་མཉམ་དུ་རོགས་རམ་ལ་གློག་འཕྲིན་ཐོངས།',
+        ),
+      ),
+      _HelpFaqItem(
+        question: s.localized(
+          telugu: 'సబ్‌స్క్రిప్షన్ గురించి సందేహం ఉంటే?',
+          english: 'What if I have subscription-related doubts?',
+          hindi: 'यदि सदस्यता संबंधी कोई संदेह हो तो?',
+          tamil: 'சந்தா தொடர்பான சந்தேகங்கள் இருந்தால்?',
+          kannada: 'ಚಂದಾದಾರಿಕೆ ಕುರಿತು ಸಂದೇಹವಿದ್ದರೆ?',
+          malayalam: 'സബ്‌സ്‌ക്രിപ്ഷനെക്കുറിച്ച് സംശയമുണ്ടെങ്കിൽ?',
+          marathi: 'सदस्यतेबद्दल काही शंका असल्यास?',
+          gujarati: 'જો સબ્સ્ક્રિપ્શન સંબંધિત પ્રશ્નો હોય તો?',
+          bengali: 'সাবস্ক্রিপশন সংক্রান্ত প্রশ্ন থাকলে কী করবেন?',
+          punjabi: 'ਜੇ ਗਾਹਕੀ ਸੰਬੰਧੀ ਕੋਈ ਸ਼ੰਕਾ ਹੋਵੇ ਤਾਂ?',
+          odia: 'ସବସ୍କ୍ରିପସନ୍ ସମ୍ବନ୍ଧୀୟ ପ୍ରଶ୍ନ ଥିଲେ?',
+          assamese: 'চাবস্ক্ৰিপচন সম্পৰ্কে কোনো সন্দেহ থাকিলে?',
+          konkani: 'सदस्यते विशीं दुबाव आसल्यार?',
+          nepali: 'सदस्यता सम्बन्धी कुनै प्रश्न भएमा?',
+          meitei: 'সবস্ক্রিপস্নগী মতাংদা ৱাহং লৈরবদি?',
+          mizo: 'Subscription chungchangah zawhna i neih chuan?',
+          kashmiri: 'اگر سَبسکِرِپشن مُتعلِق شَک آسِو؟',
+          ladakhi: 'མངགས་ཉོའི་སྐོར་ལ་དོགས་པ་ཡོད་ན།',
+        ),
+        answer: s.localized(
+          telugu: 'ట్రయల్ ప్లాన్ ${SubscriptionPlanConfig.trialDays} రోజులకు ${SubscriptionPlanConfig.trialPriceDisplay}. ${SubscriptionPlanConfig.trialDays} రోజుల లోపు క్యాన్సిల్ చేయకపోతే నెలకు ${SubscriptionPlanConfig.monthlyPriceDisplay} ఆటో రిన్యువల్ ఉంటుంది. ఈ ప్లాన్ పోస్టర్ క్రియేషన్ మరియు ఎగుమతులకు ఉపయోగపడుతుంది.',
+          english: 'The trial plan is ${SubscriptionPlanConfig.trialPriceDisplay} for ${SubscriptionPlanConfig.trialDays} days. If not cancelled within ${SubscriptionPlanConfig.trialDays} days, the subscription auto-renews at ${SubscriptionPlanConfig.monthlyPriceDisplay} per month. The plan supports poster creation and exports.',
+          hindi: 'ट्रायल प्लान ${SubscriptionPlanConfig.trialDays} दिनों के लिए ${SubscriptionPlanConfig.trialPriceDisplay} है। यदि ${SubscriptionPlanConfig.trialDays} दिनों के भीतर रद्द नहीं किया जाता है, तो सदस्यता प्रति माह ${SubscriptionPlanConfig.monthlyPriceDisplay} पर स्वतः नवीनीकृत हो जाती है।',
+          tamil: 'சோதனைத் திட்டம் ${SubscriptionPlanConfig.trialDays} நாட்களுக்கு ${SubscriptionPlanConfig.trialPriceDisplay}. ${SubscriptionPlanConfig.trialDays} நாட்களுக்குள் ரத்து செய்யப்படாவிட்டால், சந்தா மாதத்திற்கு ${SubscriptionPlanConfig.monthlyPriceDisplay} என தானாகப் புதுப்பிக்கப்படும்.',
+          kannada: 'ಪ್ರಾಯೋಗಿಕ ಯೋಜನೆಯು ${SubscriptionPlanConfig.trialDays} ದಿನಗಳಿಗೆ ${SubscriptionPlanConfig.trialPriceDisplay}. ${SubscriptionPlanConfig.trialDays} ದಿನಗಳೊಳಗೆ ರದ್ದುಗೊಳಿಸದಿದ್ದರೆ, ಚಂದಾದಾರಿಕೆಯು ತಿಂಗಳಿಗೆ ${SubscriptionPlanConfig.monthlyPriceDisplay} ನಲ್ಲಿ ಸ್ವಯಂ ನವೀಕರಣಗೊಳ್ಳುತ್ತದೆ.',
+          malayalam: 'ട്രയൽ പ്ലാൻ ${SubscriptionPlanConfig.trialDays} ദിവസത്തേക്ക് ${SubscriptionPlanConfig.trialPriceDisplay} ആണ്. ${SubscriptionPlanConfig.trialDays} ദിവസത്തിനകം റദ്ദാക്കിയില്ലെങ്കിൽ, സബ്‌സ്‌ക്രിപ്ഷൻ പ്രതിമാസം ${SubscriptionPlanConfig.monthlyPriceDisplay} നിരക്കിൽ സ്വയമേവ പുതുക്കും.',
+          marathi: 'ट्रायल प्लॅन ${SubscriptionPlanConfig.trialDays} दिवसांसाठी ${SubscriptionPlanConfig.trialPriceDisplay} आहे. ${SubscriptionPlanConfig.trialDays} दिवसांच्या आत रद्द न केल्यास, सदस्यता दरमहा ${SubscriptionPlanConfig.monthlyPriceDisplay} ने आपोआप नूतनीकरण होते.',
+          gujarati: 'ટ્રાયલ પ્લાન ${SubscriptionPlanConfig.trialDays} દિવસ માટે ${SubscriptionPlanConfig.trialPriceDisplay} છે. જો ${SubscriptionPlanConfig.trialDays} દિવસમાં રદ કરવામાં ન આવે, તો સબ્સ્ક્રિપ્શન દર મહિને ${SubscriptionPlanConfig.monthlyPriceDisplay} પર આપમેળે રિન્યૂ થાય છે.',
+          bengali: 'ট্রায়াল প্ল্যান ${SubscriptionPlanConfig.trialDays} দিনের জন্য ${SubscriptionPlanConfig.trialPriceDisplay}। ${SubscriptionPlanConfig.trialDays} দিনের মধ্যে বাতিল না হলে, সাবস্ক্রিপশনটি প্রতি মাসে ${SubscriptionPlanConfig.monthlyPriceDisplay} হারে স্বয়ংক্রিয়ভাবে পুনর্নবীকরণ হবে।',
+          punjabi: 'ਟਰਾਇਲ ਪਲਾਨ ${SubscriptionPlanConfig.trialDays} ਦਿਨਾਂ ਲਈ ${SubscriptionPlanConfig.trialPriceDisplay} ਹੈ। ਜੇਕਰ ${SubscriptionPlanConfig.trialDays} ਦਿਨਾਂ ਦੇ ਅੰਦਰ ਰੱਦ ਨਹੀਂ ਕੀਤਾ ਜਾਂਦਾ, ਤਾਂ ਗਾਹਕੀ ਪ੍ਰਤੀ ਮਹੀਨਾ ${SubscriptionPlanConfig.monthlyPriceDisplay} ਤੇ ਸਵੈ-ਨਵੀਨੀਕਰਨ ਹੁੰਦੀ ਹੈ।',
+          odia: 'ଟ୍ରାୟଲ୍ ପ୍ଲାନ୍ ${SubscriptionPlanConfig.trialDays} ଦିନ ପାଇଁ ${SubscriptionPlanConfig.trialPriceDisplay}। ${SubscriptionPlanConfig.trialDays} ଦିନ ମଧ୍ୟରେ ବାତିଲ୍ ନହେଲେ, ସବସ୍କ୍ରିପସନ୍ ପ୍ରତି ମାସରେ ${SubscriptionPlanConfig.monthlyPriceDisplay} ରେ ସ୍ୱୟଂଚାଳିତ ଭାବରେ ନବୀକରଣ ହୋଇଥାଏ।',
+          assamese: 'ট্ৰায়েল প্লেন ${SubscriptionPlanConfig.trialDays} দিনৰ বাবে ${SubscriptionPlanConfig.trialPriceDisplay}। ${SubscriptionPlanConfig.trialDays} দিনৰ ভিতৰত বাতিল নকৰিলে, মাহেকীয়া ${SubscriptionPlanConfig.monthlyPriceDisplay} হিচাপত স্বয়ংক্ৰিয়ভাৱে নবীকৰণ হয়।',
+          konkani: 'ट्रायल प्लॅन ${SubscriptionPlanConfig.trialDays} दिसां खातीर ${SubscriptionPlanConfig.trialPriceDisplay} आसा. ${SubscriptionPlanConfig.trialDays} दिसां भितर रद्द न केल्यार, सदस्यता दर म्हयन्याक ${SubscriptionPlanConfig.monthlyPriceDisplay} दराने आपोआप नूतनीकरण जाता.',
+          nepali: 'परीक्षण योजना ${SubscriptionPlanConfig.trialDays} दिनका लागि ${SubscriptionPlanConfig.trialPriceDisplay} हो। यदि ${SubscriptionPlanConfig.trialDays} दिनभित्र रद्द नगरिएमा, सदस्यता प्रति महिना ${SubscriptionPlanConfig.monthlyPriceDisplay} मा स्वतः नवीकरण हुन्छ।',
+          meitei: 'ত্রায়েল প্লান অসিনা নুমিৎ ${SubscriptionPlanConfig.trialDays} গীদমক ${SubscriptionPlanConfig.trialPriceDisplay} নি। নুমিৎ ${SubscriptionPlanConfig.trialDays} গী মনুংদা কেন্সেল তৌদ্রবদি থা খুদিংগী ${SubscriptionPlanConfig.monthlyPriceDisplay} দা ওতো রিন্যু ওইগনি।',
+          mizo: 'Trial plan hi ni ${SubscriptionPlanConfig.trialDays} chhung atan ${SubscriptionPlanConfig.trialPriceDisplay} a ni. Ni ${SubscriptionPlanConfig.trialDays} chhung a cancel loh chuan, thlatin ${SubscriptionPlanConfig.monthlyPriceDisplay} in a in renew ang.',
+          kashmiri: 'ٹرائل پلان چھُ ${SubscriptionPlanConfig.trialDays} دۄہَن خٲطِر ${SubscriptionPlanConfig.trialPriceDisplay}۔ اگر ${SubscriptionPlanConfig.trialDays} دۄہَن مَنٛز مَنسوٗخ نہٕ کَرنہٕ آو، سَبسکِرِپشن گژھِ پریتھ رؠتہٕ ${SubscriptionPlanConfig.monthlyPriceDisplay} سٕتۍ آٹو رِنیوٗ۔',
+          ladakhi: 'ཉམས་ཞིབ་འཆར་གཞི་ནི་ཉིན་ ${SubscriptionPlanConfig.trialDays} ལ་ ${SubscriptionPlanConfig.trialPriceDisplay} ཡིན། ཉིན་ ${SubscriptionPlanConfig.trialDays} ནང་མ་བསུབས་ན་ཟླ་རེར་ ${SubscriptionPlanConfig.monthlyPriceDisplay} རང་བཞིན་གྱིས་གསར་བཟོ་བྱེད།',
+        ),
+      ),
+      _HelpFaqItem(
+        question: s.localized(
+          telugu: 'యాప్ స్లోగా ఉంటే లేదా వింతగా ప్రవర్తిస్తే?',
+          english: 'What if the app is slow or behaving unexpectedly?',
+          hindi: 'यदि ऐप धीमा हो या ठीक से काम न करे तो?',
+          tamil: 'செயலி மெதுவாக இருந்தால் அல்லது சரியாக இயங்காவிட்டால்?',
+          kannada: 'ಆಪ್ ನಿಧಾನವಾಗಿದ್ದರೆ ಅಥವಾ ಅಸಹಜವಾಗಿ ವರ್ತಿಸಿದರೆ?',
+          malayalam: 'ആപ്പ് മന്ദഗതിയിലാവുകയോ ശരിയായി പ്രവർത്തിക്കാതിരിക്കുകയോ ചെയ്താൽ?',
+          marathi: 'अ‍ॅप हळू चालत असल्यास किंवा अनपेक्षितपणे वागत असल्यास?',
+          gujarati: 'જો એપ્લિકેશન ધીમી હોય અથવા અસામાન્ય રીતે કામ કરતી હોય તો?',
+          bengali: 'অ্যাপটি ধীরগতির হলে বা অপ্রত্যাশিত আচরণ করলে কী করবেন?',
+          punjabi: 'ਜੇ ਐਪ ਹੌਲੀ ਹੋਵੇ ਜਾਂ ਅਸਧਾਰਨ ਵਿਵਹਾਰ ਕਰੇ ਤਾਂ?',
+          odia: 'ଆପ୍ ଧୀର ହେଲେ କିମ୍ବା ଠିକ୍ ଭାବେ କାମ ନକଲେ?',
+          assamese: 'এপটো লেহেমীয়া হ’লে বা অস্বাভাৱিক আচৰণ কৰিলে?',
+          konkani: 'अ‍ॅप सवकास चल्लां वा विचित्र वागता जाल्यार?',
+          nepali: 'एप ढिलो भएमा वा अनपेक्षित रूपमा व्यवहार गरेमा?',
+          meitei: 'এপ তপ্না চৎপা নত্রগা অচুম্বা মতৌদা চৎত্রবদি?',
+          mizo: 'App a muan a buai deuh chuan?',
+          kashmiri: 'اگر ایپ سُلو چَلِہ یا خَراب کٲم کٔرِ؟',
+          ladakhi: 'ཉེར་སྤྱོད་དལ་པོའམ་འཁྲུལ་ནས་སོང་ན།',
+        ),
+        answer: s.localized(
+          telugu: '1) యాప్‌ను పూర్తిగా మూసి మళ్లీ తెరవండి.\n2) ఫోన్‌ను రీస్టార్ట్ చేయండి.\n3) వెనుక భాగంలో నడుస్తున్న పెద్ద apps ను మూసివేయండి.\n4) సమస్య ఏ దశలో వస్తుందో సపోర్ట్‌కు పంపండి.',
+          english: '1) Fully close and reopen the app.\n2) Restart the device.\n3) Close heavy background apps.\n4) Send the exact steps of the issue to support.',
+          hindi: '1) ऐप को पूरी तरह बंद करके फिर से खोलें।\n2) डिवाइस को रीस्टार्ट करें।\n3) बैकग्राउंड में चल रहे भारी ऐप्स बंद करें।\n4) समस्या के सटीक चरण सपोर्ट को भेजें।',
+          tamil: '1) செயலியை முழுமையாக மூடி மீண்டும் திறக்கவும்.\n2) சாதனத்தை மறுதொடக்கம் செய்யவும்.\n3) பின்னணி செயலிகளை மூடவும்.\n4) சிக்கலை ஆதரவுக்கு அனுப்பவும்.',
+          kannada: '1) ಆಪ್ ಅನ್ನು ಸಂಪೂರ್ಣವಾಗಿ ಮುಚ್ಚಿ ಮತ್ತೆ ತೆರೆಯಿರಿ.\n2) ಸಾಧನವನ್ನು ಮರುಪ್ರಾರಂಭಿಸಿ.\n3) ಹಿನ್ನೆಲೆ ಆಪ್‌ಗಳನ್ನು ಮುಚ್ಚಿ.\n4) ಸಮಸ್ಯೆಯನ್ನು ಬೆಂಬಲಕ್ಕೆ ಕಳುಹಿಸಿ.',
+          malayalam: '1) ആപ്പ് പൂർണ്ണമായി അടച്ച് വീണ്ടും തുറക്കുക.\n2) ഉപകരണം പുനരാരംഭിക്കുക.\n3) പശ്ചാത്തല ആപ്പുകൾ അടയ്ക്കുക.\n4) പ്രശ്നത്തിന്റെ വിവരങ്ങൾ പിന്തുണയിലേക്ക് അയയ്ക്കുക.',
+          marathi: '1) अ‍ॅप पूर्णपणे बंद करा आणि पुन्हा उघडा.\n2) डिव्हाइस रीस्टार्ट करा.\n3) बॅकग्राउंड अ‍ॅप्स बंद करा.\n4) समस्येचे तपशील सपोर्टला पाठवा.',
+          gujarati: '1) એપ્લિકેશનને સંપૂર્ણપણે બંધ કરો અને ફરી ખોલો.\n2) ડિવાઇસ પુનઃપ્રારંભ કરો.\n3) બેકગ્રાઉન્ડ એપ્સ બંધ કરો.\n4) સમસ્યાના ચોક્કસ પગલાં સપોર્ટને મોકલો.',
+          bengali: '1) অ্যাপটি সম্পূর্ণরূপে বন্ধ করে আবার খুলুন।\n2) ডিভাইস রিস্টার্ট করুন।\n3) ব্যাকগ্রাউন্ড অ্যাপস বন্ধ করুন।\n4) সমস্যার বিবরণ সাপোর্টে পাঠান।',
+          punjabi: '1) ਐਪ ਨੂੰ ਪੂਰੀ ਤਰ੍ਹਾਂ ਬੰਦ ਕਰਕੇ ਦੁਬਾਰਾ ਖੋਲ੍ਹੋ।\n2) ਡਿਵਾਈਸ ਨੂੰ ਰੀਸਟਾਰਟ ਕਰੋ।\n3) ਬੈਕਗ੍ਰਾਊਂਡ ਐਪਸ ਬੰਦ ਕਰੋ।\n4) ਸਮੱਸਿਆ ਦੇ ਵੇਰਵੇ ਸਹਾਇਤਾ ਨੂੰ ਭੇਜੋ।',
+          odia: '1) ଆପ୍ ସମ୍ପୂର୍ଣ୍ଣ ବନ୍ଦ କରି ପୁଣି ଖୋଲନ୍ତୁ।\n2) ଡିଭାଇସ୍ ରିଷ୍ଟାର୍ଟ କରନ୍ତୁ।\n3) ବ୍ୟାକଗ୍ରାଉଣ୍ଡ୍ ଆପ୍ସ ବନ୍ଦ କରନ୍ତୁ।\n4) ସମସ୍ୟାର ବିବରଣୀ ସହାୟତାକୁ ପଠାନ୍ତୁ।',
+          assamese: '1) এপটো সম্পূৰ্ণৰূপে বন্ধ কৰি পুনৰ খোলক।\n2) ডিভাইচ ৰিষ্ট্ৰাট কৰক।\n3) পৃষ্ঠভূমিৰ এপসমূহ বন্ধ কৰক।\n4) সমস্যাটো সহায়তালৈ প্ৰেৰণ কৰক।',
+          konkani: '1) अ‍ॅप पुरायपणान बंद करून परतून उक्तें करात.\n2) डिव्हायस रिस्टार्ट करात.\n3) फाटभूंयेर चालू आशिल्लीं अ‍ॅप्स बंद करात.\n4) समस्येची म्हायती सपोर्टाक धाडात.',
+          nepali: '1) एप पूर्ण रूपमा बन्द गरेर पुन: खोल्नुहोस्।\n2) उपकरण पुन: सुरु गर्नुहोस्।\n3) पृष्ठभूमि एपहरू बन्द गर्नुहोस्।\n4) समस्याको चरणहरू समर्थनलाई पठाउनुहोस्।',
+          meitei: '1) এপ অসি লোইশিল্লগা অমুক হিংগৎহল্লু।\n2) দিভাইস অদু রীস্তার্ত তৌবীয়ু।\n3) বেকগ্রাউন্দ এপশিং থিংজিনবীয়ু।\n4) খুদোংচাদবা অদু সপোর্ত্তা থাবীয়ু।',
+          mizo: '1) App khar la hawng tha leh rawh.\n2) Phone restart rawh.\n3) Background app dangte khar rawh.\n4) Buaina chu support lamah thawn rawh.',
+          kashmiri: '1) ایپ کٔرِو پوٗرٕ بَند تہٕ پھِرِ کٔریو اۆپَن।\n2) فوٗن کٔریو ری سٹارٹ।\n3) بیکیَہ ایپس کٔریو بَند।\n4) مَسلہٕ کٔریو سَپورٹَس روانہٕ।',
+          ladakhi: '1) ཉེར་སྤྱོད་ཡོངས་སུ་བརྒྱབ་ནས་ཡང་བསྐྱར་ཕྱེས།\n2) ཡོ་བྱད་བསྐྱར་སློང་གྱིས།\n3) རྒྱབ་ལྗོངས་ཉེར་སྤྱོད་རྣམས་སྒོས།\n4) དཀའ་ངལ་གྱི་གོ་རིམ་རོགས་རམ་ལ་ཐོངས།',
+        ),
+      ),
+    ];
+  }
 }

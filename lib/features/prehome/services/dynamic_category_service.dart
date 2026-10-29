@@ -455,18 +455,6 @@ class DynamicCategoryService {
           _ => 'ഞായറാഴ്ച സ്പെഷ്യൽ',
         };
       case SupportedUiLanguage.english:
-      case SupportedUiLanguage.assamese:
-      case SupportedUiLanguage.konkani:
-      case SupportedUiLanguage.gujarati:
-      case SupportedUiLanguage.marathi:
-      case SupportedUiLanguage.meitei:
-      case SupportedUiLanguage.mizo:
-      case SupportedUiLanguage.odia:
-      case SupportedUiLanguage.punjabi:
-      case SupportedUiLanguage.nepali:
-      case SupportedUiLanguage.bengali:
-      case SupportedUiLanguage.kashmiri:
-      case SupportedUiLanguage.ladakhi:
         return switch (weekday) {
           DateTime.monday => 'Monday Special',
           DateTime.tuesday => 'Tuesday Special',
@@ -475,6 +463,126 @@ class DynamicCategoryService {
           DateTime.friday => 'Friday Special',
           DateTime.saturday => 'Saturday Special',
           _ => 'Sunday Special',
+        };
+      case SupportedUiLanguage.marathi:
+        return switch (weekday) {
+          DateTime.monday => 'सोमवार स्पेशल',
+          DateTime.tuesday => 'मंगळवार स्पेशल',
+          DateTime.wednesday => 'बुधवार स्पेशल',
+          DateTime.thursday => 'गुरुवार स्पेशल',
+          DateTime.friday => 'शुक्रवार स्पेशल',
+          DateTime.saturday => 'शनिवार स्पेशल',
+          _ => 'रविवार स्पेशल',
+        };
+      case SupportedUiLanguage.gujarati:
+        return switch (weekday) {
+          DateTime.monday => 'સોમવાર સ્પેશિયલ',
+          DateTime.tuesday => 'મંગળવાર સ્પેશિયલ',
+          DateTime.wednesday => 'બુધવાર સ્પેશિયલ',
+          DateTime.thursday => 'ગુરુવાર સ્પેશિયલ',
+          DateTime.friday => 'શુક્રવાર સ્પેશિયલ',
+          DateTime.saturday => 'શનિવાર સ્પેશિયલ',
+          _ => 'રવિવાર સ્પેશિયલ',
+        };
+      case SupportedUiLanguage.bengali:
+        return switch (weekday) {
+          DateTime.monday => 'সোমবার বিশেষ',
+          DateTime.tuesday => 'মঙ্গলবার বিশেষ',
+          DateTime.wednesday => 'বুধবার বিশেষ',
+          DateTime.thursday => 'বৃহস্পতিবার বিশেষ',
+          DateTime.friday => 'শুক্রবার বিশেষ',
+          DateTime.saturday => 'শনিবার বিশেষ',
+          _ => 'রবিবার বিশেষ',
+        };
+      case SupportedUiLanguage.punjabi:
+        return switch (weekday) {
+          DateTime.monday => 'ਸੋਮਵਾਰ ਵਿਸ਼ੇਸ਼',
+          DateTime.tuesday => 'ਮੰਗਲਵਾਰ ਵਿਸ਼ੇਸ਼',
+          DateTime.wednesday => 'ਬੁੱਧਵਾਰ ਵਿਸ਼ੇਸ਼',
+          DateTime.thursday => 'ਵੀਰਵਾਰ ਵਿਸ਼ੇਸ਼',
+          DateTime.friday => 'ਸ਼ੁੱਕਰਵਾਰ ਵਿਸ਼ੇਸ਼',
+          DateTime.saturday => 'ਸ਼ਨੀਵਾਰ ਵਿਸ਼ੇਸ਼',
+          _ => 'ਐਤਵਾਰ ਵਿਸ਼ੇਸ਼',
+        };
+      case SupportedUiLanguage.odia:
+        return switch (weekday) {
+          DateTime.monday => 'ସୋମବାର ସ୍ପେଶାଲ୍',
+          DateTime.tuesday => 'ମଙ୍ଗଳବାର ସ୍ପେଶାଲ୍',
+          DateTime.wednesday => 'ବୁଧବାର ସ୍ପେଶାଲ୍',
+          DateTime.thursday => 'ଗୁରୁବାର ସ୍ପେଶାଲ୍',
+          DateTime.friday => 'ଶୁକ୍ରବାର ସ୍ପେଶାଲ୍',
+          DateTime.saturday => 'ଶନିବାର ସ୍ପେଶାଲ୍',
+          _ => 'ରବିବାର ସ୍ପେଶାଲ୍',
+        };
+      case SupportedUiLanguage.assamese:
+        return switch (weekday) {
+          DateTime.monday => 'সোমবাৰ বিশেষ',
+          DateTime.tuesday => 'মঙলবাৰ বিশেষ',
+          DateTime.wednesday => 'বুধবাৰ বিশেষ',
+          DateTime.thursday => 'বৃহস্পতিবাৰ বিশেষ',
+          DateTime.friday => 'শুক্ৰবাৰ বিশেষ',
+          DateTime.saturday => 'শনিবাৰ বিশেষ',
+          _ => 'দেওবাৰ বিশেষ',
+        };
+      case SupportedUiLanguage.konkani:
+        return switch (weekday) {
+          DateTime.monday => 'सोमार खाशेलो',
+          DateTime.tuesday => 'मंगळार खाशेलो',
+          DateTime.wednesday => 'बुधवार खाशेलो',
+          DateTime.thursday => 'गुरुवार खाशेलो',
+          DateTime.friday => 'शुक्रवार खाशेलो',
+          DateTime.saturday => 'शनिवार खाशेलो',
+          _ => 'आयतार खाशेलो',
+        };
+      case SupportedUiLanguage.nepali:
+        return switch (weekday) {
+          DateTime.monday => 'सोमबार विशेष',
+          DateTime.tuesday => 'मङ्गलबार विशेष',
+          DateTime.wednesday => 'बुधबार विशेष',
+          DateTime.thursday => 'बिहीबार विशेष',
+          DateTime.friday => 'शुक्रबार विशेष',
+          DateTime.saturday => 'शनिबार विशेष',
+          _ => 'आइतबार विशेष',
+        };
+      case SupportedUiLanguage.meitei:
+        return switch (weekday) {
+          DateTime.monday => 'ꯅꯤꯡꯊꯧꯀꯥꯕ ꯑꯈꯟꯅꯕ',
+          DateTime.tuesday => 'ꯂꯩꯄꯥꯛꯄꯣꯛꯄ ꯑꯈꯟꯅꯕ',
+          DateTime.wednesday => 'ꯌꯨꯝꯁꯀꯩꯁꯥ ꯑꯈꯟꯅꯕ',
+          DateTime.thursday => 'ꯁꯒꯣꯜꯁꯦꯟ ꯑꯈꯟꯅꯕ',
+          DateTime.friday => 'ꯏꯔꯥꯏ ꯑꯈꯟꯅꯕ',
+          DateTime.saturday => 'ꯊꯥꯡꯖ ꯑꯈꯟꯅꯕ',
+          _ => 'ꯅꯣꯡꯃꯥꯏꯖꯤꯡ ꯑꯈꯟꯅꯕ',
+        };
+      case SupportedUiLanguage.mizo:
+        return switch (weekday) {
+          DateTime.monday => 'Thawhtanni Bik',
+          DateTime.tuesday => 'Thawhlehni Bik',
+          DateTime.wednesday => 'Nilaini Bik',
+          DateTime.thursday => 'Ningani Bik',
+          DateTime.friday => 'Zirtawpni Bik',
+          DateTime.saturday => 'Inrinni Bik',
+          _ => 'Pathianni Bik',
+        };
+      case SupportedUiLanguage.kashmiri:
+        return switch (weekday) {
+          DateTime.monday => 'ژٔندرٕروار خاص',
+          DateTime.tuesday => 'بوموار خاص',
+          DateTime.wednesday => 'بودوار خاص',
+          DateTime.thursday => 'برٛسوار خاص',
+          DateTime.friday => 'جُمہ خاص',
+          DateTime.saturday => 'بَٹہٕ وار خاص',
+          _ => 'آتھوار خاص',
+        };
+      case SupportedUiLanguage.ladakhi:
+        return switch (weekday) {
+          DateTime.monday => 'གཟའ་ཟླ་བའི་དམིགས་བསལ',
+          DateTime.tuesday => 'གཟའ་མིག་དམར་གྱི་དམིགས་བསལ',
+          DateTime.wednesday => 'གཟའ་ལྷག་པའི་དམིགས་བསལ',
+          DateTime.thursday => 'གཟའ་ཕུར་བུའི་དམིགས་བསལ',
+          DateTime.friday => 'གཟའ་པ་སངས་ཀྱི་དམིགས་བསལ',
+          DateTime.saturday => 'གཟའ་སྤེན་པའི་དམིགས་བསལ',
+          _ => 'གཟའ་ཉི་མའི་དམིགས་བསལ',
         };
     }
   }
