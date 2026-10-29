@@ -1608,6 +1608,37 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
               (PanchangamLocalization.varjyam(context), panchangam.varjyam, false),
             ],
           ),
+          const SizedBox(height: 16),
+          // Legal Safety Disclaimer Card
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: const Color(0xFF0F172A),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: const Color(0xFF334155)),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const Icon(Icons.gavel_rounded, color: Color(0xFF94A3B8), size: 15),
+                    const SizedBox(width: 6),
+                    Text(
+                      PanchangamLocalization.legalDisclaimerTitle(context),
+                      style: const TextStyle(color: Color(0xFF94A3B8), fontSize: 11.5, fontWeight: FontWeight.bold),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  PanchangamLocalization.horoscopeLegalDisclaimer(context),
+                  style: const TextStyle(color: Color(0xFF64748B), fontSize: 11, height: 1.35),
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );
