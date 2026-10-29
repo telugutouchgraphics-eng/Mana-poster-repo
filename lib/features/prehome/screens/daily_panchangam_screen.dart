@@ -322,12 +322,12 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(ctx, false),
-                child: Text(strings.localized(telugu: 'వద్దు', english: 'Deny', hindi: 'नहीं', tamil: 'வேண்டாம்', kannada: 'ಬೇಡ', malayalam: 'വേണ്ട', marathi: 'नको', gujarati: 'ના', bengali: 'না', punjabi: 'ਨਹੀਂ', odia: 'ନାହିଁ', assamese: 'নালাগে', konkani: 'नाకా', nepali: 'हुँदैन', meitei: 'য়াদে', mizo: 'Aih', kashmiri: 'نہٕ', ladakhi: 'མི་དགོས'), style: const TextStyle(color: Colors.white70)),
+                child: Text(strings.localized(telugu: 'వద్దు', english: 'Deny', hindi: 'नहीं', tamil: 'வேண்டாம்', kannada: 'ಬೇಡ', malayalam: 'വേണ്ട', marathi: 'नको', gujarati: 'ના', bengali: 'না', punjabi: 'ਨਹੀਂ', odia: 'ନାହିଁ', assamese: 'নালাগে', konkani: 'नाका', nepali: 'हुँदैन', meitei: 'য়াদে', mizo: 'Aih', kashmiri: 'نہٕ', ladakhi: 'མི་དགོས'), style: const TextStyle(color: Colors.white70)),
               ),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFF59E0B), foregroundColor: Colors.black),
                 onPressed: () => Navigator.pop(ctx, true),
-                child: Text(strings.localized(telugu: 'సమ్మతం (Allow)', english: 'Allow', hindi: 'अनुमति दें', tamil: 'அனுமதி', kannada: 'அನುಮತಿಸಿ', malayalam: 'അനുവദിക്കുക', marathi: 'परवानगी द्या', gujarati: 'પરવાનગી આપો', bengali: 'অনুমতি দিন', punjabi: 'ਇਜਾਜ਼ਤ ਦਿਓ', odia: 'ଅନୁମତି ଦିଅନ୍ତୁ', assamese: 'অনুমতি দিয়ক', konkani: 'परवानगी दियात', nepali: 'अनुमति दिनुहोस्', meitei: 'অয়াবা পীবীয়ু', mizo: 'Phalsak', kashmiri: 'اِجازت دِیو', ladakhi: 'ཆོག་མཆན་སྤྲོད'), style: const TextStyle(fontWeight: FontWeight.bold)),
+                child: Text(strings.localized(telugu: 'సమ్మతం (Allow)', english: 'Allow', hindi: 'अनुमति दें', tamil: 'அனுமதி', kannada: 'ಅನುಮತಿಸಿ', malayalam: 'അനുവദിക്കുക', marathi: 'परवानगी द्या', gujarati: 'પરવાનગી આપો', bengali: 'অনুমতি দিন', punjabi: 'ਇਜਾਜ਼ਤ ਦਿਓ', odia: 'ଅନୁମତି ଦିଅନ୍ତୁ', assamese: 'অনুমতি দিয়ক', konkani: 'परवानगी दियात', nepali: 'अनुमति दिनुहोस्', meitei: 'অয়াবা পীবীয়ু', mizo: 'Phalsak', kashmiri: 'اِجازت دِیو', ladakhi: 'ཆོག་མཆན་སྤྲོད'), style: const TextStyle(fontWeight: FontWeight.bold)),
               ),
             ],
           ),
@@ -563,45 +563,108 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
             '✨ అభిజిత్ ముహూర్తం: ${panchangam.abhijitMuhurtham}\n'
             '⚠️ రాహు కాలం: ${panchangam.rahuKalam}\n\n'
             'డౌన్‌లోడ్ చేయండి: Mana Poster App',
-        english: '🚩 Daily Vedic Panchangam & Horoscope\n'
-            '📅 Tithi: ${panchangam.tithi}\n'
-            '⭐ Nakshatra: ${panchangam.nakshatram}\n'
-            '✨ Abhijit Muhurtham: ${panchangam.abhijitMuhurtham}\n\n'
-            'Download Mana Poster App',
-        hindi: '🚩 आज का पंचांग और राशिफल\n'
-            '📅 तिथि: ${panchangam.tithi}\n'
-            '⭐ नक्षत्र: ${panchangam.nakshatram}\n\n'
+        english: '🚩 Daily Vedic Panchangam & Horoscope (${panchangam.samvatsaram})\n'
+            '📅 Tithi: ${panchangam.tithi} (${panchangam.tithiEndTime})\n'
+            '⭐ Nakshatra: ${panchangam.nakshatram} (Pada ${panchangam.nakshatraPada})\n'
+            '✨ Abhijit Muhurtham: ${panchangam.abhijitMuhurtham}\n'
+            '⚠️ Rahu Kalam: ${panchangam.rahuKalam}\n\n'
+            'Download: Mana Poster App',
+        hindi: '🚩 आज का शुभ पंचांग और राशिफल (${panchangam.samvatsaram})\n'
+            '📅 तिथि: ${panchangam.tithi} (${panchangam.tithiEndTime})\n'
+            '⭐ नक्षत्र: ${panchangam.nakshatram} (${panchangam.nakshatraPada}वां पद)\n'
+            '✨ अभिजित मुहूर्त: ${panchangam.abhijitMuhurtham}\n'
+            '⚠️ राहु काल: ${panchangam.rahuKalam}\n\n'
             'डाउनलोड करें: Mana Poster App',
-        tamil: '🚩 இன்றைய பஞ்சாங்கம் & ராசி பலன்கள்\n'
-            'Mana Poster App',
-        kannada: '🚩 ಇಂದಿನ ಪಂಚಾಂಗ ಮತ್ತು ರಾಶಿ ಫಲಗಳು\n'
-            'Mana Poster App',
-        malayalam: '🚩 ഇന്നത്തെ പഞ്ചാംഗം & രാശിഫലം\n'
-            'Mana Poster App',
-        marathi: '🚩 आजचे पंचांग आणि राशी भविष्य\n'
-            'Mana Poster App',
-        gujarati: '🚩 આજનું પંચાંગ અને રાશિફળ\n'
-            'Mana Poster App',
-        bengali: '🚩 আজকের পঞ্চাঙ্গ ও রাশিফল\n'
-            'Mana Poster App',
-        punjabi: '🚩 ਅੱਜ ਦਾ ਪੰਚਾਂਗ ਅਤੇ ਰਾਸ਼ੀਫਲ\n'
-            'Mana Poster App',
-        odia: '🚩 ଆଜିର ପଞ୍ଚାଙ୍ଗ ଓ ରାଶିଫଳ\n'
-            'Mana Poster App',
-        assamese: '🚩 আজিৰ পঞ্চাঙ্গ আৰু ৰাশিফল\n'
-            'Mana Poster App',
-        konkani: '🚩 आयचें पंचांग आनी राशीभविष्य\n'
-            'Mana Poster App',
-        nepali: '🚩 आजको पञ्चाङ्ग र राशिफल\n'
-            'Mana Poster App',
-        meitei: '🚩 ঙসিগী পনচাং অমসুং রাসিফল\n'
-            'Mana Poster App',
-        mizo: '🚩 Vawiin Panchangam leh Horoscope\n'
-            'Mana Poster App',
-        kashmiri: '🚩 اَزُک پنچانگ تہٕ راشِ پھل\n'
-            'Mana Poster App',
-        ladakhi: '🚩 དེ་རིང་གི་ལོ་ཐོ་དང་སྐར་རྩིས\n'
-            'Mana Poster App',
+        tamil: '🚩 இன்றைய சுப பஞ்சாங்கம் & ராசி பலன்கள் (${panchangam.samvatsaram})\n'
+            '📅 திதி: ${panchangam.tithi} (${panchangam.tithiEndTime})\n'
+            '⭐ நட்சத்திரம்: ${panchangam.nakshatram} (${panchangam.nakshatraPada}-ம் பாதம்)\n'
+            '✨ அபிஜித் முகூர்த்தம்: ${panchangam.abhijitMuhurtham}\n'
+            '⚠️ ராகு காலம்: ${panchangam.rahuKalam}\n\n'
+            'பதிவிறக்கம் செய்யுங்கள்: Mana Poster App',
+        kannada: '🚩 ಇಂದಿನ ಶುಭ ಪಂಚಾಂಗ ಮತ್ತು ರಾಶಿ ಫಲಗಳು (${panchangam.samvatsaram})\n'
+            '📅 ತಿಥಿ: ${panchangam.tithi} (${panchangam.tithiEndTime})\n'
+            '⭐ ನಕ್ಷತ್ರ: ${panchangam.nakshatram} (${panchangam.nakshatraPada}ನೇ ಪಾದ)\n'
+            '✨ ಅಭಿಜಿತ್ ಮುಹೂರ್ತ: ${panchangam.abhijitMuhurtham}\n'
+            '⚠️ ರಾಹು ಕಾಲ: ${panchangam.rahuKalam}\n\n'
+            'ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ: Mana Poster App',
+        malayalam: '🚩 ഇന്നത്തെ ശുഭ പഞ്ചാംഗം & രാശിഫലം (${panchangam.samvatsaram})\n'
+            '📅 തിഥി: ${panchangam.tithi} (${panchangam.tithiEndTime})\n'
+            '⭐ നക്ഷത്രം: ${panchangam.nakshatram} (${panchangam.nakshatraPada}-ാം പാദം)\n'
+            '✨ അഭിജിത്ത് മുഹൂർത്തം: ${panchangam.abhijitMuhurtham}\n'
+            '⚠️ രാഹു കാലം: ${panchangam.rahuKalam}\n\n'
+            'ഡൗൺലോഡ് ചെയ്യുക: Mana Poster App',
+        marathi: '🚩 आजचे शुभ पंचांग आणि राशी भविष्य (${panchangam.samvatsaram})\n'
+            '📅 तिथी: ${panchangam.tithi} (${panchangam.tithiEndTime})\n'
+            '⭐ नक्षत्र: ${panchangam.nakshatram} (${panchangam.nakshatraPada}वे चरण)\n'
+            '✨ अभिजित मुहूर्त: ${panchangam.abhijitMuhurtham}\n'
+            '⚠️ राहु काळ: ${panchangam.rahuKalam}\n\n'
+            'डाउनलोड करा: Mana Poster App',
+        gujarati: '🚩 આજનું શુભ પંચાંગ અને રાશિફળ (${panchangam.samvatsaram})\n'
+            '📅 તિથિ: ${panchangam.tithi} (${panchangam.tithiEndTime})\n'
+            '⭐ નક્ષત્ર: ${panchangam.nakshatram} (${panchangam.nakshatraPada}મો ચરણ)\n'
+            '✨ અભિજિત મુહૂર્ત: ${panchangam.abhijitMuhurtham}\n'
+            '⚠️ રાહુ કાળ: ${panchangam.rahuKalam}\n\n'
+            'ડાઉનલોડ કરો: Mana Poster App',
+        bengali: '🚩 আজকের শুভ পঞ্চাঙ্গ ও রাশিফল (${panchangam.samvatsaram})\n'
+            '📅 তিথি: ${panchangam.tithi} (${panchangam.tithiEndTime})\n'
+            '⭐ নক্ষত্র: ${panchangam.nakshatram} (${panchangam.nakshatraPada}য় পদ)\n'
+            '✨ অভিজিৎ মুহূর্ত: ${panchangam.abhijitMuhurtham}\n'
+            '⚠️ রাহু কাল: ${panchangam.rahuKalam}\n\n'
+            'ডাউনলোড করুন: Mana Poster App',
+        punjabi: '🚩 ਅੱਜ ਦਾ ਸ਼ੁਭ ਪੰਚਾਂਗ ਅਤੇ ਰਾਸ਼ੀਫਲ (${panchangam.samvatsaram})\n'
+            '📅 ਤਿਥੀ: ${panchangam.tithi} (${panchangam.tithiEndTime})\n'
+            '⭐ ਨਕਸ਼ਤਰ: ${panchangam.nakshatram} (${panchangam.nakshatraPada}ਵਾਂ ਚਰਨ)\n'
+            '✨ ਅਭਿਜੀਤ ਮੁਹੂਰਤ: ${panchangam.abhijitMuhurtham}\n'
+            '⚠️ ਰਾਹੂ ਕਾਲ: ${panchangam.rahuKalam}\n\n'
+            'ਡਾਊਨਲੋਡ ਕਰੋ: Mana Poster App',
+        odia: '🚩 ଆଜିର ଶୁଭ ପଞ୍ଚାଙ୍ଗ ଓ ରାଶିଫଳ (${panchangam.samvatsaram})\n'
+            '📅 ତିଥି: ${panchangam.tithi} (${panchangam.tithiEndTime})\n'
+            '⭐ ନକ୍ଷତ୍ର: ${panchangam.nakshatram} (${panchangam.nakshatraPada}ୟ ପାଦ)\n'
+            '✨ ଅଭିଜିତ୍ ମୁହୂର୍ତ୍ତ: ${panchangam.abhijitMuhurtham}\n'
+            '⚠️ ରାହୁ କାଳ: ${panchangam.rahuKalam}\n\n'
+            'ଡାଉନଲୋଡ୍ କରନ୍ତୁ: Mana Poster App',
+        assamese: '🚩 আজিৰ শুভ পঞ্চাঙ্গ আৰু ৰাশিফল (${panchangam.samvatsaram})\n'
+            '📅 তিথি: ${panchangam.tithi} (${panchangam.tithiEndTime})\n'
+            '⭐ নক্ষত্ৰ: ${panchangam.nakshatram} (${panchangam.nakshatraPada}য় পদ)\n'
+            '✨ অভিজিৎ মুহূৰ্ত: ${panchangam.abhijitMuhurtham}\n'
+            '⚠️ ৰাহু কাল: ${panchangam.rahuKalam}\n\n'
+            'ডাউনলোড কৰক: Mana Poster App',
+        konkani: '🚩 आयचें शुभ पंचांग आनी राशीभविष्य (${panchangam.samvatsaram})\n'
+            '📅 तिथी: ${panchangam.tithi} (${panchangam.tithiEndTime})\n'
+            '⭐ नक्षत्र: ${panchangam.nakshatram} (${panchangam.nakshatraPada}वे चरण)\n'
+            '✨ अभिजित मुहूर्त: ${panchangam.abhijitMuhurtham}\n'
+            '⚠️ राहु काळ: ${panchangam.rahuKalam}\n\n'
+            'डाऊनलोड करात: Mana Poster App',
+        nepali: '🚩 आजको शुभ पञ्चाङ्ग र राशिफल (${panchangam.samvatsaram})\n'
+            '📅 तिथि: ${panchangam.tithi} (${panchangam.tithiEndTime})\n'
+            '⭐ नक्षत्र: ${panchangam.nakshatram} (${panchangam.nakshatraPada}औं पाउ)\n'
+            '✨ अभिजित मुहूर्त: ${panchangam.abhijitMuhurtham}\n'
+            '⚠️ राहु काल: ${panchangam.rahuKalam}\n\n'
+            'डाउनलोड गर्नुहोस्: Mana Poster App',
+        meitei: '🚩 ঙসিগী অপুনবা পঞ্চাঙ্গ অমসুং রাশিফল (${panchangam.samvatsaram})\n'
+            '📅 তিথি: ${panchangam.tithi} (${panchangam.tithiEndTime})\n'
+            '⭐ থৌগল/নক্ষত্র: ${panchangam.nakshatram} (${panchangam.nakshatraPada} পদ)\n'
+            '✨ অভিজিত মুহূৰ্ত্ত: ${panchangam.abhijitMuhurtham}\n'
+            '⚠️ রাহু কাল: ${panchangam.rahuKalam}\n\n'
+            'ডাউনলোড তৌবীয়ু: Mana Poster App',
+        mizo: '🚩 Vawiin Panchangam & Horoscope (${panchangam.samvatsaram})\n'
+            '📅 Tithi: ${panchangam.tithi} (${panchangam.tithiEndTime})\n'
+            '⭐ Nakshatra: ${panchangam.nakshatram} (Pada ${panchangam.nakshatraPada})\n'
+            '✨ Abhijit Muhurtham: ${panchangam.abhijitMuhurtham}\n'
+            '⚠️ Rahu Kalam: ${panchangam.rahuKalam}\n\n'
+            'Download rawh: Mana Poster App',
+        kashmiri: '🚩 اَزُک شُبھ پنچانگ تہٕ راشِ پھل (${panchangam.samvatsaram})\n'
+            '📅 تِتھی: ${panchangam.tithi} (${panchangam.tithiEndTime})\n'
+            '⭐ نَکشَتر: ${panchangam.nakshatram} (${panchangam.nakshatraPada} پَد)\n'
+            '✨ اَبھِجیٖت مُہوٗرتھ: ${panchangam.abhijitMuhurtham}\n'
+            '⚠️ راہوٗ کال: ${panchangam.rahuKalam}\n\n'
+            'ڈاوٗنلوڈ کٔرِو: Mana Poster App',
+        ladakhi: '🚩 དེ་རིང་གི་ལོ་ཐོ་དང་སྐར་རྩིས (${panchangam.samvatsaram})\n'
+            '📅 ཚེས་པ: ${panchangam.tithi} (${panchangam.tithiEndTime})\n'
+            '⭐ སྐར་མ: ${panchangam.nakshatram} (${panchangam.nakshatraPada} རྐང་པ)\n'
+            '✨ དགེ་བའི་དུས: ${panchangam.abhijitMuhurtham}\n'
+            '⚠️ ངན་པའི་དུས: ${panchangam.rahuKalam}\n\n'
+            'ཕབ་ལེན་མཛོད: Mana Poster App',
       );
 
       await SharePlus.instance.share(

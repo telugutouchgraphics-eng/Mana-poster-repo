@@ -986,7 +986,7 @@ class PanchangamLocalization {
       punjabi: 'ਭਗਤੀ ਸੰਗੀਤ ਬੰਦ ਕਰੋ',
       odia: 'ଭକ୍ତି ସଙ୍ଗୀତ ବନ୍ଦ କରନ୍ତୁ',
       assamese: 'ভক্তি সঙ্গীত বন্ধ কৰক',
-      konkani: 'भक्ती संगीत बंद कराት',
+      konkani: 'भक्ती संगीत बंद करात',
       nepali: 'भक्ति संगीत बन्द गर्नुहोस्',
       meitei: 'ভক্তিসঙ্গীত থিংবীয়ু',
       mizo: 'Pathian hla ti tawp rawh',
@@ -1009,12 +1009,450 @@ class PanchangamLocalization {
       punjabi: 'ਭਗਤੀ ਸੰਗੀਤ ਚਲਾਓ',
       odia: 'ଭକ୍ତି ସଙ୍ଗୀତ ଚଲାନ୍ତୁ',
       assamese: 'ভক্তি সঙ্গীত চলাওক',
-      konkani: 'भक्ती संगीत सुरू कराት',
+      konkani: 'भक्ती संगीत सुरू करात',
       nepali: 'भक्ति संगीत बजाउनुहोस्',
       meitei: 'ভক্তিসঙ্গীত খোয়াহল্লু',
       mizo: 'Pathian hla play rawh',
       kashmiri: 'بَھگتی موٗسیٖقی کٔرِو چالوٗ',
       ladakhi: 'དད་པའི་རོལ་མོ་གཏོང་བ',
+    );
+  }
+
+  static String editDetailsTooltip(BuildContext context) {
+    return context.strings.localized(
+      telugu: 'వివరాలు సవరించు',
+      english: 'Edit Details',
+      hindi: 'विवरण संपादित करें',
+      tamil: 'விவரங்களைத் திருத்தவும்',
+      kannada: 'ವಿವರಗಳನ್ನು ಸಂಪಾದಿಸಿ',
+      malayalam: 'വിവരങ്ങൾ തിരുത്തുക',
+      marathi: 'तपशील संपादित करा',
+      gujarati: 'વિગતો સંપાદિત કરો',
+      bengali: 'বিবরণ সম্পাদনা করুন',
+      punjabi: 'ਵੇਰਵੇ ਸੋਧੋ',
+      odia: 'ବିବରଣୀ ସମ୍ପାଦନ କରନ୍ତୁ',
+      assamese: 'বিৱৰণ সম্পাদনা কৰক',
+      konkani: 'तपशील संपादित करात',
+      nepali: 'विवरण सम्पादन गर्नुहोस्',
+      meitei: 'মরোল শেমদোকপীয়ু',
+      mizo: 'Thil ziah thlak rawh',
+      kashmiri: 'تَفصیٖل سُمبَلِو',
+      ladakhi: 'ཞིབ་ཕྲ་བཟོ་བཅོས་བྱེད',
+    );
+  }
+
+  static String chandraLagna(BuildContext context) {
+    return context.strings.localized(
+      telugu: 'చంద్ర లగ్నం',
+      english: 'Chandra Lagna',
+      hindi: 'चन्द्र लग्न',
+      tamil: 'சந்திர லக்னம்',
+      kannada: 'ಚಂದ್ರ ಲಗ್ನ',
+      malayalam: 'ചന്ദ്ര ലഗ്നം',
+      marathi: 'चंद्र लग्न',
+      gujarati: 'ચંદ્ર લગ્ન',
+      bengali: 'চন্দ্র লগ্ন',
+      punjabi: 'ਚੰਦਰ ਲਗਨ',
+      odia: 'ଚନ୍ଦ୍ର ଲଗ୍ନ',
+      assamese: 'চন্দ্ৰ লগ্ন',
+      konkani: 'चंद्र लग्न',
+      nepali: 'चन्द्र लग्न',
+      meitei: 'চন্দ্র লগ্ন',
+      mizo: 'Chandra Lagna',
+      kashmiri: 'چَندرٛ لَگن',
+      ladakhi: 'ཟླ་བའི་ལགྣ',
+    );
+  }
+
+  static String dashaRemaining(BuildContext context, double years) {
+    final yr = years.toStringAsFixed(1);
+    return context.strings.localized(
+      telugu: 'ఈ దశ ముగింపుకు ఇంకా సుమారు $yr సంవత్సరాలు ఉంది.',
+      english: 'Approximately $yr years remaining in this dasha.',
+      hindi: 'इस दशा की समाप्ति में लगभग $yr वर्ष शेष हैं।',
+      tamil: 'இந்த தசை முடிவடைய இன்னும் சுமார் $yr ஆண்டுகள் உள்ளன.',
+      kannada: 'ಈ ದಶೆ ಮುಕ್ತಾಯಕ್ಕೆ ಇನ್ನು ಸುಮಾರು $yr ವರ್ಷಗಳಿವೆ.',
+      malayalam: 'ഈ ദശ അവസാനിക്കാൻ ഏകദേശം $yr വർഷങ്ങൾ ബാക്കിയുണ്ട്.',
+      marathi: 'या दशेच्या समाप्तीसाठी अजून सुमारे $yr वर्षे बाकी आहेत.',
+      gujarati: 'આ દશાની સમાપ્તિ માટે આશરે $yr વર્ષ બાકી છે.',
+      bengali: 'এই দশার সমাপ্তির জন্য প্রায় $yr বছর বাকি রয়েছে।',
+      punjabi: 'ਇਸ ਦਸ਼ਾ ਦੇ ਸਮਾਪਤ ਹੋਣ ਲਈ ਲਗਭਗ $yr ਸਾਲ ਬਾਕੀ ਹਨ।',
+      odia: 'ଏହି ଦଶା ସମାପ୍ତ ହେବା ପାଇଁ ପ୍ରାୟ $yr ବର୍ଷ ବାକି ଅଛି।',
+      assamese: 'এই দশা সমাপ্তিৰ বাবে প্ৰায় $yr বছৰ বাকী আছে।',
+      konkani: 'ह्या दशेच्या समाप्ती खातीर सुमार $yr वर्सां बाकी आसात.',
+      nepali: 'यो दशा समाप्त हुन लगभग $yr वर्ष बाँकी छ।',
+      meitei: 'দসাগী মতম লোইশিনবদা চাউরাক্না চহি $yr ৱাৎলি।',
+      mizo: 'He dasha tawp nan kum $yr vel a la awm.',
+      kashmiri: 'یَتھ دَشا مَنٛز چھِ تَقریٖبَن $yr ؤری باقی۔',
+      ladakhi: 'དུས་སྐོར་འདི་མཇུག་བསྡུ་བར་ལོ་ $yr ཙམ་ལྷག་ཡོད།',
+    );
+  }
+
+  static String saturnGochara(BuildContext context) {
+    return context.strings.localized(
+      telugu: 'శని గోచారం (Saturn)',
+      english: 'Saturn Transit (Gochara)',
+      hindi: 'शनि गोचर (Saturn)',
+      tamil: 'சனி பெயர்ச்சி (Saturn)',
+      kannada: 'ಶನಿ ಗೋಚಾರ (Saturn)',
+      malayalam: 'ശനി ഗോചാരം (Saturn)',
+      marathi: 'शनी गोचर (Saturn)',
+      gujarati: 'શનિ ગોચર (Saturn)',
+      bengali: 'শনি গোচর (Saturn)',
+      punjabi: 'ਸ਼ਨੀ ਗੋਚਰ (Saturn)',
+      odia: 'ଶନି ଗୋଚର (Saturn)',
+      assamese: 'শনি গোচৰ (Saturn)',
+      konkani: 'शनी गोचर (Saturn)',
+      nepali: 'शनि गोचर (Saturn)',
+      meitei: 'শনি গোচর (Saturn)',
+      mizo: 'Saturn Gochara',
+      kashmiri: 'شَنی گوچَر (Saturn)',
+      ladakhi: 'སྤེན་པའི་རྒྱུ་ལམ (Saturn)',
+    );
+  }
+
+  static String jupiterBalam(BuildContext context) {
+    return context.strings.localized(
+      telugu: 'గురు బలం (Jupiter)',
+      english: 'Jupiter Strength (Guru Balam)',
+      hindi: 'गुरु बल (Jupiter)',
+      tamil: 'குரு பலம் (Jupiter)',
+      kannada: 'ಗುರು ಬಲ (Jupiter)',
+      malayalam: 'ഗുരു ബലം (Jupiter)',
+      marathi: 'गुरु बल (Jupiter)',
+      gujarati: 'ગુરુ બળ (Jupiter)',
+      bengali: 'গুরু বল (Jupiter)',
+      punjabi: 'ਗੁਰੂ ਬਲ (Jupiter)',
+      odia: 'ଗୁରୁ ବଳ (Jupiter)',
+      assamese: 'গুৰু বল (Jupiter)',
+      konkani: 'गुरु बळ (Jupiter)',
+      nepali: 'गुरु बल (Jupiter)',
+      meitei: 'গুরু বল (Jupiter)',
+      mizo: 'Jupiter Balam',
+      kashmiri: 'گُروٗ بَل (Jupiter)',
+      ladakhi: 'ཕུར་བུའི་ནུས་སྟོབས (Jupiter)',
+    );
+  }
+
+  static String careerWorkTitle(BuildContext context) {
+    return context.strings.localized(
+      telugu: '💼 ఉద్యోగం & వ్యాపారం (Career)',
+      english: '💼 Career & Profession',
+      hindi: '💼 करियर और व्यवसाय',
+      tamil: '💼 தொழில் மற்றும் வியாபாரம்',
+      kannada: '💼 ಉದ್ಯೋಗ ಮತ್ತು ವ್ಯಾಪಾರ',
+      malayalam: '💼 തൊഴിലും ബിസിനസും',
+      marathi: '💼 करिअर आणि व्यवसाय',
+      gujarati: '💼 કારકિર્દી અને વ્યવસાય',
+      bengali: '💼 ক্যারিয়ার ও ব্যবসা',
+      punjabi: '💼 ਕਰੀਅਰ ਅਤੇ ਕਾਰੋਬਾਰ',
+      odia: '💼 ଚାକିରି ଏବଂ ବ୍ୟବସାୟ',
+      assamese: '💼 কেৰিয়াৰ আৰু ব্যৱসায়',
+      konkani: '💼 नोकरी आनी वेवसाय',
+      nepali: '💼 करियर र व्यवसाय',
+      meitei: '💼 থবক অমসুং ললোন-ইতিক',
+      mizo: '💼 Hna leh Sumdawnna',
+      kashmiri: '💼 پیٚشہٕ تہٕ تِجارَت',
+      ladakhi: '💼 ལས་ཀ་དང་ཚོང་ལས',
+    );
+  }
+
+  static String wealthFinanceTitle(BuildContext context) {
+    return context.strings.localized(
+      telugu: '💰 ధనం & ఆర్థికం (Finance)',
+      english: '💰 Wealth & Finance',
+      hindi: '💰 धन और वित्त',
+      tamil: '💰 தனம் மற்றும் நிதி',
+      kannada: '💰 ಧನ ಮತ್ತು ಆರ್ಥಿಕತೆ',
+      malayalam: '💰 ധനവും സാമ്പത്തികവും',
+      marathi: '💰 धन आणि वित्त',
+      gujarati: '💰 નાણાં અને આર્થિક',
+      bengali: '💰 ধন ও অর্থ',
+      punjabi: '💰 ਧਨ ਅਤੇ ਵਿੱਤ',
+      odia: '💰 ଧନ ଏବଂ ଆର୍ଥିକ',
+      assamese: '💰 ধন আৰু বিত্ত',
+      konkani: '💰 धन आनी अर्थिक',
+      nepali: '💰 धन र वित्त',
+      meitei: '💰 শেল-থুমগী ফিভম',
+      mizo: '💰 Sum leh Pai',
+      kashmiri: '💰 دَولَتھ تہٕ پۆنسہٕ',
+      ladakhi: '💰 ནོར་དངུལ་དང་དཔལ་འབྱོར',
+    );
+  }
+
+  static String healthWellnessTitle(BuildContext context) {
+    return context.strings.localized(
+      telugu: '🧘 ఆరోగ్యం & మనశ్శాంతి (Health)',
+      english: '🧘 Health & Wellness',
+      hindi: '🧘 स्वास्थ्य और शांति',
+      tamil: '🧘 ஆரோக்கியம் மற்றும் மன அமைதி',
+      kannada: '🧘 ಆರೋಗ್ಯ ಮತ್ತು ಮನಃಶಾಂತಿ',
+      malayalam: '🧘 ആരോഗ്യവും സമാധാനവും',
+      marathi: '🧘 आरोग्य आणि मनःशांती',
+      gujarati: '🧘 આરોગ્ય અને માનસિક શાંતિ',
+      bengali: '🧘 স্বাস্থ্য ও মানসিক শান্তি',
+      punjabi: '🧘 ਸਿਹਤ ਅਤੇ ਮਾਨਸਿਕ ਸ਼ਾਂਤੀ',
+      odia: '🧘 ସ୍ୱାସ୍ଥ୍ୟ ଏବଂ ମାନସିକ ଶାନ୍ତି',
+      assamese: '🧘 স্বাস্থ্য আৰু মানসিক শান্তি',
+      konkani: '🧘 भलायकी आनी मनशांती',
+      nepali: '🧘 स्वास्थ्य र मनशान्ति',
+      meitei: '🧘 হকশেল অমসুং শান্তিকায়বা',
+      mizo: '🧘 Hriselna leh Thlamuanna',
+      kashmiri: '🧘 سَہَتھ تہٕ دِلی اَمن',
+      ladakhi: '🧘 འཕྲོད་བསྟེན་དང་ཞི་བདེ',
+    );
+  }
+
+  static String familyRelationshipsTitle(BuildContext context) {
+    return context.strings.localized(
+      telugu: '👨‍👩‍👦 కుటుంబం & దాంపత్యం (Family)',
+      english: '👨‍👩‍👦 Family & Relationships',
+      hindi: '👨‍👩‍👦 परिवार और संबंध',
+      tamil: '👨‍👩‍👦 குடும்பம் மற்றும் உறவுகள்',
+      kannada: '👨‍👩‍👦 ಕುಟುಂಬ ಮತ್ತು ಬಾಂಧವ್ಯ',
+      malayalam: '👨‍👩‍👦 കുടുംബവും ബന്ധങ്ങളും',
+      marathi: '👨‍👩‍👦 कुटुंब आणि नातेसंबंध',
+      gujarati: '👨‍👩‍👦 પરિવાર અને સંબંધો',
+      bengali: '👨‍👩‍👦 পরিবার ও সম্পর্ক',
+      punjabi: '👨‍👩‍👦 ਪਰਿਵਾਰ ਅਤੇ ਰਿਸ਼ਤੇ',
+      odia: '👨‍👩‍👦 ପରିବାର ଏବଂ ସମ୍ପର୍କ',
+      assamese: '👨‍👩‍👦 পৰিয়াল আৰু সম্পৰ্ক',
+      konkani: '👨‍👩‍👦 कुटुंब आनी संबंद',
+      nepali: '👨‍👩‍👦 परिवार र सम्बन्ध',
+      meitei: '👨‍👩‍👦 ইমুং-মনুং অমসুং মরী',
+      mizo: '👨‍👩‍👦 Chhungkua leh Inlaichinna',
+      kashmiri: '👨‍👩‍👦 کُنٛبہٕ تہٕ رِشتہٕ',
+      ladakhi: '👨‍👩‍👦 ཁྱིམ་ཚང་དང་འབྲེལ་བ',
+    );
+  }
+
+  static String favorableTimeLabel(BuildContext context) {
+    return context.strings.localized(
+      telugu: 'అనుకూల సమయం: ',
+      english: 'Favorable Hours: ',
+      hindi: 'अनुकूल समय: ',
+      tamil: 'சாதகமான நேரம்: ',
+      kannada: 'ಅನುಕೂಲಕರ ಸಮಯ: ',
+      malayalam: 'അനുകൂല സമയം: ',
+      marathi: 'अनुकूल वेळ: ',
+      gujarati: 'અનુકૂળ સમય: ',
+      bengali: 'অনুকূল সময়: ',
+      punjabi: 'ਅਨੁਕੂਲ ਸਮਾਂ: ',
+      odia: 'ଅନୁକୂଳ ସମୟ: ',
+      assamese: 'অনুকূল সময়: ',
+      konkani: 'अनुकूल वेळ: ',
+      nepali: 'अनुकूल समय: ',
+      meitei: 'অফবা মতম: ',
+      mizo: 'Huna duhawm: ',
+      kashmiri: 'جان وَقٕت: ',
+      ladakhi: 'བཟང་པོའི་དུས: ',
+    );
+  }
+
+  static String cautionTimeLabel(BuildContext context) {
+    return context.strings.localized(
+      telugu: 'జాగ్రత్త సమయం: ',
+      english: 'Caution Hours: ',
+      hindi: 'सावधानी का समय: ',
+      tamil: 'எச்சரிக்கை நேரம்: ',
+      kannada: 'ಎಚ್ಚರಿಕೆಯ ಸಮಯ: ',
+      malayalam: 'ജാഗ്രത പാലിക്കേണ്ട സമയം: ',
+      marathi: 'सावधानतेची वेळ: ',
+      gujarati: 'સાવધાનીનો સમય: ',
+      bengali: 'সতর্কতার সময়: ',
+      punjabi: 'ਸਾਵਧਾਨੀ ਦਾ ਸਮਾਂ: ',
+      odia: 'ସତର୍କତା ସମୟ: ',
+      assamese: 'সাৱধানতাৰ সময়: ',
+      konkani: 'शिटकावणेची वेळ: ',
+      nepali: 'सतर्कताको समय: ',
+      meitei: 'চেকশিনবা মতম: ',
+      mizo: 'Fimkhur hun: ',
+      kashmiri: 'خَبرداری وَقٕت: ',
+      ladakhi: 'གཟབ་གཟིང་དུས: ',
+    );
+  }
+
+  static String shantiAndWorshipTitle(BuildContext context) {
+    return context.strings.localized(
+      telugu: 'నేటి దశా శాంతి & ఇష్టదైవ ఆరాధన',
+      english: 'Daily Dasha Shanti & Personal Deity Worship',
+      hindi: 'दशा शांति और इष्टदेव पूजा',
+      tamil: 'திசா சாந்தி மற்றும் இஷ்டதெய்வ வழிபாடு',
+      kannada: 'ದಶಾ ಶಾಂತಿ ಮತ್ತು ಇಷ್ಟದೈವ ಆರಾಧನೆ',
+      malayalam: 'ദശാ ശാന്തിയും ഇഷ്‌ടദൈവ ആരാധനയും',
+      marathi: 'दशा शांती आणि इष्टदेव पूजा',
+      gujarati: 'દશા શાંતિ અને ઇષ્ટદેવ પૂજા',
+      bengali: 'দশা শান্তি ও ইষ্টদেবতা পূজা',
+      punjabi: 'ਦਸ਼ਾ ਸ਼ਾਂਤੀ ਅਤੇ ਇਸ਼ਟਦੇਵ ਪੂਜਾ',
+      odia: 'ଦଶା ଶାନ୍ତି ଏବଂ ଇଷ୍ଟଦେବତା ଆରାଧନା',
+      assamese: 'দশা শান্তি আৰু ইষ্টদেৱতা পূজা',
+      konkani: 'दशा शांती आनी इष्टदेवता पुजा',
+      nepali: 'दशा शान्ति र इष्टदेव पूजा',
+      meitei: 'দসা শান্তি অমসুং ঈরোই খুরুম্বা',
+      mizo: 'Vawiin Pathian Biakna leh Thlamuanna',
+      kashmiri: 'دَشا شانتی تہٕ اِشت دیوتا پوجا',
+      ladakhi: 'དུས་སྐོར་ཞི་བ་དང་ཡི་དམ་མཆོད་པ',
+    );
+  }
+
+  static String deityPrayerLabel(BuildContext context) {
+    return context.strings.localized(
+      telugu: 'దైవ ప్రార్థన: ',
+      english: 'Deity Prayer: ',
+      hindi: 'देव प्रार्थना: ',
+      tamil: 'தெய்வ வழிபாடு: ',
+      kannada: 'ದೈವ ಪ್ರಾರ್ಥನೆ: ',
+      malayalam: 'ദൈവ പ്രാർത്ഥന: ',
+      marathi: 'देव प्रार्थना: ',
+      gujarati: 'ઈષ્ટદેવ પ્રાર્થના: ',
+      bengali: 'দেব প্রার্থনা: ',
+      punjabi: 'ਦੇਵ ਪ੍ਰਾਰਥਨਾ: ',
+      odia: 'ଦୈବ ପ୍ରାର୍ଥନା: ',
+      assamese: 'ঈশ্বৰ প্ৰাৰ্থনা: ',
+      konkani: 'देव प्रार्थना: ',
+      nepali: 'देव प्रार्थना: ',
+      meitei: 'ঈশ্ৰর খুরুম্বা: ',
+      mizo: 'Pathian Tawngtaina: ',
+      kashmiri: 'دیوتا پارتھنا: ',
+      ladakhi: 'ལྷ་གསོལ: ',
+    );
+  }
+
+  static String dailyMantraLabel(BuildContext context) {
+    return context.strings.localized(
+      telugu: 'నిత్య మంత్రం: ',
+      english: 'Daily Mantra: ',
+      hindi: 'नित्य मंत्र: ',
+      tamil: 'நித்ய மந்திரம்: ',
+      kannada: 'ನಿತ್ಯ ಮಂತ್ರ: ',
+      malayalam: 'നിത്യ മന്ത്രം: ',
+      marathi: 'नित्य मंत्र: ',
+      gujarati: 'નિત્ય મંત્ર: ',
+      bengali: 'নিত্য মন্ত্র: ',
+      punjabi: 'ਨਿਤ ਮੰਤਰ: ',
+      odia: 'ନିତ୍ୟ ମନ୍ତ୍ର: ',
+      assamese: 'নিত্য মন্ত্ৰ: ',
+      konkani: 'नित्य मंत्र: ',
+      nepali: 'नित्य मन्त्र: ',
+      meitei: 'নোংমগী মন্ত্র: ',
+      mizo: 'Ni tin Chhawn: ',
+      kashmiri: 'نِت مَنتر: ',
+      ladakhi: 'ཉིན་རེའི་གཟུངས: ',
+    );
+  }
+
+  static String legalDisclaimerTitle(BuildContext context) {
+    return context.strings.localized(
+      telugu: 'చట్టపరమైన సూచన (Legal Disclaimer)',
+      english: 'Legal Disclaimer',
+      hindi: 'कानूनी अस्वीकरण (Legal Disclaimer)',
+      tamil: 'சட்டப்பூர்வ அறிவிப்பு (Legal Disclaimer)',
+      kannada: 'ಕಾನೂನು ಹಕ್ಕುತ್ಯಾಗ (Legal Disclaimer)',
+      malayalam: 'നിയമപരമായ നിരാകരണം (Legal Disclaimer)',
+      marathi: 'कायदेशीर अस्वीकरण (Legal Disclaimer)',
+      gujarati: 'કાનૂની અસ્વીકરણ (Legal Disclaimer)',
+      bengali: 'আইনি দাবিত্যাগ (Legal Disclaimer)',
+      punjabi: 'ਕਾਨੂੰਨੀ ਬੇਦਾਅਵਾ (Legal Disclaimer)',
+      odia: 'ଆଇନଗତ ପ୍ରତ୍ୟାଖ୍ୟାନ (Legal Disclaimer)',
+      assamese: 'আইনী অস্বীকাৰ (Legal Disclaimer)',
+      konkani: 'कायदेशीर न्हयकार (Legal Disclaimer)',
+      nepali: 'कानूनी अस्वीकरण (Legal Disclaimer)',
+      meitei: 'আইনগী ৱাফম (Legal Disclaimer)',
+      mizo: 'Dan anga Hriattirna (Legal Disclaimer)',
+      kashmiri: 'قانونی اِنکار (Legal Disclaimer)',
+      ladakhi: 'ཁྲིམས་མཐུན་གསལ་བཤད (Legal Disclaimer)',
+    );
+  }
+
+  static String horoscopeLegalDisclaimer(BuildContext context) {
+    return context.strings.localized(
+      telugu: 'జ్యోతిష్య ఫలితాలు సంప్రదాయ వైదిక జ్యోతిష్య విశ్వాసాల ఆధారంగా అందించబడుతున్నాయి. ఇవి ఖచ్చితమైన భవిష్యత్తు హామీలు కావు. ముఖ్యమైన ఆరోగ్య, ఆర్థిక లేదా వ్యక్తిగత నిర్ణయాలకు వీటిని ఏకైక ఆధారంగా ఉపయోగించవద్దు.',
+      english: 'Astrological insights are provided based on traditional Vedic astrology principles for spiritual guidance only. They are not guaranteed predictions. Do not rely on them as the sole basis for critical medical, financial, or legal decisions.',
+      hindi: 'ज्योतिषीय अंतर्दृष्टि केवल आध्यात्मिक मार्गदर्शन के लिए पारंपरिक वैदिक सिद्धांतों पर आधारित है। ये गारंटीकृत भविष्यवाणियां नहीं हैं। महत्वपूर्ण चिकित्सा या वित्तीय निर्णयों के लिए केवल इन पर निर्भर न रहें।',
+      tamil: 'ஜோதிடக் கருத்துக்கள் பாரம்பரிய வேத நெறிமுறைகளின் அடிப்படையில் ஆன்மீக வழிகாட்டுதலுக்காக மட்டுமே வழங்கப்படுகின்றன. இவை உத்தரவாதமான கணிப்புகள் அல்ல.',
+      kannada: 'ಜ್ಯೋತಿಷ್ಯ ಒಳನೋಟಗಳನ್ನು ಆಧ್ಯಾತ್ಮಿಕ ಮಾರ್ಗದರ್ಶನಕ್ಕಾಗಿ ಸಾಂಪ್ರದಾಯಿಕ ವೈದಿಕ ತತ್ವಗಳ ಆಧಾರದ ಮೇಲೆ ನೀಡಲಾಗುತ್ತದೆ. ಇವು ಖಚಿತ ಭವಿಷ್ಯವಾಣಿಗಳಲ್ಲ.',
+      malayalam: 'ജ്യോതിഷ വിവരങ്ങൾ പരമ്പരാഗത വൈദിക തത്ത്വങ്ങളെ അടിസ്ഥാനമാക്കിയുള്ളതാണ്. ഇവ ഉറപ്പുള്ള പ്രവചനങ്ങളല്ല.',
+      marathi: 'ज्योतिषीय माहिती केवळ आध्यात्मिक मार्गदर्शनासाठी पारंपारिक वैदिक तत्त्वांवर आधारित आहे. ही निश्चित भविष्यसूचक हमी नाही.',
+      gujarati: 'જ્યોતિષીય માહિતી પરંપરાગત વૈદિક સિદ્ધાંતો પર આધારિત છે. આ કોઈ ગેરેંટીવાળી આગાહીઓ નથી.',
+      bengali: 'জ্যোতিষ অন্তর্দৃষ্টি ঐতিহ্যগত বৈদিক নীতির উপর ভিত্তি করে শুধুমাত্র আধ্যাত্মিক নির্দেশনার জন্য প্রদান করা হয়েছে। এটি নিশ্চিত ভবিষ্যদ্বাণী নয়।',
+      punjabi: 'ਜੋਤਿਸ਼ ਸੰਬੰਧੀ ਜਾਣਕਾਰੀ ਸਿਰਫ਼ ਅਧਿਆਤਮਿਕ ਮਾਰਗਦਰਸ਼ਨ ਲਈ ਰਵਾਇਤੀ ਵੈਦਿਕ ਸਿਧਾਂਤਾਂ ਤੇ ਆਧਾਰਿਤ ਹੈ। ਇਹ ਗਾਰੰਟੀਸ਼ੁਦਾ ਭਵਿੱਖਬਾਣੀਆਂ ਨਹੀਂ ਹਨ।',
+      odia: 'ଜ୍ୟୋତିଷୀୟ ତଥ୍ୟ ପାରମ୍ପରିକ ବୈଦିକ ନୀତି ଉପରେ ଆଧାରିତ। ଏହା କୌଣସି ନିଶ୍ଚିତ ଭବିଷ୍ୟବାଣୀ ନୁହେଁ।',
+      assamese: 'জ্যোতিষ অন্তৰ্দৃষ্টি পৰম্পৰাগত বৈদিক নীতিৰ ওপৰত ভিত্তি কৰি আধ্যাত্মিক পথপ্ৰদৰ্শনৰ বাবেহে প্ৰদান কৰা হৈছে।',
+      konkani: 'ज्योतिषीय म्हायती पारंपारीक वैदीक तत्वांचेर आदारिल्ल्या आसा. ह्यो खात्रीचीं भाकितां न्हय.',
+      nepali: 'ज्योतिषीय अन्तर्दृष्टि केवल आध्यात्मिक मार्गदर्शनका लागि परम्परागत वैदिक सिद्धान्तहरूमा आधारित छन्।',
+      meitei: 'জ্যোতিষগী ৱাফমশিং অসি অরিবা বৈদিক কাংলোনদা য়ুম্ফم ওইরগা ইকায়খুম্নবগা লোয়ননা ফোংদোকপনি।',
+      mizo: 'Astrology hi hmasang Vedic zirtirna atanga lak a ni a, thutlukna lian tham atan chauh innghahna tling a ni lo.',
+      kashmiri: 'جوتیش مولوٗماتھ چَھ صِرِف روٗحانی رَہنُمٲیی خٲطِر روایتی ویدِک اَصوٗلَن پؠٹھ مَبنی۔',
+      ladakhi: 'སྐར་རྩིས་ཀྱི་ལམ་སྟོན་འདི་དད་པའི་ཆེད་དུ་ཡིན་པས་གལ་ཆེའི་ཐག་གཅོད་ཀྱི་གཞི་འཛིན་སར་མི་རུང།',
+    );
+  }
+
+  static String birthPlaceHint(BuildContext context) {
+    return context.strings.localized(
+      telugu: 'హైదరాబాద్ / తిరుపతి / మీ ఊరు...',
+      english: 'City or town (e.g. Dallas, London, Guntur)...',
+      hindi: 'शहर या गाँव (उदा. दिल्ली, मुंबई, जयपुर)...',
+      tamil: 'நகரம் அல்லது ஊர் (உதா. சென்னை, மதுரை)...',
+      kannada: 'ನಗರ ಅಥವಾ ಊರು (ಉದಾ. ಬೆಂಗಳೂರು, ಮೈಸೂರು)...',
+      malayalam: 'നഗരമോ ഗ്രാമമോ (ഉദാ. കൊച്ചി, തൃശ്ശൂർ)...',
+      marathi: 'शहर किंवा गाव (उदा. पुणे, नागपूर)...',
+      gujarati: 'શહેર અથવા ગામ (દા.ત. અમદાવાદ, સુરત)...',
+      bengali: 'শহর বা গ্রাম (উদা. কলকাতা, ঢাকা)...',
+      punjabi: 'ਸ਼ਹਿਰ ਜਾਂ ਪਿੰਡ (ਉਦਾ. ਅੰਮ੍ਰਿਤਸਰ, ਜਲੰਧਰ)...',
+      odia: 'ସହର କିମ୍ବା ଗ୍ରାମ (ଉଦା. ଭୁବନେଶ୍ୱର, କଟକ)...',
+      assamese: 'চহৰ বা গাঁও (উদা. গুৱাহাটী, যোৰহাট)...',
+      konkani: 'शहार वा गांव (उदा. पणजी, मडगांव)...',
+      nepali: 'शहर वा गाउँ (उदा. काठमाडौं, पोखरा)...',
+      meitei: 'সহর নত্রগা খুঙ্গং (ইম্ফাল)...',
+      mizo: 'Khua emaw Veng (Aizawl)...',
+      kashmiri: 'شَہَر یا گام (سِریٖنَگَر)...',
+      ladakhi: 'གྲོང་ཁྱེར་རམ་གྲོང་གསེབ (གླེ)...',
+    );
+  }
+
+  static String modifyDetailsLabel(BuildContext context) {
+    return context.strings.localized(
+      telugu: 'వివరాలు మార్చుకోండి',
+      english: 'Edit Details',
+      hindi: 'विवरण बदलें',
+      tamil: 'விவரங்களை மாற்றவும்',
+      kannada: 'ವಿವರಗಳನ್ನು ಬದಲಾಯಿಸಿ',
+      malayalam: 'വിവരങ്ങൾ മാറ്റുക',
+      marathi: 'तपशील बदला',
+      gujarati: 'વિગતો બદલો',
+      bengali: 'বিবরণ পরিবর্তন করুন',
+      punjabi: 'ਵੇਰਵੇ ਬਦਲੋ',
+      odia: 'ବିବରଣୀ ବଦଳାନ୍ତୁ',
+      assamese: 'বিৱৰণ সলনি কৰক',
+      konkani: 'तपशील बदला',
+      nepali: 'विवरण परिवर्तन गर्नुहोस्',
+      meitei: 'মরোল হোংদোকপীয়ু',
+      mizo: 'Thil ziah thlak rawh',
+      kashmiri: 'تَفصیٖل بَدلاوِو',
+      ladakhi: 'ཞིབ་ཕྲ་སྒྱུར་བ',
+    );
+  }
+
+  static String deleteDataLabel(BuildContext context) {
+    return context.strings.localized(
+      telugu: 'డేటా తొలగించు',
+      english: 'Delete Data',
+      hindi: 'डेटा हटाएं',
+      tamil: 'தரவை நீக்கு',
+      kannada: 'ಡೇಟಾ ಅಳಿಸಿ',
+      malayalam: 'ഡാറ്റ ഇല്ലാതാക്കുക',
+      marathi: 'डेटा हटवा',
+      gujarati: 'ડેટા કાઢી નાખો',
+      bengali: 'ডেটা মুছুন',
+      punjabi: 'ਡੇਟਾ ਮਿਟਾਓ',
+      odia: 'ଡାଟା ଡିଲିଟ୍ କରନ୍ତୁ',
+      assamese: 'তথ্য বিলোপ কৰক',
+      konkani: 'माहिती काडून उडयात',
+      nepali: 'डाटा मेटाउनुहोस्',
+      meitei: 'দেতা মুথত্পীয়ু',
+      mizo: 'Data paih rawh',
+      kashmiri: 'ڈیٹا ہَٹاوِو',
+      ladakhi: 'གནས་ཚུལ་བསུབ་པ',
     );
   }
 }

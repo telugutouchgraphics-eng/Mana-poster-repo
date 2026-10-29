@@ -613,7 +613,7 @@ class _PersonalHoroscopeViewWidgetState extends State<PersonalHoroscopeViewWidge
             decoration: InputDecoration(
               filled: true,
               fillColor: const Color(0xFF1E293B),
-              hintText: 'హైదరాబాద్ / తిరుపతి / విజయవాడ...',
+              hintText: PanchangamLocalization.birthPlaceHint(context),
               hintStyle: const TextStyle(color: Color(0xFF64748B)),
               prefixIcon: const Icon(Icons.location_city, color: Color(0xFFF59E0B)),
               border: OutlineInputBorder(
@@ -797,7 +797,7 @@ class _PersonalHoroscopeViewWidgetState extends State<PersonalHoroscopeViewWidge
                     ),
                     IconButton(
                       icon: const Icon(Icons.edit_note, color: Color(0xFFF59E0B)),
-                      tooltip: 'వివరాలు సవరించు',
+                      tooltip: PanchangamLocalization.editDetailsTooltip(context),
                       onPressed: () {
                         setState(() {
                           _isEditing = true;
@@ -839,7 +839,7 @@ class _PersonalHoroscopeViewWidgetState extends State<PersonalHoroscopeViewWidge
                         ladakhi: 'ལགྣ',
                       ),
                       data.lagnaNameTelugu,
-                      data.isBirthTimeEstimated ? 'చంద్ర లగ్నం' : '${data.lagnaDegree.toStringAsFixed(1)}°',
+                      data.isBirthTimeEstimated ? PanchangamLocalization.chandraLagna(context) : '${data.lagnaDegree.toStringAsFixed(1)}°',
                     ),
                     _buildPillItem(
                       strings.localized(
@@ -887,7 +887,7 @@ class _PersonalHoroscopeViewWidgetState extends State<PersonalHoroscopeViewWidge
                         ladakhi: 'སྐར་མ',
                       ),
                       data.janmaNakshatraTelugu,
-                      '${data.nakshatraPada}వ పాదం',
+                      PanchangamLocalization.pada(context, data.nakshatraPada),
                     ),
                   ],
                 ),
@@ -948,7 +948,7 @@ class _PersonalHoroscopeViewWidgetState extends State<PersonalHoroscopeViewWidge
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'ఈ దశ ముగింపుకు ఇంకా సుమారు ${data.dashaYearsRemaining.toStringAsFixed(1)} సంవత్సరాలు ఉంది.',
+                  PanchangamLocalization.dashaRemaining(context, data.dashaYearsRemaining),
                   style: const TextStyle(color: Color(0xFF94A3B8), fontSize: 12),
                 ),
               ],
@@ -1003,9 +1003,9 @@ class _PersonalHoroscopeViewWidgetState extends State<PersonalHoroscopeViewWidge
                           ),
                         ),
                         const SizedBox(height: 4),
-                        const Text(
-                          'నేడు మీ జన్మరాశి నుండి చంద్రుడు 8వ ఇంట సంచరిస్తున్నాడు. ముఖ్యమైన ఒప్పందాలు, వివాదాలకు దూరంగా ఉండి సంయమనం పాటించండి.',
-                          style: TextStyle(color: Color(0xFFFECACA), fontSize: 12, height: 1.35),
+                        Text(
+                          PanchangamLocalization.chandrashtamamAlertBody(context),
+                          style: const TextStyle(color: Color(0xFFFECACA), fontSize: 12, height: 1.35),
                         ),
                       ],
                     ),
@@ -1030,7 +1030,7 @@ class _PersonalHoroscopeViewWidgetState extends State<PersonalHoroscopeViewWidge
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('శని గోచారం (Saturn)', style: TextStyle(color: Color(0xFF94A3B8), fontSize: 11)),
+                      Text(PanchangamLocalization.saturnGochara(context), style: const TextStyle(color: Color(0xFF94A3B8), fontSize: 11)),
                       const SizedBox(height: 4),
                       Text(
                         data.sadeSatiStatusTelugu,
@@ -1052,7 +1052,7 @@ class _PersonalHoroscopeViewWidgetState extends State<PersonalHoroscopeViewWidge
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('గురు బలం (Jupiter)', style: TextStyle(color: Color(0xFF94A3B8), fontSize: 11)),
+                      Text(PanchangamLocalization.jupiterBalam(context), style: const TextStyle(color: Color(0xFF94A3B8), fontSize: 11)),
                       const SizedBox(height: 4),
                       Text(
                         data.guruBalamStatusTelugu,
@@ -1142,13 +1142,13 @@ class _PersonalHoroscopeViewWidgetState extends State<PersonalHoroscopeViewWidge
           const SizedBox(height: 16),
 
           // 6. Detailed 4 Life Spheres
-          _buildDetailCard('💼 ఉద్యోగం & వ్యాపారం (Career)', data.careerWorkTelugu, const Color(0xFF38BDF8)),
+          _buildDetailCard(PanchangamLocalization.careerWorkTitle(context), data.careerWorkTelugu, const Color(0xFF38BDF8)),
           const SizedBox(height: 10),
-          _buildDetailCard('💰 ధనం & ఆర్థికం (Finance)', data.wealthFinanceTelugu, const Color(0xFF10B981)),
+          _buildDetailCard(PanchangamLocalization.wealthFinanceTitle(context), data.wealthFinanceTelugu, const Color(0xFF10B981)),
           const SizedBox(height: 10),
-          _buildDetailCard('🧘 ఆరోగ్యం & మనశ్శాంతి (Health)', data.healthWellnessTelugu, const Color(0xFFEC4899)),
+          _buildDetailCard(PanchangamLocalization.healthWellnessTitle(context), data.healthWellnessTelugu, const Color(0xFFEC4899)),
           const SizedBox(height: 10),
-          _buildDetailCard('👨‍👩‍👦 కుటుంబం & దాంపత్యం (Family)', data.familyRelationshipsTelugu, const Color(0xFFA855F7)),
+          _buildDetailCard(PanchangamLocalization.familyRelationshipsTitle(context), data.familyRelationshipsTelugu, const Color(0xFFA855F7)),
           const SizedBox(height: 16),
 
           // 7. Auspicious & Cautionary Hours
@@ -1165,7 +1165,7 @@ class _PersonalHoroscopeViewWidgetState extends State<PersonalHoroscopeViewWidge
                   children: [
                     const Icon(Icons.star, color: Color(0xFF10B981), size: 18),
                     const SizedBox(width: 8),
-                    const Text('అనుకూల సమయం: ', style: TextStyle(color: Color(0xFF94A3B8), fontSize: 13)),
+                    Text(PanchangamLocalization.favorableTimeLabel(context), style: const TextStyle(color: Color(0xFF94A3B8), fontSize: 13)),
                     Expanded(
                       child: Text(
                         data.favorableHoursTelugu,
@@ -1179,7 +1179,7 @@ class _PersonalHoroscopeViewWidgetState extends State<PersonalHoroscopeViewWidge
                   children: [
                     const Icon(Icons.warning, color: Colors.redAccent, size: 18),
                     const SizedBox(width: 8),
-                    const Text('జాగ్రత్త సమయం: ', style: TextStyle(color: Color(0xFF94A3B8), fontSize: 13)),
+                    Text(PanchangamLocalization.cautionTimeLabel(context), style: const TextStyle(color: Color(0xFF94A3B8), fontSize: 13)),
                     Expanded(
                       child: Text(
                         data.cautionHoursTelugu,
@@ -1209,24 +1209,24 @@ class _PersonalHoroscopeViewWidgetState extends State<PersonalHoroscopeViewWidge
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Row(
+                Row(
                   children: [
-                    Icon(Icons.self_improvement, color: Color(0xFFA855F7), size: 20),
-                    SizedBox(width: 8),
+                    const Icon(Icons.self_improvement, color: Color(0xFFA855F7), size: 20),
+                    const SizedBox(width: 8),
                     Text(
-                      'నేటి దశా శాంతి & ఇష్టదైవ ఆరాధన',
-                      style: TextStyle(color: Color(0xFFA855F7), fontSize: 14, fontWeight: FontWeight.bold),
+                      PanchangamLocalization.shantiAndWorshipTitle(context),
+                      style: const TextStyle(color: Color(0xFFA855F7), fontSize: 14, fontWeight: FontWeight.bold),
                     ),
                   ],
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'దైవ ప్రార్థన: ${data.remedyDevataTelugu}',
+                  '${PanchangamLocalization.deityPrayerLabel(context)}${data.remedyDevataTelugu}',
                   style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'నిత్య మంత్రం: ${data.remedyMantraTelugu}',
+                  '${PanchangamLocalization.dailyMantraLabel(context)}${data.remedyMantraTelugu}',
                   style: const TextStyle(color: Color(0xFFF59E0B), fontSize: 13, fontStyle: FontStyle.italic),
                 ),
               ],
@@ -1246,19 +1246,19 @@ class _PersonalHoroscopeViewWidgetState extends State<PersonalHoroscopeViewWidge
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Row(
+                Row(
                   children: [
-                    Icon(Icons.gavel_rounded, color: Color(0xFF94A3B8), size: 16),
-                    SizedBox(width: 6),
+                    const Icon(Icons.gavel_rounded, color: Color(0xFF94A3B8), size: 16),
+                    const SizedBox(width: 6),
                     Text(
-                      'చట్టపరమైన సూచన (Legal Disclaimer)',
-                      style: TextStyle(color: Color(0xFF94A3B8), fontSize: 12, fontWeight: FontWeight.bold),
+                      PanchangamLocalization.legalDisclaimerTitle(context),
+                      style: const TextStyle(color: Color(0xFF94A3B8), fontSize: 12, fontWeight: FontWeight.bold),
                     ),
                   ],
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  data.disclaimerTelugu,
+                  PanchangamLocalization.horoscopeLegalDisclaimer(context),
                   style: const TextStyle(color: Color(0xFF64748B), fontSize: 11.5, height: 1.4),
                 ),
               ],
@@ -1288,7 +1288,7 @@ class _PersonalHoroscopeViewWidgetState extends State<PersonalHoroscopeViewWidge
                   });
                 },
                 icon: const Icon(Icons.edit, size: 16),
-                label: const Text('వివరాలు మార్చుకోండి'),
+                label: Text(PanchangamLocalization.modifyDetailsLabel(context)),
               ),
               const SizedBox(width: 14),
               OutlinedButton.icon(
@@ -1299,7 +1299,7 @@ class _PersonalHoroscopeViewWidgetState extends State<PersonalHoroscopeViewWidge
                 ),
                 onPressed: _confirmDeleteData,
                 icon: const Icon(Icons.delete_outline, size: 16),
-                label: const Text('డేటా తొలగించు'),
+                label: Text(PanchangamLocalization.deleteDataLabel(context)),
               ),
             ],
           ),
