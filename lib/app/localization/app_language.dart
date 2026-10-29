@@ -1995,47 +1995,37 @@ class AppStrings {
         return cleanTelugu;
       }
     }
+    final preferred = switch (language.supportedUiLanguage) {
+      SupportedUiLanguage.telugu => telugu,
+      SupportedUiLanguage.hindi => hindi,
+      SupportedUiLanguage.english => english,
+      SupportedUiLanguage.tamil => tamil,
+      SupportedUiLanguage.kannada => kannada,
+      SupportedUiLanguage.malayalam => malayalam,
+      SupportedUiLanguage.assamese => assamese,
+      SupportedUiLanguage.konkani => konkani,
+      SupportedUiLanguage.gujarati => gujarati,
+      SupportedUiLanguage.marathi => marathi,
+      SupportedUiLanguage.meitei => meitei,
+      SupportedUiLanguage.mizo => mizo,
+      SupportedUiLanguage.odia => odia,
+      SupportedUiLanguage.punjabi => punjabi,
+      SupportedUiLanguage.nepali => nepali,
+      SupportedUiLanguage.bengali => bengali,
+      SupportedUiLanguage.kashmiri => kashmiri,
+      SupportedUiLanguage.ladakhi => ladakhi,
+    };
+    if (preferred != null && preferred.trim().isNotEmpty) {
+      return _sanitizeDisplayText(preferred, fallback: fallback);
+    }
     final regionalFallback = _regionalFallback(english);
     if (regionalFallback != null) {
       return _sanitizeDisplayText(regionalFallback, fallback: fallback);
     }
-    final preferred = switch (language.supportedUiLanguage) {
-      SupportedUiLanguage.telugu => telugu,
-      SupportedUiLanguage.hindi =>
-        hindi ?? _commonLocalizedFallback(english) ?? english,
-      SupportedUiLanguage.english => english,
-      SupportedUiLanguage.tamil =>
-        tamil ?? _commonLocalizedFallback(english) ?? english,
-      SupportedUiLanguage.kannada =>
-        kannada ?? _commonLocalizedFallback(english) ?? english,
-      SupportedUiLanguage.malayalam =>
-        malayalam ?? _commonLocalizedFallback(english) ?? english,
-      SupportedUiLanguage.assamese =>
-        assamese ?? _commonLocalizedFallback(english) ?? english,
-      SupportedUiLanguage.konkani =>
-        konkani ?? _commonLocalizedFallback(english) ?? english,
-      SupportedUiLanguage.gujarati =>
-        gujarati ?? _commonLocalizedFallback(english) ?? english,
-      SupportedUiLanguage.marathi =>
-        marathi ?? _commonLocalizedFallback(english) ?? english,
-      SupportedUiLanguage.meitei =>
-        meitei ?? _commonLocalizedFallback(english) ?? english,
-      SupportedUiLanguage.mizo =>
-        mizo ?? _commonLocalizedFallback(english) ?? english,
-      SupportedUiLanguage.odia =>
-        odia ?? _commonLocalizedFallback(english) ?? english,
-      SupportedUiLanguage.punjabi =>
-        punjabi ?? _commonLocalizedFallback(english) ?? english,
-      SupportedUiLanguage.nepali =>
-        nepali ?? _commonLocalizedFallback(english) ?? english,
-      SupportedUiLanguage.bengali =>
-        bengali ?? _commonLocalizedFallback(english) ?? english,
-      SupportedUiLanguage.kashmiri =>
-        kashmiri ?? _commonLocalizedFallback(english) ?? english,
-      SupportedUiLanguage.ladakhi =>
-        ladakhi ?? _commonLocalizedFallback(english) ?? english,
-    };
-    return _sanitizeDisplayText(preferred, fallback: fallback);
+    return _sanitizeDisplayText(
+      _commonLocalizedFallback(english) ?? english,
+      fallback: fallback,
+    );
   }
 
   String _sanitizeDisplayText(String value, {String? fallback}) {
@@ -3044,590 +3034,803 @@ class AppStrings {
     };
   }
 
-  String get splashTagline =>
-      _regionalFallback('Choose and share with your name') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu =>
-          '\u0c0e\u0c02\u0c1a\u0c41\u0c15\u0c4b\u0c02\u0c21\u0c3f, \u0c2e\u0c40 \u0c2a\u0c47\u0c30\u0c41\u0c24\u0c4b \u0c37\u0c47\u0c30\u0c4d \u0c1a\u0c47\u0c2f\u0c02\u0c21\u0c3f',
-        SupportedUiLanguage.hindi =>
-          '\u091a\u0941\u0928\u0947\u0902, \u0905\u092a\u0928\u0947 \u0928\u093e\u092e \u0915\u0947 \u0938\u093e\u0925 \u0936\u0947\u092f\u0930 \u0915\u0930\u0947\u0902',
-        SupportedUiLanguage.english => 'Choose and share with your name',
-        SupportedUiLanguage.tamil =>
-          '\u0b89\u0b99\u0bcd\u0b95\u0bb3\u0bcd \u0baa\u0bc6\u0baf\u0bb0\u0bcd \u0b89\u0b9f\u0ba9\u0bcd \u0ba4\u0bc7\u0bb0\u0bcd\u0bb5\u0bc1 \u0b9a\u0bc6\u0baf\u0bcd\u0ba4\u0bc1 \u0baa\u0b95\u0bbf\u0bb0\u0bc1\u0b99\u0bcd\u0b95\u0bb3\u0bcd',
-        SupportedUiLanguage.kannada =>
-          '\u0ca8\u0cbf\u0cae\u0ccd\u0cae \u0cb9\u0cc6\u0cb8\u0cb0\u0cbf\u0ca8 \u0c9c\u0cca\u0ca4\u0cc6 \u0c86\u0caf\u0ccd\u0c95\u0cc6 \u0cae\u0abe\u0ca1\u0cbf \u0cb9\u0c82\u0c9a\u0cbf',
-        SupportedUiLanguage.malayalam =>
-          '\u0d28\u0d3f\u0d19\u0d4d\u0d19\u0d33\u0d41\u0d1f\u0d46 \u0d2a\u0d47\u0d30\u0d3f\u0d28\u0d4a\u0d2a\u0dcd\u0d2a\u0d02 \u0d24\u0d3f\u0d30\u0d1e\u0d4d\u0d1e\u0d46\u0d1f\u0d41\u0d24\u0d4d \u0d36\u0d47\u0d2f\u0d7c \u0d1a\u0d46\u0d2f\u0d4d\u0d2f\u0d42',
-        _ => 'Choose and share with your name',
-      };
+    String get splashTagline => localized(
+    telugu: 'ఎంచుకోండి, మీ పేరుతో షేర్ చేయండి',
+    english: 'Choose and share with your name',
+    hindi: 'चुनें, अपने नाम के साथ शेयर करें',
+    tamil: 'உங்கள் பெயர் உடன் தேர்வு செய்து பகிருங்கள்',
+    kannada: 'ನಿಮ್ಮ ಹೆಸರಿನ ಜೊತೆ ಆಯ್ಕೆ ಮಾಡಿ ಹಂಚಿ',
+    malayalam: 'നിങ്ങളുടെ പേരിനൊപ്പം തിരഞ്ഞെടുത്ത് ഷെയർ ചെയ്യൂ',
+    marathi: 'निवडा आणि आपल्या नावासह शेअर करा',
+    gujarati: 'પસંદ કરો અને તમારા નામ સાથે શેર કરો',
+    bengali: 'বেছে নিন এবং আপনার নামের সাথে শেয়ার করুন',
+    punjabi: 'ਚੁਣੋ ਅਤੇ ਆਪਣੇ ਨਾਮ ਨਾਲ ਸਾਂਝਾ ਕਰੋ',
+    odia: 'ବାଛନ୍ତୁ ଏବଂ ଆପଣଙ୍କ ନାମ ସହିତ ଶେୟାର କରନ୍ତୁ',
+    assamese: 'বাছনি কৰক আৰু আপোনাৰ নামেৰে শ্বেয়াৰ কৰক',
+    konkani: 'वेचात आनी तुमच्या नांवां सयत वांटा',
+    nepali: 'छान्नुहोस् र आफ्नो नाम सहित सेयर गर्नुहोस्',
+    meitei: 'খল্লু অমসুং নহাক্কী মিংগা লোয়ননা শিয়র তৌরো',
+    mizo: 'Thlang la i hming nen insem rawh',
+    kashmiri: 'ژارِو تہٕ پننِس ناوس سٕتۍ شیئر کٔرِو',
+    ladakhi: 'འདམ་གནང་སྟེ་ཁྱེད་ཀྱི་མིང་མཉམ་དུ་བགོ་འགྲེམས་མཛོད',
+  );
 
-  String get languageScreenTitle =>
-      _regionalFallback('Choose your language') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu =>
-          '\u0c2e\u0c40 \u0c2d\u0c3e\u0c37\u0c28\u0c41 \u0c0e\u0c02\u0c1a\u0c41\u0c15\u0c4b\u0c02\u0c21\u0c3f',
-        SupportedUiLanguage.hindi =>
-          '\u0905\u092a\u0928\u0940 \u092d\u093e\u0937\u093e \u091a\u0941\u0928\u0947\u0902',
-        SupportedUiLanguage.english => 'Choose your language',
-        SupportedUiLanguage.tamil =>
-          '\u0b89\u0b99\u0bcd\u0b95\u0bb3\u0bcd \u0bae\u0bca\u0bb4\u0bbf\u0baf\u0bc8 \u0ba4\u0bc7\u0bb0\u0bcd\u0bb5\u0bc1 \u0b9a\u0bc6\u0baf\u0bcd\u0baf\u0bc1\u0b99\u0bcd\u0b95\u0bb3\u0bcd',
-        SupportedUiLanguage.kannada =>
-          '\u0ca8\u0cbf\u0cae\u0ccd\u0cae \u0cad\u0bbe\u0cb7\u0cc6\u0caf\u0ca8\u0ccd\u0ca8\u0cc1 \u0c86\u0caf\u0ccd\u0c95\u0cc6\u0cae\u0abe\u0ca1\u0cbf',
-        SupportedUiLanguage.malayalam =>
-          '\u0d28\u0d3f\u0d19\u0d4d\u0d19\u0d33\u0d41\u0d1f\u0d46 \u0d2d\u0d3e\u0d37 \u0d24\u0d3f\u0d30\u0d1e\u0d4d\u0d1e\u0d46\u0d1f\u0d41\u0d15\u0d4d\u0d15\u0d42',
-        _ => 'Choose your language',
-      };
+  String get languageScreenTitle => localized(
+    telugu: 'మీ భాషను ఎంచుకోండి',
+    english: 'Choose your language',
+    hindi: 'अपनी भाषा चुनें',
+    tamil: 'உங்கள் மொழியை தேர்வு செய்யுங்கள்',
+    kannada: 'ನಿಮ್ಮ ಭாಷೆಯನ್ನು ಆಯ್ಕೆಮાಡಿ',
+    malayalam: 'നിങ്ങളുടെ ഭാഷ തിരഞ്ഞെടുക്കൂ',
+    marathi: 'आपली भाषा निवडा',
+    gujarati: 'તમારી ભાષા પસંદ કરો',
+    bengali: 'আপনার ভাষা বেছে নিন',
+    punjabi: 'ਆਪਣੀ ਭਾਸ਼ਾ ਚੁਣੋ',
+    odia: 'ଆପଣଙ୍କ ଭାଷା ବାଛନ୍ତୁ',
+    assamese: 'আপোনাৰ ভাষা বাছনি কৰক',
+    konkani: 'तुमची भास वेचात',
+    nepali: 'आफ्नो भाषा छान्नुहोस्',
+    meitei: 'নহাক্কী লোন খল্লু',
+    mizo: 'I ṭawng thlang rawh',
+    kashmiri: 'پنٕنۍ زَبان ژارِو',
+    ladakhi: 'ཁྱེད་རང་གི་སྐད་རིགས་འདམ་གནང་',
+  );
 
-  String get languageScreenSubtitle =>
-      _regionalFallback(
-        'Choose the language you want in the app. You can change it later too.',
-      ) ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu =>
-          '\u0c2f\u0c3e\u0c2a\u0c4d\u200c\u0c32\u0c4b \u0c2e\u0c40\u0c15\u0c41 \u0c15\u0c3e\u0c35\u0c3e\u0c32\u0c4d\u0c38\u0c3f\u0c28 \u0c2d\u0c3e\u0c37\u0c28\u0c41 \u0c0e\u0c02\u0c1a\u0c41\u0c15\u0c4b\u0c02\u0c21\u0c3f. \u0c24\u0c30\u0c4d\u0c35\u0c3e\u0c24 \u0c15\u0c42\u0c21\u0c3e \u0c2e\u0c3e\u0c30\u0c4d\u0c1a\u0c41\u0c15\u0c4b\u0c35\u0c1a\u0c4d\u0c1a\u0c41.',
-        SupportedUiLanguage.hindi =>
-          '\u0910\u092a \u092e\u0947\u0902 \u0905\u092a\u0928\u0940 \u092a\u0938\u0902\u0926 \u0915\u0940 \u092d\u093e\u0937\u093e \u091a\u0941\u0928\u0947\u0902\u0964 \u092c\u093e\u0926 \u092e\u0947\u0902 \u092d\u0940 \u092c\u0926\u0932 \u0938\u0915\u0924\u0947 \u0939\u0948\u0902\u0964',
-        SupportedUiLanguage.english =>
-          'Choose the language you want in the app. You can change it later too.',
-        SupportedUiLanguage.tamil =>
-          '\u0b86\u0baa\u0bcd\u0baa\u0bbf\u0bb2\u0bcd \u0b89\u0b99\u0bcd\u0b95\u0bb3\u0bcd \u0bb5\u0bc7\u0ba3\u0bcd\u0b9f\u0bbf\u0baf \u0bae\u0bca\u0bb4\u0bbf\u0baf\u0bc8 \u0ba4\u0bc7\u0bb0\u0bcd\u0bb5\u0bc1 \u0b9a\u0bc6\u0baf\u0bcd\u0baf\u0bc1\u0b99\u0bcd\u0b95\u0bb3\u0bcd. \u0baa\u0bbf\u0ba9\u0bcd\u0ba9\u0bb0\u0bcd \u0bae\u0bbe\u0bb1\u0bcd\u0bb1\u0bb5\u0bc1\u0bae\u0bcd \u0bae\u0bc1\u0b9f\u0bbf\u0baf\u0bc1\u0bae\u0bcd.',
-        SupportedUiLanguage.kannada =>
-          '\u0c86\u0ccd\u0caf\u0ccd\u0caa\u0ccd\u0ca8\u0cb2\u0ccd\u0cb2\u0cbf \u0ca8\u0cbf\u0cae\u0c97\u0cc6 \u0cac\u0cc7\u0c95\u0cbe\u0ca6 \u0cad\u0bbe\u0cb7\u0cc6\u0caf\u0ca8\u0ccd\u0ca8\u0cc1 \u0c86\u0caf\u0ccd\u0c95\u0cc6\u0cae\u0abe\u0ca1\u0cbf. \u0ca8\u0c82\u0ca4\u0cb0 \u0cb8\u0cb9 \u0cac\u0ca6\u0cb2\u0cbe\u0caf\u0cbf\u0cb8\u0cac\u0cb9\u0cc1\u0ca6\u0cc1.',
-        SupportedUiLanguage.malayalam =>
-          '\u0d06\u0d2a\u0d4d\u0d2a\u0d3f\u0d32\u0d4d \u0d28\u0d3f\u0d19\u0d4d\u0d19\u0d33\u0d4d\u0d15\u0d4d\u0d15\u0d4d \u0d35\u0d47\u0d23\u0d4d\u0d1f \u0d2d\u0d3e\u0d37 \u0d24\u0d3f\u0d30\u0d1e\u0d4d\u0d1e\u0d46\u0d1f\u0d41\u0d15\u0d4d\u0d15\u0d42. \u0d2a\u0d3f\u0d28\u0d4d\u0d28\u0d40\u0d1f\u0d4d \u0d2e\u0d3e\u0d31\u0d4d\u0d31\u0d3e\u0d28\u0d41\u0d02 \u0d15\u0d34\u0d3f\u0d2f\u0d41\u0d02.',
-        _ =>
-          'Choose the language you want in the app. You can change it later too.',
-      };
+  String get languageScreenSubtitle => localized(
+    telugu: 'యాప్‌లో మీకు కావాల్సిన భాషను ఎంచుకోండి. తర్వాత కూడా మార్చుకోవచ్చు.',
+    english: 'Choose the language you want in the app. You can change it later too.',
+    hindi: 'ऐप में अपनी पसंद की भाषा चुनें। बाद में भी बदल सकते हैं।',
+    tamil: 'ஆப்பில் உங்கள் வேண்டிய மொழியை தேர்வு செய்யுங்கள். பின்னர் மாற்றவும் முடியும்.',
+    kannada: 'ಆ್ಯ್ಪ್ನಲ್ಲಿ ನಿಮಗೆ ಬೇಕಾದ ಭாಷೆಯನ್ನು ಆಯ್ಕೆಮાಡಿ. ನಂತರ ಸಹ ಬದಲಾಯಿಸಬಹುದು.',
+    malayalam: 'ആപ്പില് നിങ്ങള്ക്ക് വേണ്ട ഭാഷ തിരഞ്ഞെടുക്കൂ. പിന്നീട് മാറ്റാനും കഴിയും.',
+    marathi: 'अ‍ॅपमध्ये आपली पसंतीची भाषा निवडा. नंतरही बदलू शकता.',
+    gujarati: 'એપમાં તમને જોઈતી ભાષા પસંદ કરો. પછી પણ બદલી શકો છો.',
+    bengali: 'অ্যাপে আপনার পছন্দের ভাষা বেছে নিন। পরেও পরিবর্তন করতে পারেন।',
+    punjabi: 'ਐਪ ਵਿੱਚ ਆਪਣੀ ਪਸੰਦੀਦਾ ਭਾਸ਼ਾ ਚੁਣੋ। ਬਾਅਦ ਵਿੱਚ ਵੀ ਬਦਲ ਸਕਦੇ ਹੋ।',
+    odia: 'ଆପ୍‌ରେ ଆପଣଙ୍କ ପସନ୍ଦର ଭାଷା ବାଛନ୍ତୁ। ପରେ ମଧ୍ୟ ବଦଳାଇ ପାରିବେ।',
+    assamese: 'এপত আপোনাৰ পছন্দৰ ভাষা বাছনি কৰক। পাছতো সলনি কৰিব পাৰিব।',
+    konkani: 'अ‍ॅपामध्यें तुमची आवड्टी भास वेचात. उपरांत लेगीत बदलूंक शकता.',
+    nepali: 'एपमा आफ्नो मनपर्ने भाषा छान्नुहोस्। पछि पनि परिवर्तन गर्न सक्नुहुन्छ।',
+    meitei: 'এপ অসিদা নহাক্না পাম্বা লোন খল্লু। মতুংদসু হোংদোকপা য়াই।',
+    mizo: 'App-ah hian i ṭawng duh thlang rawh. Nakindah pawh i thlak thei ang.',
+    kashmiri: 'ایپ منٛز پنٕنۍ پَسَندیدٕ زَبان ژارِو۔ پَتہٕ تِہ ہیٚکِو بَدلٲوِتھ۔',
+    ladakhi: 'ཨེཔ་ནང་ཁྱེད་རང་གི་དགའ་བའི་སྐད་རིགས་འདམ་གནང་། རྗེས་ལའང་བསྒྱུར་བཅོས་གཏང་ཆོག',
+  );
 
-  String get continueLabel =>
-      _regionalFallback('Continue') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu =>
-          '\u0c15\u0c4a\u0c28\u0c38\u0c3e\u0c17\u0c3f\u0c02\u0c1a\u0c02\u0c21\u0c3f',
-        SupportedUiLanguage.hindi =>
-          '\u091c\u093e\u0930\u0940 \u0930\u0916\u0947\u0902',
-        SupportedUiLanguage.english => 'Continue',
-        SupportedUiLanguage.tamil =>
-          '\u0ba4\u0bca\u0b9f\u0bb0\u0bb5\u0bc1\u0bae\u0bcd',
-        SupportedUiLanguage.kannada =>
-          '\u0bae\u0cc1\u0c82\u0ca6\u0cc1\u0cb5\u0cb0\u0cbf\u0cb8\u0cbf',
-        SupportedUiLanguage.malayalam => '\u0d24\u0d41\u0d1f\u0d30\u0d41\u0d15',
-        _ => 'Continue',
-      };
+  String get continueLabel => localized(
+    telugu: 'కొనసాగించండి',
+    english: 'Continue',
+    hindi: 'जारी रखें',
+    tamil: 'தொடரவும்',
+    kannada: 'மುಂದುವರಿಸಿ',
+    malayalam: 'തുടരുക',
+    marathi: 'पुढे जा',
+    gujarati: 'આગળ વધો',
+    bengali: 'চালিয়ে যান',
+    punjabi: 'ਜਾਰੀ ਰੱਖੋ',
+    odia: 'ଜାରି ରଖନ୍ତୁ',
+    assamese: 'আগবাঢ়ক',
+    konkani: 'फुडें वचात',
+    nepali: 'जारी राख्नुहोस्',
+    meitei: 'মখা চত্থরো',
+    mizo: 'Chhunzawm rawh',
+    kashmiri: 'جاری رکھیں',
+    ladakhi: 'མུ་མཐུད',
+  );
 
-  String get homeEmptyPostersTitle =>
-      _regionalFallback('No posters are available in this section') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu => 'ఈ విభాగంలో పోస్టర్లు అందుబాటులో లేవు',
-        SupportedUiLanguage.hindi => 'इस सेक्शन में पोस्टर उपलब्ध नहीं हैं',
-        SupportedUiLanguage.english =>
-          'No posters are available in this section',
-        SupportedUiLanguage.tamil => 'இந்த பகுதியில் போஸ்டர்கள் இல்லை',
-        SupportedUiLanguage.kannada => 'ಈ ವಿಭಾಗದಲ್ಲಿ ಪೋಸ್ಟರ್‌ಗಳು ಲಭ್ಯವಿಲ್ಲ',
-        SupportedUiLanguage.malayalam => 'ഈ വിഭാഗത്തിൽ പോസ്റ്ററുകൾ ലഭ്യമല്ല',
-        _ => 'No posters are available in this section',
-      };
+  String get homeEmptyPostersTitle => localized(
+    telugu: 'ఈ విభాగంలో పోస్టర్లు అందుబాటులో లేవు',
+    english: 'No posters are available in this section',
+    hindi: 'इस सेक्शन में पोस्टर उपलब्ध नहीं हैं',
+    tamil: 'இந்த பகுதியில் போஸ்டர்கள் இல்லை',
+    kannada: 'ಈ ವಿಭಾಗದಲ್ಲಿ ಪೋಸ್ಟರ್‌ಗಳು ಲಭ್ಯವಿಲ್ಲ',
+    malayalam: 'ഈ വിഭാഗത്തിൽ പോസ്റ്ററുകൾ ലഭ്യമല്ല',
+    marathi: 'या विभागात कोणतेही पोस्टर्स उपलब्ध नाहीत',
+    gujarati: 'આ વિભાગમાં કોઈ પોસ્ટર ઉપલબ્ધ નથી',
+    bengali: 'এই বিভাগে কোনো পোস্টার উপলব্ধ নেই',
+    punjabi: 'ਇਸ ਭਾਗ ਵਿੱਚ ਕੋਈ ਪੋਸਟਰ ਉਪਲਬਧ ਨਹੀਂ ਹੈ',
+    odia: 'ଏହି ବିଭାଗରେ କୌଣସି ପୋଷ୍ଟର ଉପଲବ୍ଧ ନାହିଁ',
+    assamese: 'এই শিতানত কোনো পোষ্টাৰ উপলব্ধ নাই',
+    konkani: 'ह्या विभागांत खंयचेच पोस्टर्स उपलब्द ना',
+    nepali: 'यस खण्डमा कुनै पोस्टर उपलब्ध छैनन्',
+    meitei: 'শরুক অসিদা পোস্তর অমত্তা ফংদে',
+    mizo: 'He section-ah hian poster hmuh tur a awm lo',
+    kashmiri: 'یَتھ حِصَس منٛز چھُ نَہ کانٛہہ پوسٹَر دَستیاب',
+    ladakhi: 'དུམ་བུ་འདི་ཡི་ནང་ལ་པོ་སི་ཊར་མེད',
+  );
 
-  String get homeEmptyPostersSubtitle =>
-      _regionalFallback(
-        'There are no posters for this category right now. Pull down to refresh and check again.',
-      ) ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu =>
-          'ఈ కేటగిరీలో ప్రస్తుతం పోస్టర్లు లేవు. రిఫ్రెష్ చేసి మళ్లీ చూడండి.',
-        SupportedUiLanguage.hindi =>
-          'इस कैटेगरी में अभी पोस्टर नहीं हैं। रिफ्रेश करके फिर देखें।',
-        SupportedUiLanguage.english =>
-          'There are no posters for this category right now. Pull down to refresh and check again.',
-        SupportedUiLanguage.tamil =>
-          'இந்த வகையில் தற்போது போஸ்டர்கள் இல்லை. ரிப்ரெஷ் செய்து மீண்டும் பார்க்கவும்.',
-        SupportedUiLanguage.kannada =>
-          'ಈ ವರ್ಗದಲ್ಲಿ ಈಗ ಪೋಸ್ಟರ್‌ಗಳು ಇಲ್ಲ. ರಿಫ್ರೆಶ್ ಮಾಡಿ ಮತ್ತೆ ನೋಡಿ.',
-        SupportedUiLanguage.malayalam =>
-          'ഈ വിഭാഗത്തിൽ ഇപ്പോൾ പോസ്റ്ററുകൾ ഇല്ല. റിഫ്രെഷ് ചെയ്ത് വീണ്ടും നോക്കൂ.',
-        _ =>
-          'There are no posters for this category right now. Pull down to refresh and check again.',
-      };
+  String get homeEmptyPostersSubtitle => localized(
+    telugu: 'ఈ కేటగిరీలో ప్రస్తుతం పోస్టర్లు లేవు. రిఫ్రెష్ చేసి మళ్లీ చూడండి.',
+    english: 'There are no posters for this category right now. Pull down to refresh and check again.',
+    hindi: 'इस कैटेगरी में अभी पोस्टर नहीं हैं। रिफ्रेश करके फिर देखें।',
+    tamil: 'இந்த வகையில் தற்போது போஸ்டர்கள் இல்லை. ரிப்ரெஷ் செய்து மீண்டும் பார்க்கவும்.',
+    kannada: 'ಈ ವರ್ಗದಲ್ಲಿ ಈಗ ಪೋಸ್ಟರ್‌ಗಳು ಇಲ್ಲ. ರಿಫ್ರೆಶ್ ಮಾಡಿ ಮತ್ತೆ ನೋಡಿ.',
+    malayalam: 'ഈ വിഭാഗത്തിൽ ഇപ്പോൾ പോസ്റ്ററുകൾ ഇല്ല. റിഫ്രെഷ് ചെയ്ത് വീണ്ടും നോക്കൂ.',
+    marathi: 'सध्या या श्रेणीसाठी कोणतेही पोस्टर्स नाहीत. रिफ्रेश करण्यासाठी खाली ओढा आणि पुन्हा तपासा.',
+    gujarati: 'હાલમાં આ શ્રેણી માટે કોઈ પોસ્ટર નથી. રિફ્રેશ કરવા નીચે ખેંચો અને ફરીથી તપાસો.',
+    bengali: 'বর্তমানে এই বিভাগের জন্য কোনো পোস্টার নেই। রিফ্রেশ করতে নিচে টানুন এবং আবার দেখুন।',
+    punjabi: 'ਇਸ ਵੇਲੇ ਇਸ ਸ਼੍ਰੇਣੀ ਲਈ ਕੋਈ ਪੋਸਟਰ ਨਹੀਂ ਹਨ। ਰਿਫ੍ਰੈਸ਼ ਕਰਨ ਲਈ ਹੇਠਾਂ ਖਿੱਚੋ ਅਤੇ ਦੁਬਾਰਾ ਦੇਖੋ।',
+    odia: 'ବର୍ତ୍ତମାନ ଏହି ବର୍ଗ ପାଇଁ କୌଣସି ପୋଷ୍ଟର ନାହିଁ। ରିଫ୍ରେଶ୍ କରିବାକୁ ତଳକୁ ଟାଣନ୍ତୁ ଏବଂ ପୁଣି ଦେଖନ୍ତୁ।',
+    assamese: 'বৰ্তমান এই শ্ৰেণীৰ বাবে কোনো পোষ্টাৰ নাই। সতেজ কৰিবলৈ তললৈ টানক আৰু পুনৰ চাওক।',
+    konkani: 'सद्याक ह्या वर्गा खातीर पोस्टर्स नांत. रिफ्रेश करपाक सकयल ओड़ात आनी परतून पळयात.',
+    nepali: 'अहिले यो वर्गका लागि कुनै पोस्टर छैनन्। रिफ्रेस गर्न तल तान्नुहोस् र फेरि हेर्नुहोस्।',
+    meitei: 'হৌজিক্কী ওইনা মখল অসিগী পোস্তর অমত্তা লৈতে। অনৌবা য়েংনবগীদমক মখাদা চিংথরো।',
+    mizo: 'He category atan hian poster a awm lo rih. Refresh turin hnuk thla la en leh rawh.',
+    kashmiri: 'اَزکَل چھُ نَہ یَتھ زاتھ خٲطرٕ کانٛہہ پوسٹَر۔ رِفریش کَرنہٕ خٲطرٕ کٔھنٛچِو بۄن تہٕ دُبارٕ وِچھِو۔',
+    ladakhi: 'ད་ལྟ་རིགས་འདི་ཡི་དོན་ལ་པོ་སི་ཊར་མེད། གསར་བཅོས་བྱེད་པའི་དོན་ལ་མར་འཐེན་ཏེ་ལྟོས།',
+  );
 
-  String get loginWelcome =>
-      _regionalFallback('Welcome to Mana Poster Ai') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu =>
-          'Mana Poster Ai \u0c15\u0c3f \u0c38\u0c4d\u0c35\u0c3e\u0c17\u0c24\u0c02',
-        SupportedUiLanguage.hindi =>
-          'Mana Poster Ai \u092e\u0947\u0902 \u0906\u092a\u0915\u093e \u0938\u094d\u0935\u093e\u0917\u0924 \u0939\u0948',
-        SupportedUiLanguage.english => 'Welcome to Mana Poster Ai',
-        SupportedUiLanguage.tamil =>
-          '\u0bae\u0ba9\u0bbe \u0baa\u0bcb\u0bb8\u0bcd\u0b9f\u0bb0\u0bcd \u0b86\u0baa\u0bcd\u0baa\u0bc1\u00b95\u0bcd\u0b95\u0bc1 \u0bb5\u0bb0\u0bb5\u0bc7\u0bb1\u0bcd\u0baa\u0bc1',
-        SupportedUiLanguage.kannada =>
-          '\u0cae\u0ca8 \u0caa\u0ccb\u0cb8\u0ccd\u0c9f\u0cb0\u0ccd\u200c\u0c97\u0cc6 \u0cb8\u0ccd\u0cb5\u0cbe\u0c97\u0ca4',
-        SupportedUiLanguage.malayalam =>
-          '\u0d2e\u0d28 \u0d2a\u0d4b\u0d38\u0d4d\u0d31\u0d31\u0d3f\u0d32\u0d47\u0d15\u0d4d\u0d15\u0d4d \u0d38\u0d4d\u0d35\u0d3e\u0d17\u0d24\u0d02',
-        _ => 'Welcome to Mana Poster Ai',
-      };
+  String get loginWelcome => localized(
+    telugu: 'Mana Poster Ai కి స్వాగతం',
+    english: 'Welcome to Mana Poster Ai',
+    hindi: 'Mana Poster Ai में आपका स्वागत है',
+    tamil: 'மனா போஸ்டர் ஆப்பு¹5்கு வரவேற்பு',
+    kannada: 'ಮನ ಪೋಸ್ಟರ್‌ಗೆ ಸ್ವಾಗತ',
+    malayalam: 'മന പോസ്ററിലേക്ക് സ്വാഗതം',
+    marathi: 'Mana Poster Ai मध्ये स्वागत',
+    gujarati: 'Mana Poster Ai માં આપનું સ્વાગત છે',
+    bengali: 'Mana Poster Ai-এ স্বাগতম',
+    punjabi: 'Mana Poster Ai ਵਿੱਚ ਸੁਆਗਤ ਹੈ',
+    odia: 'Mana Poster Ai କୁ ସ୍ୱାଗତ',
+    assamese: 'Mana Poster Ai লৈ স্বাগতম',
+    konkani: 'Mana Poster Ai क स्वागत',
+    nepali: 'Mana Poster Ai मा स्वागत छ',
+    meitei: 'Mana Poster Ai দা তরাম্না অকৌবা',
+    mizo: 'Mana Poster Ai-ah kan lo lawm a che',
+    kashmiri: 'Mana Poster Ai میں خوش آمدید',
+    ladakhi: 'Mana Poster Ai-la julley',
+  );
 
-  String get loginSubtitle =>
-      _regionalFallback(
-        'Login with Google or Email and start your poster journey.',
-      ) ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu =>
-          'Google \u0c32\u0c47\u0c26\u0c3e Email \u0c24\u0c4b login \u0c05\u0c2f\u0c3f \u0c2e\u0c40 \u0c2a\u0c4b\u0c38\u0c4d\u0c1f\u0c30\u0c4d \u0c2a\u0c4d\u0c30\u0c2f\u0c3e\u0c23\u0c3e\u0c28\u0c4d\u0c28\u0c3f \u0c2a\u0c4d\u0c30\u0c3e\u0c30\u0c02\u0c2d\u0c3f\u0c02\u0c1a\u0c02\u0c21\u0c3f.',
-        SupportedUiLanguage.hindi =>
-          'Google \u092f\u093e Email \u0938\u0947 login \u0915\u0930\u0915\u0947 \u0905\u092a\u0928\u0940 poster journey \u0936\u0941\u0930\u0942 \u0915\u0930\u0947\u0902.',
-        SupportedUiLanguage.english =>
-          'Login with Google or Email and start your poster journey.',
-        SupportedUiLanguage.tamil =>
-          'Google \u0b85\u0bb2\u0bcd\u0bb2\u0ba4\u0bc1 Email \u0bae\u0bc2\u0bb2\u0bae\u0bcd login \u0b9a\u0bc6\u0baf\u0bcd\u0ba4\u0bc1 \u0b89\u0b99\u0bcd\u0b95\u0bb3\u0bcd poster \u0baa\u0baf\u0ba3\u0ba4\u0bcd\u0ba4\u0bc8 \u0ba4\u0bca\u0b9f\u0b99\u0bcd\u0b95\u0bc1\u0b99\u0bcd\u0b95\u0bb3\u0bcd.',
-        SupportedUiLanguage.kannada =>
-          'Google \u0c85\u0ca5\u0cb5\u0cbe Email \u0cae\u0cc2\u0cb2\u0c95 login \u0c86\u0c97\u0cbf \u0ca8\u0cbf\u0cae\u0ccd\u0cae poster \u0caf\u0cbe\u0ca4\u0ccd\u0cb0\u0cc6\u0caf\u0ca8\u0ccd\u0ca8\u0cc1 \u0caa\u0ccd\u0cb0\u0cbe\u0cb0\u0c82\u0cad\u0cbf\u0cb8\u0cbf.',
-        SupportedUiLanguage.malayalam =>
-          'Google \u0d05\u0d32\u0d4d\u0d32\u0d46\u0d19\u0d4d\u0d15\u0d3f\u0d32\u0d4d Email \u0d35\u0d34\u0d3f login \u0d1a\u0d46\u0d2f\u0d4d\u0d24\u0d4d \u0d28\u0d3f\u0d19\u0d4d\u0d19\u0d33\u0d41\u0d1f\u0d46 poster \u0d2f\u0d3e\u0d24\u0d4d\u0d30 \u0d24\u0d41\u0d1f\u0d19\u0d4d\u0d19\u0d42.',
-        _ => 'Login with Google or Email and start your poster journey.',
-      };
+  String get loginSubtitle => localized(
+    telugu: 'Google లేదా Email తో login అయి మీ పోస్టర్ ప్రయాణాన్ని ప్రారంభించండి.',
+    english: 'Login with Google or Email and start your poster journey.',
+    hindi: 'Google या Email से login करके अपनी poster journey शुरू करें.',
+    tamil: 'Google அல்லது Email மூலம் login செய்து உங்கள் poster பயணத்தை தொடங்குங்கள்.',
+    kannada: 'Google ಅಥವಾ Email ಮೂಲಕ login ಆಗಿ ನಿಮ್ಮ poster ಯಾತ್ರೆಯನ್ನು ಪ್ರಾರಂಭಿಸಿ.',
+    malayalam: 'Google അല്ലെങ്കില് Email വഴി login ചെയ്ത് നിങ്ങളുടെ poster യാത്ര തുടങ്ങൂ.',
+    marathi: 'Google किंवा ईमेलने लॉगिन करा आणि आपला पोस्टर प्रवास सुरू करा.',
+    gujarati: 'Google અથવા ઇમેઇલ સાથે લૉગિન કરો અને તમારી પોસ્ટર યાત્રા શરૂ કરો.',
+    bengali: 'Google বা ইমেল দিয়ে লগইন করুন এবং আপনার পোস্টার যাত্রা শুরু করুন।',
+    punjabi: 'Google ਜਾਂ ਈਮੇਲ ਨਾਲ ਲੌਗਇਨ ਕਰੋ ਅਤੇ ਆਪਣਾ ਪੋਸਟਰ ਸਫ਼ਰ ਸ਼ੁਰੂ ਕਰੋ।',
+    odia: 'Google କିମ୍ବା ଇମେଲ୍ ସହିତ ଲଗ୍ଇନ୍ କରନ୍ତୁ ଏବଂ ଆପଣଙ୍କ ପୋଷ୍ଟର ଯାତ୍ରା ଆରମ୍ଭ କରନ୍ତୁ।',
+    assamese: 'Google বা ইমেইলেৰে লগইন কৰক আৰু আপোনাৰ পোষ্টাৰ যাত্ৰা আৰম্ভ কৰক।',
+    konkani: 'Google वा ईमेलान लॉगइन करात आनी तुमचो पोस्टर प्रवास सुरू करात.',
+    nepali: 'Google वा इमेल मार्फत लगइन गर्नुहोस् र आफ्नो पोस्टर यात्रा सुरु गर्नुहोस्।',
+    meitei: 'Google নত্রগা Email না লোগইন তৌরো অমসুং নহাক্কী পোস্তর খোঙচৎ হৌরো।',
+    mizo: 'Google emaw Email hmangin lut la i poster zinkawng ṭan rawh.',
+    kashmiri: 'گوگَل یا اِی میل سٕتۍ کٔرِو لاگ اِن تہٕ پنُن پوسٹَر سَفَر کٔرِو شۆروٗع۔',
+    ladakhi: 'Google ཡང་ན་ Email ཐོག་ནས་ནང་འཛུལ་མཛད་དེ་པོ་སི་ཊར་གྱི་ལམ་བུ་འགོ་འཛུགས་གནང་།',
+  );
 
-  String get loginLabel =>
-      _regionalFallback('Login') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu => 'Login',
-        SupportedUiLanguage.hindi => 'Login',
-        SupportedUiLanguage.english => 'Login',
-        SupportedUiLanguage.tamil =>
-          '\u0b89\u0bb3\u0bcd\u0ba8\u0bc1\u0bb4\u0bc8',
-        SupportedUiLanguage.kannada => '\u0cb2\u0cbe\u0c97\u0cbf\u0ca8\u0ccd',
-        SupportedUiLanguage.malayalam => '\u0d32\u0d4b\u0d17\u0d3f\u0d7b',
-        _ => 'Login',
-      };
+  String get loginLabel => localized(
+    telugu: 'Login',
+    english: 'Login',
+    hindi: 'Login',
+    tamil: 'உள்நுழை',
+    kannada: 'ಲಾಗಿನ್',
+    malayalam: 'ലോഗിൻ',
+    marathi: 'लॉगिन',
+    gujarati: 'લોગિન',
+    bengali: 'লগইন',
+    punjabi: 'ਲਾਗਇਨ',
+    odia: 'ଲଗଇନ',
+    assamese: 'লগইন',
+    konkani: 'लॉगिन',
+    nepali: 'लगइन',
+    meitei: 'লগইন',
+    mizo: 'Login',
+    kashmiri: 'لاگ ان',
+    ladakhi: 'Login',
+  );
 
-  String get signUpLabel =>
-      _regionalFallback('Sign Up') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu => 'Sign Up',
-        SupportedUiLanguage.hindi => 'Sign Up',
-        SupportedUiLanguage.english => 'Sign Up',
-        SupportedUiLanguage.tamil =>
-          '\u0baa\u0ba4\u0bbf\u0bb5\u0bc1 \u0b9a\u0bc6\u0baf\u0bcd',
-        SupportedUiLanguage.kannada =>
-          '\u0cb8\u0cc8\u0ca8\u0ccd \u0c85\u0baa\u0ccd',
-        SupportedUiLanguage.malayalam =>
-          '\u0d38\u0d48\u0d7b \u0d05\u0d2a\u0d4d',
-        _ => 'Sign Up',
-      };
+  String get signUpLabel => localized(
+    telugu: 'Sign Up',
+    english: 'Sign Up',
+    hindi: 'Sign Up',
+    tamil: 'பதிவு செய்',
+    kannada: 'ಸೈನ್ ಅப್',
+    malayalam: 'സൈൻ അപ്',
+    marathi: 'साइन अप',
+    gujarati: 'સાઇન અપ',
+    bengali: 'সাইন আপ',
+    punjabi: 'ਸਾਇਨ ਅਪ',
+    odia: 'ସାଇନ୍ ଅପ୍',
+    assamese: 'চাইন আপ',
+    konkani: 'साइन अप',
+    nepali: 'साइन अप',
+    meitei: 'সাইন আপ',
+    mizo: 'Sign Up',
+    kashmiri: 'سائن اپ',
+    ladakhi: 'Sign Up',
+  );
 
-  String get googleContinue =>
-      _regionalFallback('Continue with Google') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu =>
-          'Google \u0c24\u0c4b \u0c15\u0c4a\u0c28\u0c38\u0c3e\u0c17\u0c3f\u0c02\u0c1a\u0c02\u0c21\u0c3f',
-        SupportedUiLanguage.hindi =>
-          'Google \u0938\u0947 \u091c\u093e\u0930\u0940 \u0930\u0916\u0947\u0902',
-        SupportedUiLanguage.english => 'Continue with Google',
-        SupportedUiLanguage.tamil =>
-          'Google \u0b89\u0b9f\u0ba9\u0bcd \u0ba4\u0bca\u0b9f\u0bb0\u0bb5\u0bc1\u0bae\u0bcd',
-        SupportedUiLanguage.kannada =>
-          'Google \u0c9c\u0cca\u0ca4\u0cc6 \u0bae\u0cc1\u0c82\u0ca6\u0cc1\u0cb5\u0cb0\u0cbf\u0cb8\u0cbf',
-        SupportedUiLanguage.malayalam =>
-          'Google \u0d09\u0d2e\u0d3e\u0d2f\u0d3f \u0d24\u0d41\u0d1f\u0d30\u0d41\u0d15',
-        _ => 'Continue with Google',
-      };
+  String get googleContinue => localized(
+    telugu: 'Google తో కొనసాగించండి',
+    english: 'Continue with Google',
+    hindi: 'Google से जारी रखें',
+    tamil: 'Google உடன் தொடரவும்',
+    kannada: 'Google ಜೊತೆ மುಂದುವರಿಸಿ',
+    malayalam: 'Google ഉമായി തുടരുക',
+    marathi: 'Google सह पुढे जा',
+    gujarati: 'Google સાથે આગળ વધો',
+    bengali: 'Google দিয়ে চালিয়ে যান',
+    punjabi: 'Google ਨਾਲ ਜਾਰੀ ਰੱਖੋ',
+    odia: 'Google ସହିତ ଜାରି ରଖନ୍ତୁ',
+    assamese: 'Google-ৰ সৈতে আগবাঢ়ক',
+    konkani: 'Google वरवीं फुडें वचात',
+    nepali: 'Google सँग जारी राख्नुहोस्',
+    meitei: 'Google গা মখা চত্থরো',
+    mizo: 'Google hmangin chhunzawm rawh',
+    kashmiri: 'Google کے ساتھ جاری رکھیں',
+    ladakhi: 'Google དང་མུ་མཐུད',
+  );
 
-  String get emailAddress =>
-      _regionalFallback('Email address') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu => 'ఈమెయిల్ చిరునామా',
-        SupportedUiLanguage.hindi => 'ईमेल पता',
-        SupportedUiLanguage.english => 'Email address',
-        SupportedUiLanguage.tamil => 'மின்னஞ்சல் முகவரி',
-        SupportedUiLanguage.kannada => 'ಇಮೇಲ್ ವಿಳಾಸ',
-        SupportedUiLanguage.malayalam => 'ഇമെയിൽ വിലാസം',
-        _ => 'Email address',
-      };
+  String get emailAddress => localized(
+    telugu: 'ఈమెయిల్ చిరునామా',
+    english: 'Email address',
+    hindi: 'ईमेल पता',
+    tamil: 'மின்னஞ்சல் முகவரி',
+    kannada: 'ಇಮೇಲ್ ವಿಳಾಸ',
+    malayalam: 'ഇമെയിൽ വിലാസം',
+    marathi: 'ईमेल पत्ता',
+    gujarati: 'ઇમેઇલ સરનામું',
+    bengali: 'ইমেল ঠিকানা',
+    punjabi: 'ਈਮੇਲ ਪਤਾ',
+    odia: 'ଇମେଲ୍ ଠିକଣା',
+    assamese: 'ইমেইল ঠিকনা',
+    konkani: 'ईमेल पत्तो',
+    nepali: 'इमेल ठेगाना',
+    meitei: 'ইমেইল এড্রেস',
+    mizo: 'Email address',
+    kashmiri: 'ای میل پتہ',
+    ladakhi: 'Email address',
+  );
 
-  String get password =>
-      _regionalFallback('Password') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu => 'పాస్‌వర్డ్',
-        SupportedUiLanguage.hindi => 'पासवर्ड',
-        SupportedUiLanguage.english => 'Password',
-        SupportedUiLanguage.tamil => 'கடவுச்சொல்',
-        SupportedUiLanguage.kannada => 'ಪಾಸ್‌ವರ್ಡ್',
-        SupportedUiLanguage.malayalam => 'പാസ്‌വേഡ്',
-        _ => 'Password',
-      };
+  String get password => localized(
+    telugu: 'పాస్‌వర్డ్',
+    english: 'Password',
+    hindi: 'पासवर्ड',
+    tamil: 'கடவுச்சொல்',
+    kannada: 'ಪಾಸ್‌ವರ್ಡ್',
+    malayalam: 'പാസ്‌വേഡ്',
+    marathi: 'पासवर्ड',
+    gujarati: 'પાસવર્ડ',
+    bengali: 'পাসওয়ার্ড',
+    punjabi: 'ਪਾਸਵਰਡ',
+    odia: 'ପାସୱାର୍ଡ',
+    assamese: 'পাছৱৰ্ড',
+    konkani: 'पासवर्ड',
+    nepali: 'पासवर्ड',
+    meitei: 'পাসৱার্ড',
+    mizo: 'Password',
+    kashmiri: 'پاس ورڈ',
+    ladakhi: 'Password',
+  );
 
-  String get forgotPassword =>
-      _regionalFallback('Forgot Password') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu => 'పాస్‌వర్డ్ మర్చిపోయారా?',
-        SupportedUiLanguage.hindi => 'पासवर्ड भूल गए?',
-        SupportedUiLanguage.english => 'Forgot Password',
-        SupportedUiLanguage.tamil => 'கடவுச்சொல் மறந்துவிட்டதா?',
-        SupportedUiLanguage.kannada => 'ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿರಾ?',
-        SupportedUiLanguage.malayalam => 'പാസ്‌വേഡ് മറന്നോ?',
-        _ => 'Forgot Password',
-      };
+  String get forgotPassword => localized(
+    telugu: 'పాస్‌వర్డ్ మర్చిపోయారా?',
+    english: 'Forgot Password',
+    hindi: 'पासवर्ड भूल गए?',
+    tamil: 'கடவுச்சொல் மறந்துவிட்டதா?',
+    kannada: 'ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿರಾ?',
+    malayalam: 'പാസ്‌വേഡ് മറന്നോ?',
+    marathi: 'पासवर्ड विसरलात?',
+    gujarati: 'પાસવર્ડ ભૂલી ગયા?',
+    bengali: 'পাসওয়ার্ড ভুলে গেছেন?',
+    punjabi: 'ਪਾਸਵਰਡ ਭੁੱਲ ਗਏ?',
+    odia: 'ପାସୱାର୍ଡ ଭୁଲିଗଲେ?',
+    assamese: 'পাছৱৰ্ড পাহৰিলে?',
+    konkani: 'पासवर्ड विसरलात?',
+    nepali: 'पासवर्ड बिर्सनुभयो?',
+    meitei: 'পাসৱার্ড কাউখ্রে?',
+    mizo: 'Password i theihnghilh?',
+    kashmiri: 'پاس ورڈ بھول گئے؟',
+    ladakhi: 'Password བརྗེད་སོང?',
+  );
 
-  String get noAccount =>
-      _regionalFallback("Don't have an account?") ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu => 'ఖాతా లేదా?',
-        SupportedUiLanguage.hindi => 'खाता नहीं है?',
-        SupportedUiLanguage.english => "Don't have an account?",
-        SupportedUiLanguage.tamil =>
-          '\u0b95\u0ba3\u0b95\u0bcd\u0b95\u0bc1 \u0b87\u0bb2\u0bcd\u0bb2\u0bc8\u0baf\u0bbe?',
-        SupportedUiLanguage.kannada =>
-          '\u0c96\u0cbe\u0ca4\u0cc6 \u0c87\u0cb2\u0ccd\u0cb5\u0cc7?',
-        SupportedUiLanguage.malayalam =>
-          '\u0d05\u0d15\u0d4d\u0d15\u0d57\u0d23\u0d4d\u0d1f\u0d4d \u0d07\u0d32\u0d4d\u0d32\u0d47?',
-        _ => "Don't have an account?",
-      };
+  String get noAccount => localized(
+    telugu: 'ఖాతా లేదా?',
+    english: 'Don\'t have an account?',
+    hindi: 'खाता नहीं है?',
+    tamil: 'கணக்கு இல்லையா?',
+    kannada: 'ಖಾತೆ ಇಲ್ವೇ?',
+    malayalam: 'അക്കൗണ്ട് ഇല്ലേ?',
+    marathi: 'खाते नाही?',
+    gujarati: 'એકાઉન્ટ નથી?',
+    bengali: 'অ্যাকাউন্ট নেই?',
+    punjabi: 'ਖਾਤਾ ਨਹੀਂ ਹੈ?',
+    odia: 'ଆକାଉଣ୍ଟ ନାହିଁ?',
+    assamese: 'একাউণ্ট নাই?',
+    konkani: 'खातें ना?',
+    nepali: 'खाता छैन?',
+    meitei: 'একাউন্ট লৈত্রা?',
+    mizo: 'Account i nei lo?',
+    kashmiri: 'اکاؤنٹ نہیں ہے؟',
+    ladakhi: 'Account མེད?',
+  );
 
-  String get alreadyHaveAccount =>
-      _regionalFallback('Already have an account?') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu => 'ఇప్పటికే ఖాతా ఉందా?',
-        SupportedUiLanguage.hindi => 'क्या पहले से खाता है?',
-        SupportedUiLanguage.english => 'Already have an account?',
-        SupportedUiLanguage.tamil =>
-          '\u0b8f\u0bb1\u0bcd\u0b95\u0ba9\u0bb5\u0bc7 \u0b92\u0bb0\u0bc1 \u0b95\u0ba3\u0b95\u0bcd\u0b95\u0bc1 \u0b89\u0bb3\u0bcd\u0bb3\u0ba4\u0bbe?',
-        SupportedUiLanguage.kannada =>
-          '\u0c88\u0c97\u0abe\u0cb2\u0cc7 \u0c92\u0c82\u0ca6\u0cc1 \u0c96\u0cbe\u0ca4\u0cc6 \u0c87\u0ca6\u0cc6\u0caf\u0cbe?',
-        SupportedUiLanguage.malayalam =>
-          '\u0d07\u0d24\u0d3f\u0d28\u0d95\u0d02 \u0d12\u0d30\u0d41 \u0d05\u0d15\u0d4d\u0d15\u0d57\u0d23\u0d4d\u0d1f\u0d4d \u0d09\u0d23\u0d4d\u0d1f\u0d4b?',
-        _ => 'Already have an account?',
-      };
+  String get alreadyHaveAccount => localized(
+    telugu: 'ఇప్పటికే ఖాతా ఉందా?',
+    english: 'Already have an account?',
+    hindi: 'क्या पहले से खाता है?',
+    tamil: 'ஏற்கனவே ஒரு கணக்கு உள்ளதா?',
+    kannada: 'ಈಗાಲೇ ಒಂದು ಖಾತೆ ಇದೆಯಾ?',
+    malayalam: 'ഇതിനඕം ഒരു അക്കൗണ്ട് ഉണ്ടോ?',
+    marathi: 'आधीच खाते आहे?',
+    gujarati: 'પહેલેથી એકાઉન્ટ છે?',
+    bengali: 'আগেই অ্যাকাউন্ট আছে?',
+    punjabi: 'ਪਹਿਲਾਂ ਹੀ ਖਾਤਾ ਹੈ?',
+    odia: 'ପୂର୍ବରୁ ଆକାଉଣ୍ଟ ଅଛି?',
+    assamese: 'আগতে একাউণ্ট আছে?',
+    konkani: 'आदिंच खातें आसा?',
+    nepali: 'पहिले नै खाता छ?',
+    meitei: 'একাউন্ট লৈরে?',
+    mizo: 'Account i nei tawh?',
+    kashmiri: 'پہلے سے اکاؤنٹ ہے؟',
+    ladakhi: 'Account ཡོད?',
+  );
 
-  String get loginWithEmail =>
-      _regionalFallback('Login with Email') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu => 'ఈమెయిల్‌తో లాగిన్ అవ్వండి',
-        SupportedUiLanguage.hindi => 'ईमेल से लॉग इन करें',
-        SupportedUiLanguage.english => 'Login with Email',
-        SupportedUiLanguage.tamil =>
-          'Email \u0bae\u0bc2\u0bb2\u0bae\u0bcd \u0b89\u0bb3\u0bcd\u0ba8\u0bc1\u0bb4\u0bc8',
-        SupportedUiLanguage.kannada =>
-          'Email \u0cae\u0cc2\u0cb2\u0c95 \u0cb2\u0cbe\u0c97\u0cbf\u0ca8\u0ccd',
-        SupportedUiLanguage.malayalam =>
-          'Email \u0d35\u0d34\u0d3f \u0d32\u0d4b\u0d17\u0d3f\u0d7b',
-        _ => 'Login with Email',
-      };
+  String get loginWithEmail => localized(
+    telugu: 'ఈమెయిల్‌తో లాగిన్ అవ్వండి',
+    english: 'Login with Email',
+    hindi: 'ईमेल से लॉग इन करें',
+    tamil: 'Email மூலம் உள்நுழை',
+    kannada: 'Email ಮೂಲಕ ಲಾಗಿನ್',
+    malayalam: 'Email വഴി ലോഗിൻ',
+    marathi: 'ईमेलने लॉगिन करा',
+    gujarati: 'ઇમેઇલથી લોગિન કરો',
+    bengali: 'ইমেল দিয়ে লগইন করুন',
+    punjabi: 'ਈਮੇਲ ਨਾਲ ਲਾਗਇਨ ਕਰੋ',
+    odia: 'ଇମେଲ୍ ସହିତ ଲଗଇନ କରନ୍ତୁ',
+    assamese: 'ইমেইলেৰে লগইন কৰক',
+    konkani: 'ईमेल वरवीं लॉगिन करात',
+    nepali: 'इमेलबाट लगइन गर्नुहोस्',
+    meitei: 'ইমেইলদা লগইন তৌরো',
+    mizo: 'Email hmangin login rawh',
+    kashmiri: 'ای میل سے لاگ ان کریں',
+    ladakhi: 'Email གིས login',
+  );
 
-  String get signUpWithEmail =>
-      _regionalFallback('Sign Up with Email') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu => 'ఈమెయిల్‌తో నమోదు చేసుకోండి',
-        SupportedUiLanguage.hindi => 'ईमेल से साइन अप करें',
-        SupportedUiLanguage.english => 'Sign Up with Email',
-        SupportedUiLanguage.tamil =>
-          'Email \u0bae\u0bc2\u0bb2\u0bae\u0bcd \u0baa\u0ba4\u0bbf\u0bb5\u0bc1 \u0b9a\u0bc6\u0baf\u0bcd',
-        SupportedUiLanguage.kannada =>
-          'Email \u0cae\u0cc2\u0cb2\u0c95 \u0cb8\u0cc8\u0ca8\u0ccd \u0c85\u0baa\u0ccd',
-        SupportedUiLanguage.malayalam =>
-          'Email \u0d35\u0d34\u0d3f \u0d38\u0d48\u0d7b \u0d05\u0d2a\u0d4d',
-        _ => 'Sign Up with Email',
-      };
+  String get signUpWithEmail => localized(
+    telugu: 'ఈమెయిల్‌తో నమోదు చేసుకోండి',
+    english: 'Sign Up with Email',
+    hindi: 'ईमेल से साइन अप करें',
+    tamil: 'Email மூலம் பதிவு செய்',
+    kannada: 'Email ಮೂಲಕ ಸೈನ್ ಅப್',
+    malayalam: 'Email വഴി സൈൻ അപ്',
+    marathi: 'ईमेलने साइन अप करा',
+    gujarati: 'ઇમેઇલથી સાઇન અપ કરો',
+    bengali: 'ইমেল দিয়ে সাইন আপ করুন',
+    punjabi: 'ਈਮੇਲ ਨਾਲ ਸਾਇਨ ਅਪ ਕਰੋ',
+    odia: 'ଇମେଲ୍ ସହିତ ସାଇନ୍ ଅପ୍ କରନ୍ତୁ',
+    assamese: 'ইমেইলেৰে চাইন আপ কৰক',
+    konkani: 'ईमेल वरवीं साइन अप करात',
+    nepali: 'इमेलबाट साइन अप गर्नुहोस्',
+    meitei: 'ইমেইলদা সাইন আপ তৌরো',
+    mizo: 'Email hmangin sign up rawh',
+    kashmiri: 'ای میل سے سائن اپ کریں',
+    ladakhi: 'Email གིས sign up',
+  );
 
-  String get validEmailError =>
-      _regionalFallback('Enter valid email') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu =>
-          '\u0c38\u0c30\u0c48\u0c28 email \u0c07\u0c35\u0c4d\u0c35\u0c02\u0c21\u0c3f',
-        SupportedUiLanguage.hindi =>
-          '\u0938\u0939\u0940 email \u0926\u0930\u094d\u091c \u0915\u0930\u0947\u0902',
-        SupportedUiLanguage.english => 'Enter valid email',
-        SupportedUiLanguage.tamil =>
-          '\u0b9a\u0bb0\u0bbf\u0baf\u0bbe\u0ba9 email \u0b89\u0bb3\u0bcd\u0bb3\u0bbf\u0b9f\u0bc1\u0b99\u0bcd\u0b95\u0bb3\u0bcd',
-        SupportedUiLanguage.kannada =>
-          '\u0cb8\u0cb0\u0cbf\u0caf\u0cbe\u0ca6 email \u0ca8\u0cae\u0cc2\u0ca6\u0cbf\u0cb8\u0cbf',
-        SupportedUiLanguage.malayalam =>
-          '\u0d36\u0d30\u0d3f\u0d2f\u0d3e\u0d2f email \u0d28\u0d7d\u0d15\u0d42',
-        _ => 'Enter valid email',
-      };
+  String get validEmailError => localized(
+    telugu: 'సరైన email ఇవ్వండి',
+    english: 'Enter valid email',
+    hindi: 'सही email दर्ज करें',
+    tamil: 'சரியான email உள்ளிடுங்கள்',
+    kannada: 'ಸರಿಯಾದ email ನಮೂದಿಸಿ',
+    malayalam: 'ശരിയായ email നൽകൂ',
+    marathi: 'वैध ईमेल टाका',
+    gujarati: 'માન્ય ઈમેલ દાખલ કરો',
+    bengali: 'সঠিক ইমেল লিখুন',
+    punjabi: 'ਸਹੀ ਈਮੇਲ ਦਰਜ ਕਰੋ',
+    odia: 'ଠିକ୍ ଇମେଲ୍ ଦିଅନ୍ତୁ',
+    assamese: 'সঠিক ইমেইল দিয়ক',
+    konkani: 'वैध ईमेल दियात',
+    nepali: 'मान्य इमेल लेख्नुहोस्',
+    meitei: 'চুম্বা ইমেইল পীবিয়ু',
+    mizo: 'Email dik tak ziak rawh',
+    kashmiri: 'درست ای میل درج کریں',
+    ladakhi: 'Valid email འཇུག',
+  );
 
-  String get passwordError =>
-      _regionalFallback('Minimum 6 characters required') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu =>
-          '\u0c15\u0c28\u0c40\u0c38\u0c02 6 \u0c05\u0c15\u0c4d\u0c37\u0c30\u0c3e\u0c32\u0c41 \u0c05\u0c35\u0c38\u0c30\u0c02',
-        SupportedUiLanguage.hindi =>
-          '\u0915\u092e \u0938\u0947 \u0915\u092e 6 \u0905\u0915\u094d\u0937\u0930 \u091a\u093e\u0939\u093f\u090f',
-        SupportedUiLanguage.english => 'Minimum 6 characters required',
-        SupportedUiLanguage.tamil =>
-          '\u0b95\u0bc1\u0bb1\u0bc8\u0ba8\u0bcd\u0ba4\u0ba4\u0bc1 6 \u0b8e\u0bb4\u0bc1\u0ba4\u0bcd\u0ba4\u0bc1\u0b95\u0bb3\u0bcd \u0ba4\u0bc7\u0bb5\u0bc8',
-        SupportedUiLanguage.kannada =>
-          '\u0c95\u0ca8\u0cbf\u0cb7\u0ccd\u0ca0 6 \u0c85\u0c95\u0ccd\u0cb7\u0cb0\u0c97\u0cb3\u0cc1 \u0cac\u0cc7\u0c95\u0cc1',
-        SupportedUiLanguage.malayalam =>
-          '\u0d15\u0d41\u0d31\u0d1e\u0d4d\u0d1e\u0d24\u0d4d 6 \u0d05\u0d15\u0d4d\u0d37\u0d30\u0d19\u0d4d\u0d19\u0d33\u0d4d \u0d06\u0d35\u0d36\u0d4d\u0d2f\u0d2e\u0d3e\u0d23\u0d4d',
-        _ => 'Minimum 6 characters required',
-      };
+  String get passwordError => localized(
+    telugu: 'కనీసం 6 అక్షరాలు అవసరం',
+    english: 'Minimum 6 characters required',
+    hindi: 'कम से कम 6 अक्षर चाहिए',
+    tamil: 'குறைந்தது 6 எழுத்துகள் தேவை',
+    kannada: 'ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳು ಬೇಕು',
+    malayalam: 'കുറഞ്ഞത് 6 അക്ഷരങ്ങള് ആവശ്യമാണ്',
+    marathi: 'किमान ६ अक्षरे आवश्यक आहेत',
+    gujarati: 'ઓછામાં ઓછા ૬ અક્ષરો જરૂરી છે',
+    bengali: 'কমপক্ষে ৬টি অক্ষর প্রয়োজন',
+    punjabi: 'ਘੱਟੋ-ਘੱਟ ੬ ਅੱਖਰ ਲੋੜੀਂਦੇ ਹਨ',
+    odia: 'କମରେ କମ ୬ଟି ଅକ୍ଷର ଆବଶ୍ୟକ',
+    assamese: 'কমেও ৬টা আখৰ প্ৰয়োজন',
+    konkani: 'किमान ६ अक्षरां गरजेची',
+    nepali: 'कम्तीमा ६ अक्षर आवश्यक छ',
+    meitei: 'অচমবা ৬ character দরকার',
+    mizo: 'Character 6 tal a ngai',
+    kashmiri: 'کم از کم ۶ حروف ضروری ہیں',
+    ladakhi: 'Character 6 ཉུང་མཐའ་དགོས།',
+  );
 
-  String get forgotPasswordPlaceholder =>
-      _regionalFallback('Password reset will be available soon.') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu =>
-          'పాస్‌వర్డ్ రీసెట్ సదుపాయం త్వరలో అందుబాటులోకి వస్తుంది.',
-        SupportedUiLanguage.hindi => 'पासवर्ड रीसेट सुविधा जल्द उपलब्ध होगी।',
-        SupportedUiLanguage.english => 'Password reset will be available soon.',
-        SupportedUiLanguage.tamil =>
-          'கடவுச்சொல் மீட்டமைப்பு வசதி விரைவில் கிடைக்கும்.',
-        SupportedUiLanguage.kannada =>
-          'ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸುವ ಸೌಲಭ್ಯ ಶೀಘ್ರದಲ್ಲೇ ಬರುತ್ತದೆ.',
-        SupportedUiLanguage.malayalam =>
-          'പാസ്‌വേഡ് റീസെറ്റ് സൗകര്യം ഉടൻ ലഭ്യമാകും.',
-        _ => 'Password reset will be available soon.',
-      };
+  String get forgotPasswordPlaceholder => localized(
+    telugu: 'పాస్‌వర్డ్ రీసెట్ సదుపాయం త్వరలో అందుబాటులోకి వస్తుంది.',
+    english: 'Password reset will be available soon.',
+    hindi: 'पासवर्ड रीसेट सुविधा जल्द उपलब्ध होगी।',
+    tamil: 'கடவுச்சொல் மீட்டமைப்பு வசதி விரைவில் கிடைக்கும்.',
+    kannada: 'ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸುವ ಸೌಲಭ್ಯ ಶೀಘ್ರದಲ್ಲೇ ಬರುತ್ತದೆ.',
+    malayalam: 'പാസ്‌വേഡ് റീസെറ്റ് സൗകര്യം ഉടൻ ലഭ്യമാകും.',
+    marathi: 'पासवर्ड रीसेट लवकरच उपलब्ध होईल.',
+    gujarati: 'પાસવર્ડ રીસેટ ટૂંક સમયમાં ઉપલબ્ધ થશે.',
+    bengali: 'পাসওয়ার্ড রিসেট শীঘ্রই উপলব্ধ হবে।',
+    punjabi: 'ਪਾਸਵਰਡ ਰੀਸੈਟ ਜਲਦੀ ਹੀ ਉਪਲਬਧ ਹੋਵੇਗਾ।',
+    odia: 'ପାସୱାର୍ଡ ରିସେଟ୍ ଶୀଘ୍ର ଉପଲବ୍ଧ ହେବ।',
+    assamese: 'পাছৱৰ্ড ৰিচেট অতি সোনকালে উপলব্ধ হ’ব।',
+    konkani: 'पासवर्ड रिसेट बेगींच उपलब्द जातलो.',
+    nepali: 'पासवर्ड रिसेट चाँडै उपलब्ध हुनेछ।',
+    meitei: 'পাসৱার্দ রিসেত খোঙজেল য়াংনা ফংলগনি।',
+    mizo: 'Password siamṭhat theihna hi a thleng thuai ang.',
+    kashmiri: 'پاس وَرڈ ری سیٹ گَژھِ جَلدی دَستیاب۔',
+    ladakhi: 'གསང་ཚིག་བསྐྱར་འགོད་མྱུར་དུ་ཐོབ་ཐུབ་པར་འགྱུར།',
+  );
 
-  String get permissionsTitle =>
-      _regionalFallback('A few permissions are needed') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu =>
-          '\u0c15\u0c4a\u0c28\u0c4d\u0c28\u0c3f \u0c05\u0c28\u0c41\u0c2e\u0c24\u0c41\u0c32\u0c41 \u0c05\u0c35\u0c38\u0c30\u0c02',
-        SupportedUiLanguage.hindi => 'कुछ अनुमतियां जरूरी हैं',
-        SupportedUiLanguage.english => 'A few permissions are needed',
-        SupportedUiLanguage.tamil => 'சில அனுமதிகள் தேவை',
-        SupportedUiLanguage.kannada => 'ಕೆಲವು ಅನುಮತಿಗಳು ಬೇಕಾಗಿವೆ',
-        SupportedUiLanguage.malayalam => 'ചില അനുമതികൾ ആവശ്യമാണ്',
-        _ => 'A few permissions are needed',
-      };
+  String get permissionsTitle => localized(
+    telugu: 'కొన్ని అనుమతులు అవసరం',
+    english: 'A few permissions are needed',
+    hindi: 'कुछ अनुमतियां जरूरी हैं',
+    tamil: 'சில அனுமதிகள் தேவை',
+    kannada: 'ಕೆಲವು ಅನುಮತಿಗಳು ಬೇಕಾಗಿವೆ',
+    malayalam: 'ചില അനുമതികൾ ആവശ്യമാണ്',
+    marathi: 'काही परवानग्या आवश्यक आहेत',
+    gujarati: 'કેટલીક પરવાનગીઓની જરૂર છે',
+    bengali: 'কিছু অনুমতির প্রয়োজন',
+    punjabi: 'ਕੁਝ ਇਜਾਜ਼ਤਾਂ ਦੀ ਲੋੜ ਹੈ',
+    odia: 'କିଛି ଅନୁମତି ଆବଶ୍ୟକ',
+    assamese: 'কিছুমান অনুমতিৰ প্ৰয়োজন',
+    konkani: 'कांय परवानग्यांची गरज आसा',
+    nepali: 'केही अनुमतिहरू आवश्यक छन्',
+    meitei: 'অয়াবা খরগী তঙানবা মথৌ তাই',
+    mizo: 'Phalna tlem pek a ngai',
+    kashmiri: 'کینہہ اِجازَتَن ہٕنٛز چھِ ضَرورَت',
+    ladakhi: 'ཆོག་མཆན་འགའ་ཞིག་དགོས་མཁོ་ཡོད',
+  );
 
-  String get permissionsSubtitle => switch (language.supportedUiLanguage) {
-    SupportedUiLanguage.telugu =>
-      '\u0c2b\u0c4b\u0c1f\u0c4b\u0c32\u0c41 \u0c0e\u0c02\u0c1a\u0c41\u0c15\u0c4b\u0c35\u0c21\u0c3e\u0c28\u0c3f\u0c15\u0c3f, \u0c2a\u0c4b\u0c38\u0c4d\u0c1f\u0c30\u0c4d\u0c32\u0c41 \u0c38\u0c47\u0c35\u0c4d \u0c1a\u0c47\u0c2f\u0c21\u0c3e\u0c28\u0c3f\u0c15\u0c3f, \u0c2e\u0c41\u0c16\u0c4d\u0c2f\u0c2e\u0c48\u0c28 \u0c05\u0c2a\u0c4d\u200c\u0c21\u0c47\u0c1f\u0c4d\u0c38\u0c4d \u0c24\u0c46\u0c32\u0c41\u0c38\u0c41\u0c15\u0c4b\u0c35\u0c21\u0c3e\u0c28\u0c3f\u0c15\u0c3f permissions \u0c05\u0c35\u0c38\u0c30\u0c02.',
-    SupportedUiLanguage.hindi =>
-      '\u092b\u094b\u091f\u094b \u091a\u0941\u0928\u0928\u0947, \u092a\u094b\u0938\u094d\u091f\u0930 \u0938\u0947\u0935 \u0915\u0930\u0928\u0947 \u0914\u0930 \u092e\u0939\u0924\u094d\u0935\u092a\u0942\u0930\u094d\u0923 \u0905\u092a\u0921\u0947\u091f \u092a\u093e\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f permissions \u091a\u093e\u0939\u093f\u090f.',
-    SupportedUiLanguage.english =>
-      'Permissions are needed to choose photos, save posters, and receive important updates.',
-    SupportedUiLanguage.tamil =>
-      '\u0baa\u0bc1\u0b95\u0bc8\u0baa\u0bcd\u0baa\u0b9f\u0b99\u0bcd\u0b95\u0bb3\u0bc8 \u0ba4\u0bc7\u0bb0\u0bcd\u0bb5\u0bc1 \u0b9a\u0bc6\u0baf\u0bcd\u0baf, posters-\u0b90 save \u0b9a\u0bc6\u0baf\u0bcd\u0baf, \u0bae\u0bc1\u0b95\u0bcd\u0b95\u0bbf\u0baf\u0bae\u0bbe\u0ba9 updates-\u0b90 \u0baa\u0bc6\u0bb1 permissions \u0ba4\u0bc7\u0bb5\u0bc8.',
-    SupportedUiLanguage.kannada =>
-      '\u0cab\u0ccb\u0c9f\u0ccb\u0c97\u0cb3\u0ca8\u0ccd\u0ca8\u0cc1 \u0c86\u0caf\u0ccd\u0c95\u0cc6 \u0cae\u0cbe\u0ca1\u0cb2\u0cc1, posters save \u0cae\u0cbe\u0ca1\u0cb2\u0cc1 \u0cae\u0ca4\u0ccd\u0ca4\u0cc1 \u0cae\u0cc1\u0c96\u0ccd\u0caf updates \u0caa\u0ca1\u0cc6\u0caf\u0cb2\u0cc1 permissions \u0cac\u0cc7\u0c95\u0cbe\u0c97\u0cbf\u0cb5\u0cc6.',
-    SupportedUiLanguage.malayalam =>
-      '\u0d2b\u0d4b\u0d1f\u0d4b\u0d15\u0d33\u0d4d \u0d24\u0d3f\u0d30\u0d1e\u0d4d\u0d1e\u0d46\u0d1f\u0d41\u0d15\u0d4d\u0d15\u0d3e\u0d28\u0d41\u0d02 posters save \u0d1a\u0d46\u0d2f\u0d4d\u0d2f\u0d3e\u0d28\u0d41\u0d02 \u0d2a\u0d4d\u0d30\u0d27\u0d3e\u0d28 updates \u0d32\u0d2d\u0d3f\u0d15\u0d4d\u0d15\u0d3e\u0d28\u0d41\u0d02 permissions \u0d06\u0d35\u0d36\u0d4d\u0d2f\u0d2e\u0d3e\u0d23\u0d4d.',
-    _ =>
-      'Permissions are needed to choose photos, save posters, and receive important updates.',
-  };
+  String get permissionsSubtitle => localized(
+    telugu: 'ఫోటోలు ఎంచుకోవడానికి, పోస్టర్లు సేవ్ చేయడానికి, ముఖ్యమైన అప్‌డేట్స్ తెలుసుకోవడానికి permissions అవసరం.',
+    english: 'Permissions are needed to choose photos, save posters, and receive important updates.',
+    hindi: 'फोटो चुनने, पोस्टर सेव करने और महत्वपूर्ण अपडेट पाने के लिए permissions चाहिए.',
+    tamil: 'புகைப்படங்களை தேர்வு செய்ய, posters-ஐ save செய்ய, முக்கியமான updates-ஐ பெற permissions தேவை.',
+    kannada: 'ಫೋಟೋಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡಲು, posters save ಮಾಡಲು ಮತ್ತು ಮುಖ್ಯ updates ಪಡೆಯಲು permissions ಬೇಕಾಗಿವೆ.',
+    malayalam: 'ഫോടോകള് തിരഞ്ഞെടുക്കാനും posters save ചെയ്യാനും പ്രധാന updates ലഭിക്കാനും permissions ആവശ്യമാണ്.',
+    marathi: 'फोटो निवडण्यासाठी, पोस्टर्स सेव्ह करण्यासाठी आणि महत्त्वाचे अपडेट्स मिळवण्यासाठी परवानग्या आवश्यक आहेत.',
+    gujarati: 'ફોટા પસંદ કરવા, પોસ્ટર સેવ કરવા અને મહત્વપૂર્ણ અપડેટ્સ મેળવવા માટે પરવાનગીઓ જરૂરી છે.',
+    bengali: 'ছবি বাছতে, পোস্টার সংরক্ষণ করতে এবং গুরুত্বপূর্ণ আপডেট পেতে অনুমতির প্রয়োজন।',
+    punjabi: 'ਫੋਟੋਆਂ ਚੁਣਨ, ਪੋਸਟਰ ਸੇਵ ਕਰਨ ਅਤੇ ਮਹੱਤਵਪੂਰਨ ਅੱਪਡੇਟ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ ਇਜਾਜ਼ਤਾਂ ਦੀ ਲੋੜ ਹੈ।',
+    odia: 'ଫଟୋ ବାଛିବା, ପୋଷ୍ଟର ସେଭ୍ କରିବା ଏବଂ ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ ଅପଡେଟ୍ ପାଇବା ପାଇଁ ଅନୁମତି ଆବଶ୍ୟକ।',
+    assamese: 'ফটো বাছনি কৰিবলৈ, পোষ্টাৰ সংৰক্ষণ কৰিবলৈ আৰু গুৰুত্বপূৰ্ণ আপডেট পাবলৈ অনুমতিৰ প্ৰয়োজন।',
+    konkani: 'फोटो वेचपाक, पोस्टर्स सांबाळपाक आनी म्हत्वाचे अपडेट मेळोवपाक परवानग्यांची गरज आसा.',
+    nepali: 'फोटोहरू छनोट गर्न, पोस्टरहरू सुरक्षित गर्न र महत्त्वपूर्ण अपडेटहरू प्राप्त गर्न अनुमतिहरू आवश्यक छन्।',
+    meitei: 'ফোতো খন্নবা, পোস্তর শেভ তৌনবা অমসুং মরুওইবা অপদেত ফংনবগীদমক অয়াবা মথৌ তাই।',
+    mizo: 'Thlalak thlan, poster dahṭhat, leh update pawimawh dawn nan phalna pek a ngai.',
+    kashmiri: 'فوٹوٗ ژارنہٕ، پوسٹَر مَحفوٗظ کَرنہٕ تہٕ اَہَم اَپڈیٹ حٲصِل کَرنہٕ خٲطرٕ چھِ اِجازَت ضَروری۔',
+    ladakhi: 'འདྲ་པར་འདམ་པ། པོ་སི་ཊར་ཉར་ཚགས། གལ་ཆེའི་གསར་བཅོས་འབྱོར་བའི་དོན་ལ་ཆོག་མཆན་དགོས།',
+  );
 
-  String get photosGallery =>
-      _regionalFallback('Photos/Gallery') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu => 'ఫోటోలు / గ్యాలరీ',
-        SupportedUiLanguage.hindi => 'फोटो / गैलरी',
-        SupportedUiLanguage.english => 'Photos/Gallery',
-        SupportedUiLanguage.tamil => 'புகைப்படங்கள் / கேலரி',
-        SupportedUiLanguage.kannada => 'ಫೋಟోలు / ಗ್ಯಾಲರಿ',
-        SupportedUiLanguage.malayalam => 'ഫോട്ടോകൾ / ഗാലറി',
-        _ => 'Photos/Gallery',
-      };
+  String get photosGallery => localized(
+    telugu: 'ఫోటోలు / గ్యాలరీ',
+    english: 'Photos/Gallery',
+    hindi: 'फोटो / गैलरी',
+    tamil: 'புகைப்படங்கள் / கேலரி',
+    kannada: 'ಫೋಟోలు / ಗ್ಯಾಲರಿ',
+    malayalam: 'ഫോട്ടോകൾ / ഗാലറി',
+    marathi: 'फोटो / गॅलरी',
+    gujarati: 'ફોટા / ગેલેરી',
+    bengali: 'ফটো / গ্যালারি',
+    punjabi: 'ਫੋਟੋਆਂ / ਗੈਲਰੀ',
+    odia: 'ଫଟୋ / ଗ୍ୟାଲେରୀ',
+    assamese: 'ফটো / গেলাৰী',
+    konkani: 'फोटो / गॅलरी',
+    nepali: 'फोटो / ग्यालरी',
+    meitei: 'ফোটো / গ্যালারি',
+    mizo: 'Photos / Gallery',
+    kashmiri: 'فوٹوز / گیلری',
+    ladakhi: 'Photos / Gallery',
+  );
 
-  String get notifications =>
-      _regionalFallback('Notifications') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu => 'నోటిఫికేషన్లు',
-        SupportedUiLanguage.hindi => 'सूचनाएं',
-        SupportedUiLanguage.english => 'Notifications',
-        SupportedUiLanguage.tamil =>
-          '\u0b85\u0bb1\u0bbf\u0bb5\u0bbf\u0baa\u0bcd\u0baa\u0bc1\u0b95\u0bb3\u0bcd',
-        SupportedUiLanguage.kannada =>
-          '\u0c85\u0ca7\u0cbf\u0cb8\u0cc2\u0c9a\u0ca8\u0cc6\u0c97\u0cb3\u0cc1',
-        SupportedUiLanguage.malayalam =>
-          '\u0d05\u0d31\u0d3f\u0d2f\u0d3f\u0d2a\u0d4d\u0d2a\u0d41\u0d15\u0d33\u0d4d',
-        _ => 'Notifications',
-      };
+  String get notifications => localized(
+    telugu: 'నోటిఫికేషన్లు',
+    english: 'Notifications',
+    hindi: 'सूचनाएं',
+    tamil: 'அறிவிப்புகள்',
+    kannada: 'ಅಧಿಸೂಚನೆಗಳು',
+    malayalam: 'അറിയിപ്പുകള്',
+    marathi: 'सूचना',
+    gujarati: 'સૂચનાઓ',
+    bengali: 'নোটিফিকেশন',
+    punjabi: 'ਸੂਚਨਾਵਾਂ',
+    odia: 'ସୂଚନା',
+    assamese: 'জাননীসমূহ',
+    konkani: 'सूचना',
+    nepali: 'सूचनाहरू',
+    meitei: 'নোটিফিকেশনশিং',
+    mizo: 'Notifications',
+    kashmiri: 'اطلاعات',
+    ladakhi: 'Notifications',
+  );
 
-  String get enableLaterHint => switch (language.supportedUiLanguage) {
-    SupportedUiLanguage.telugu =>
-      'ఈ అనుమతులను తరువాత సెట్టింగ్స్‌లో కూడా ఆన్ చేయవచ్చు.',
-    SupportedUiLanguage.hindi =>
-      'इन अनुमतियों को बाद में सेटिंग्स में भी चालू कर सकते हैं।',
-    SupportedUiLanguage.english =>
-      'You can enable permissions later from Settings as well.',
-    SupportedUiLanguage.tamil =>
-      'இந்த அனுமதிகளை பிறகு அமைப்புகளில் இருந்து இயக்கலாம்.',
-    SupportedUiLanguage.kannada =>
-      'ಈ ಅನುಮತಿಗಳನ್ನು ನಂತರ ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಿಂದಲೂ ಆನ್ ಮಾಡಬಹುದು.',
-    SupportedUiLanguage.malayalam =>
-      'ഈ അനുമതികൾ പിന്നീട് സെറ്റിംഗ്സിൽ നിന്നും ഓൺ ചെയ്യാം.',
-    _ => 'You can enable permissions later from Settings as well.',
-  };
+  String get enableLaterHint => localized(
+    telugu: 'ఈ అనుమతులను తరువాత సెట్టింగ్స్‌లో కూడా ఆన్ చేయవచ్చు.',
+    english: 'You can enable permissions later from Settings as well.',
+    hindi: 'इन अनुमतियों को बाद में सेटिंग्स में भी चालू कर सकते हैं।',
+    tamil: 'இந்த அனுமதிகளை பிறகு அமைப்புகளில் இருந்து இயக்கலாம்.',
+    kannada: 'ಈ ಅನುಮತಿಗಳನ್ನು ನಂತರ ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಿಂದಲೂ ಆನ್ ಮಾಡಬಹುದು.',
+    malayalam: 'ഈ അനുമതികൾ പിന്നീട് സെറ്റിംഗ്സിൽ നിന്നും ഓൺ ചെയ്യാം.',
+    marathi: 'तुम्ही नंतर सेटिंग्जमधूनही परवानग्या सक्षम करू शकता.',
+    gujarati: 'તમે પછીથી સેટિંગ્સમાંથી પણ પરવાનગીઓ સક્ષમ કરી શકો છો.',
+    bengali: 'আপনি পরেও সেটিংস থেকে অনুমতি সক্ষম করতে পারেন।',
+    punjabi: 'ਤੁਸੀਂ ਬਾਅਦ ਵਿੱਚ ਸੈਟਿੰਗਾਂ ਤੋਂ ਵੀ ਇਜਾਜ਼ਤਾਂ ਨੂੰ ਚਾਲੂ ਕਰ ਸਕਦੇ ਹੋ।',
+    odia: 'ଆପଣ ପରେ ସେଟିଂସରୁ ମଧ୍ୟ ଅନୁମତି ସକ୍ଷମ କରିପାରିବେ।',
+    assamese: 'আপুনি পিছত ছেটিংছৰ পৰাও অনুমতি সক্ষম কৰিব পাৰে।',
+    konkani: 'तुम्ही उपरांत सेटिंग्संतल्यान लेगीत परवानग्यो चालू करूंक शकतात.',
+    nepali: 'तपाईंले पछि सेटिङहरूबाट पनि अनुमतिहरू सक्षम गर्न सक्नुहुन्छ।',
+    meitei: 'নহাক্না মতুংদসু Settings তগী অয়াবশিং অসি হাংদোকপা য়াই।',
+    mizo: 'Settings aṭangin nakinah pawh phalna hi i pe thei ang.',
+    kashmiri: 'تۄہہِ ہیٚکِو پَتہٕ سیٹِنگز منٛزٕ تِہ اِجازَت شۆروٗع کٔرِتھ۔',
+    ladakhi: 'ཁྱེད་ཀྱིས་རྗེས་སུ་སྒྲིག་འགོད་ནས་ཀྱང་ཆོག་མཆན་སྤྲོད་ཆོག',
+  );
 
-  String get allowLabel =>
-      _regionalFallback('Allow') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu =>
-          '\u0c05\u0c28\u0c41\u0c2e\u0c24\u0c3f\u0c02\u0c1a\u0c02\u0c21\u0c3f',
-        SupportedUiLanguage.hindi =>
-          '\u0905\u0928\u0941\u092e\u0924\u093f \u0926\u0947\u0902',
-        SupportedUiLanguage.english => 'Allow',
-        SupportedUiLanguage.tamil => '\u0b85\u0ba9\u0bc1\u0bae\u0ba4\u0bbf',
-        SupportedUiLanguage.kannada =>
-          '\u0c85\u0ca8\u0cc1\u0cae\u0ca4\u0cbf\u0cb8\u0cbf',
-        SupportedUiLanguage.malayalam =>
-          '\u0d05\u0d28\u0d41\u0d35\u0d26\u0d3f\u0d15\u0d4d\u0d15\u0d41\u0d15',
-        _ => 'Allow',
-      };
+  String get allowLabel => localized(
+    telugu: 'అనుమతించండి',
+    english: 'Allow',
+    hindi: 'अनुमति दें',
+    tamil: 'அனுமதி',
+    kannada: 'ಅನುಮತಿಸಿ',
+    malayalam: 'അനുവദിക്കുക',
+    marathi: 'परवानगी द्या',
+    gujarati: 'મંજૂરી આપો',
+    bengali: 'অনুমতি দিন',
+    punjabi: 'ਇਜਾਜ਼ਤ ਦਿਓ',
+    odia: 'ଅନୁମତି ଦିଅନ୍ତୁ',
+    assamese: 'অনুমতি দিয়ক',
+    konkani: 'परवानगी दियात',
+    nepali: 'अनुमति दिनुहोस्',
+    meitei: 'অনুমতি পীয়ু',
+    mizo: 'Phal',
+    kashmiri: 'اجازت دیں',
+    ladakhi: 'ཆོག',
+  );
 
-  String get laterLabel =>
-      _regionalFallback('Later') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu =>
-          '\u0c24\u0c30\u0c4d\u0c35\u0c3e\u0c24 \u0c1a\u0c42\u0c26\u0c4d\u0c26\u0c3e\u0c02',
-        SupportedUiLanguage.hindi =>
-          '\u092c\u093e\u0926 \u092e\u0947\u0902 \u0926\u0947\u0916\u0947\u0902\u0917\u0947',
-        SupportedUiLanguage.english => 'Later',
-        SupportedUiLanguage.tamil =>
-          '\u0baa\u0bbf\u0ba9\u0bcd\u0ba9\u0bb0\u0bcd',
-        SupportedUiLanguage.kannada => '\u0ca8\u0c82\u0ca4\u0cb0',
-        SupportedUiLanguage.malayalam =>
-          '\u0d2a\u0d3f\u0d28\u0d4d\u0d28\u0d40\u0d1f\u0d4d',
-        _ => 'Later',
-      };
+  String get laterLabel => localized(
+    telugu: 'తర్వాత చూద్దాం',
+    english: 'Later',
+    hindi: 'बाद में देखेंगे',
+    tamil: 'பின்னர்',
+    kannada: 'ನಂತರ',
+    malayalam: 'പിന്നീട്',
+    marathi: 'नंतर',
+    gujarati: 'પછી',
+    bengali: 'পরে',
+    punjabi: 'ਬਾਅਦ ਵਿੱਚ',
+    odia: 'ପରେ',
+    assamese: 'পিছত',
+    konkani: 'उपरांत',
+    nepali: 'पछि',
+    meitei: 'তুংদা',
+    mizo: 'Nakinah',
+    kashmiri: 'بعد میں',
+    ladakhi: 'རྗེས་ལ',
+  );
 
-  String get homeTagline =>
-      _regionalFallback('Create & Share') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu =>
-          '\u0c38\u0c43\u0c37\u0c4d\u0c1f\u0c3f\u0c02\u0c1a\u0c02\u0c21\u0c3f & \u0c2a\u0c02\u0c1a\u0c41\u0c15\u0c4b\u0c02\u0c21\u0c3f',
-        SupportedUiLanguage.hindi =>
-          '\u092c\u0928\u093e\u090f\u0902 \u0914\u0930 \u0938\u093e\u091d\u093e \u0915\u0930\u0947\u0902',
-        SupportedUiLanguage.english => 'Create & Share',
-        SupportedUiLanguage.tamil =>
-          '\u0b89\u0bb0\u0bc1\u0bb5\u0bbe\u0b95\u0bcd\u0b95\u0bbf \u0baa\u0b95\u0bbf\u0bb0\u0bc1\u0b99\u0bcd\u0b95\u0bb3\u0bcd',
-        SupportedUiLanguage.kannada =>
-          '\u0cb0\u0c9a\u0cbf\u0cb8\u0cbf \u0cae\u0ca4\u0ccd\u0ca4\u0cc1 \u0cb9\u0c82\u0c9a\u0cbf\u0c95\u0cca\u0cb3\u0ccd\u0cb3\u0cbf',
-        SupportedUiLanguage.malayalam =>
-          '\u0d38\u0d43\u0d37\u0d4d\u0d1f\u0d3f\u0d1a\u0d4d\u0d1a\u0d4d \u0d2a\u0d19\u0d4d\u0d15\u0d3f\u0d1f\u0d41\u0d15',
-        _ => 'Create & Share',
-      };
+  String get homeTagline => localized(
+    telugu: 'సృష్టించండి & పంచుకోండి',
+    english: 'Create & Share',
+    hindi: 'बनाएं और साझा करें',
+    tamil: 'உருவாக்கி பகிருங்கள்',
+    kannada: 'ರಚಿಸಿ ಮತ್ತು ಹಂಚಿಕೊಳ್ಳಿ',
+    malayalam: 'സൃഷ്ടിച്ച് പങ്കിടുക',
+    marathi: 'तयार करा आणि शेअर करा',
+    gujarati: 'બનાવો અને શેર કરો',
+    bengali: 'তৈরি করুন ও শেয়ার করুন',
+    punjabi: 'ਬਣਾਓ ਅਤੇ ਸਾਂਝਾ ਕਰੋ',
+    odia: 'ତିଆରି କରନ୍ତୁ ଓ ସେୟାର କରନ୍ତୁ',
+    assamese: 'সৃষ্টি কৰক আৰু শ্বেয়াৰ কৰক',
+    konkani: 'तयार करात आनी शेअर करात',
+    nepali: 'बनाउनुहोस् र शेयर गर्नुहोस्',
+    meitei: 'শেম্মু অমসুং share তৌরো',
+    mizo: 'Siam la share rawh',
+    kashmiri: 'بنائیں اور شیئر کریں',
+    ladakhi: 'Create & Share',
+  );
 
-  String get createLabel =>
-      _regionalFallback('Create') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu =>
-          '\u0c38\u0c43\u0c37\u0c4d\u0c1f\u0c3f\u0c02\u0c1a\u0c02\u0c21\u0c3f',
-        SupportedUiLanguage.hindi => '\u092c\u0928\u093e\u090f\u0902',
-        SupportedUiLanguage.english => 'Create',
-        SupportedUiLanguage.tamil =>
-          '\u0b89\u0bb0\u0bc1\u0bb5\u0bbe\u0b95\u0bcd\u0b95\u0bc1',
-        SupportedUiLanguage.kannada => '\u0cb0\u0c9a\u0cbf\u0cb8\u0cbf',
-        SupportedUiLanguage.malayalam =>
-          '\u0d38\u0d43\u0d37\u0d4d\u0d1f\u0d3f\u0d15\u0d4d\u0d15\u0d41\u0d15',
-        _ => 'Create',
-      };
+  String get createLabel => localized(
+    telugu: 'సృష్టించండి',
+    english: 'Create',
+    hindi: 'बनाएं',
+    tamil: 'உருவாக்கு',
+    kannada: 'ರಚಿಸಿ',
+    malayalam: 'സൃഷ്ടിക്കുക',
+    marathi: 'तयार करा',
+    gujarati: 'બનાવો',
+    bengali: 'তৈরি করুন',
+    punjabi: 'ਬਣਾਓ',
+    odia: 'ତିଆରି କରନ୍ତୁ',
+    assamese: 'সৃষ্টি কৰক',
+    konkani: 'तयार करात',
+    nepali: 'बनाउनुहोस्',
+    meitei: 'শেম্মু',
+    mizo: 'Siam',
+    kashmiri: 'بنائیں',
+    ladakhi: 'Create',
+  );
 
-  String get searchTemplates =>
-      _regionalFallback('Search templates') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu =>
-          '\u0c1f\u0c46\u0c02\u0c2a\u0c4d\u0c32\u0c47\u0c1f\u0c4d\u0c32\u0c41 \u0c35\u0c46\u0c24\u0c15\u0c02\u0c21\u0c3f',
-        SupportedUiLanguage.hindi =>
-          '\u091f\u0947\u092e\u094d\u092a\u0932\u0947\u091f \u0916\u094b\u091c\u0947\u0902',
-        SupportedUiLanguage.english => 'Search templates',
-        SupportedUiLanguage.tamil =>
-          '\u0b9f\u0bc6\u0bae\u0bcd\u0baa\u0bcd\u0bb3\u0bc7\u0b9f\u0bcd\u0b95\u0bb3\u0bc8 \u0ba4\u0bc7\u0b9f\u0bc1\u0b99\u0bcd\u0b95\u0bb3\u0bcd',
-        SupportedUiLanguage.kannada =>
-          '\u0c9f\u0cc6\u0c82\u0caa\u0ccd\u0cb2\u0cc7\u0c9f\u0ccd \u0cb9\u0cc1\u0ca1\u0cc1\u0c95\u0cbf',
-        SupportedUiLanguage.malayalam =>
-          '\u0d1f\u0d46\u0d02\u0d2a\u0d4d\u0d32\u0d47\u0d31\u0d4d\u0d31\u0d41\u0d15\u0d7e \u0d24\u0d3f\u0d30\u0d2f\u0d41\u0d15',
-        _ => 'Search templates',
-      };
+  String get searchTemplates => localized(
+    telugu: 'టెంప్లేట్లు వెతకండి',
+    english: 'Search templates',
+    hindi: 'टेम्पलेट खोजें',
+    tamil: 'டெம்ப்ளேட்களை தேடுங்கள்',
+    kannada: 'ಟೆಂಪ್ಲೇಟ್ ಹುಡುಕಿ',
+    malayalam: 'ടെംപ്ലേറ്റുകൾ തിരയുക',
+    marathi: 'टेम्प्लेट शोधा',
+    gujarati: 'ટેમ્પ્લેટ શોધો',
+    bengali: 'টেমপ্লেট খুঁজুন',
+    punjabi: 'ਟੈਂਪਲੇਟ ਖੋਜੋ',
+    odia: 'ଟେମ୍ପଲେଟ୍ ଖୋଜନ୍ତୁ',
+    assamese: 'টেমপ্লেট সন্ধান কৰক',
+    konkani: 'टेम्प्लेट सोदात',
+    nepali: 'टेम्प्लेट खोज्नुहोस्',
+    meitei: 'Template থিয়ু',
+    mizo: 'Template zawng rawh',
+    kashmiri: 'ٹیمپلیٹس تلاش کریں',
+    ladakhi: 'Template འཚོལ',
+  );
 
-  String get bannerTitle => switch (language.supportedUiLanguage) {
-    SupportedUiLanguage.telugu =>
-      '\u0c2e\u0c28\u0c3e \u0c2a\u0c4b\u0c38\u0c4d\u0c1f\u0c30\u0c4d \u0c2b\u0c40\u0c1a\u0c30\u0c4d\u0c21\u0c4d \u0c2c\u0c4d\u0c2f\u0c3e\u0c28\u0c30\u0c4d',
-    SupportedUiLanguage.hindi =>
-      '\u092e\u0928\u093e \u092a\u094b\u0938\u094d\u091f\u0930 \u092b\u0940\u091a\u0930\u094d\u0921 \u092c\u0948\u0928\u0930',
-    SupportedUiLanguage.english => 'Mana Poster Ai Featured Banner',
-    SupportedUiLanguage.tamil =>
-      'Mana Poster Ai \u0b9a\u0bbf\u0bb1\u0baa\u0bcd\u0baa\u0bc1 banner',
-    SupportedUiLanguage.kannada =>
-      'Mana Poster Ai \u0cb5\u0cbf\u0cb6\u0cc7\u0cb7 banner',
-    SupportedUiLanguage.malayalam =>
-      'Mana Poster Ai \u0d2a\u0d4d\u0d30\u0d24\u0d4d\u0d2f\u0d47\u0d15 banner',
-    _ => 'Mana Poster Ai Featured Banner',
-  };
+  String get bannerTitle => localized(
+    telugu: 'మనా పోస్టర్ ఫీచర్డ్ బ్యానర్',
+    english: 'Mana Poster Ai Featured Banner',
+    hindi: 'मना पोस्टर फीचर्ड बैनर',
+    tamil: 'Mana Poster Ai சிறப்பு banner',
+    kannada: 'Mana Poster Ai ವಿಶೇಷ banner',
+    malayalam: 'Mana Poster Ai പ്രത്യേക banner',
+    marathi: 'Mana Poster Ai खास बॅनर',
+    gujarati: 'Mana Poster Ai વિશેષ બેનર',
+    bengali: 'Mana Poster Ai বিশেষ ব্যানার',
+    punjabi: 'Mana Poster Ai ਵਿਸ਼ੇਸ਼ ਬੈਨਰ',
+    odia: 'Mana Poster Ai ସ୍ୱତନ୍ତ୍ର ବ୍ୟାନର୍',
+    assamese: 'Mana Poster Ai বিশেষ বেনাৰ',
+    konkani: 'Mana Poster Ai खाशेलो बॅनर',
+    nepali: 'Mana Poster Ai विशेष ब्यानर',
+    meitei: 'Mana Poster Ai অখন্নবা বেনার',
+    mizo: 'Mana Poster Ai Featured Banner',
+    kashmiri: 'Mana Poster Ai خاص بینَر',
+    ladakhi: 'Mana Poster Ai དམིགས་བསལ་བྱང་བུ',
+  );
 
-  String get freeTab =>
-      _regionalFallback('Ready') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu => '\u0c09\u0c1a\u0c3f\u0c24\u0c02',
-        SupportedUiLanguage.hindi => '\u092e\u0941\u095e\u094d\u0924',
-        SupportedUiLanguage.english => 'Ready',
-        SupportedUiLanguage.tamil => '\u0b87\u0bb2\u0bb5\u0b9a\u0bae\u0bcd',
-        SupportedUiLanguage.kannada => '\u0c89\u0c9a\u0cbf\u0ca4',
-        SupportedUiLanguage.malayalam =>
-          '\u0d38\u0d57\u0d1c\u0d28\u0d4d\u0d2f\u0d02',
-        _ => 'Ready',
-      };
+  String get freeTab => localized(
+    telugu: 'ఉచితం',
+    english: 'Ready',
+    hindi: 'मुफ़्त',
+    tamil: 'இலவசம்',
+    kannada: 'ಉಚಿತ',
+    malayalam: 'സൗജന്യം',
+    marathi: 'तयार',
+    gujarati: 'તૈયાર',
+    bengali: 'প্রস্তুত',
+    punjabi: 'ਤਿਆਰ',
+    odia: 'ପ୍ରସ୍ତୁତ',
+    assamese: 'সাজু',
+    konkani: 'तयार',
+    nepali: 'तयार',
+    meitei: 'রেডি',
+    mizo: 'Ready',
+    kashmiri: 'تیار',
+    ladakhi: 'Ready',
+  );
 
-  String get premiumTab =>
-      _regionalFallback('Special') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu =>
-          '\u0c2a\u0c4d\u0c30\u0c24\u0c4d\u0c2f\u0c47\u0c15\u0c02',
-        SupportedUiLanguage.hindi => '\u0935\u093f\u0936\u0947\u0937',
-        SupportedUiLanguage.english => 'Special',
-        SupportedUiLanguage.tamil =>
-          '\u0b9a\u0bbf\u0bb1\u0baa\u0bcd\u0baa\u0bc1',
-        SupportedUiLanguage.kannada => '\u0cb5\u0cbf\u0cb6\u0cc7\u0cb7',
-        SupportedUiLanguage.malayalam =>
-          '\u0d2a\u0d4d\u0d30\u0d24\u0d4d\u0d2f\u0d47\u0d15\u0d02',
-        _ => 'Special',
-      };
+  String get premiumTab => localized(
+    telugu: 'ప్రత్యేకం',
+    english: 'Special',
+    hindi: 'विशेष',
+    tamil: 'சிறப்பு',
+    kannada: 'ವಿಶೇಷ',
+    malayalam: 'പ്രത്യേകം',
+    marathi: 'विशेष',
+    gujarati: 'ખાસ',
+    bengali: 'বিশেষ',
+    punjabi: 'ਖਾਸ',
+    odia: 'ବିଶେଷ',
+    assamese: 'বিশেষ',
+    konkani: 'खास',
+    nepali: 'विशेष',
+    meitei: 'অখন্নবা',
+    mizo: 'Special',
+    kashmiri: 'خاص',
+    ladakhi: 'Special',
+  );
 
-  String get buyLabel =>
-      _regionalFallback('Buy') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu => '\u0c15\u0c4a\u0c28\u0c02\u0c21\u0c3f',
-        SupportedUiLanguage.hindi => '\u0916\u0930\u0940\u0926\u0947\u0902',
-        SupportedUiLanguage.english => 'Buy',
-        SupportedUiLanguage.tamil => '\u0bb5\u0bbe\u0b99\u0bcd\u0b95\u0bc1',
-        SupportedUiLanguage.kannada =>
-          '\u0c96\u0cb0\u0cc0\u0ca6\u0cbf\u0cb8\u0cbf',
-        SupportedUiLanguage.malayalam =>
-          '\u0d35\u0d3e\u0d19\u0d4d\u0d19\u0d41\u0d15',
-        _ => 'Buy',
-      };
+  String get buyLabel => localized(
+    telugu: 'కొనండి',
+    english: 'Buy',
+    hindi: 'खरीदें',
+    tamil: 'வாங்கு',
+    kannada: 'ಖರೀದಿಸಿ',
+    malayalam: 'വാങ്ങുക',
+    marathi: 'खरेदी करा',
+    gujarati: 'ખરીદો',
+    bengali: 'কিনুন',
+    punjabi: 'ਖਰੀਦੋ',
+    odia: 'କିଣନ୍ତୁ',
+    assamese: 'কিনক',
+    konkani: 'विकत घेवप',
+    nepali: 'किन्नुहोस्',
+    meitei: 'লৌবিয়ু',
+    mizo: 'Lei',
+    kashmiri: 'خریدیں',
+    ladakhi: 'ཉོ',
+  );
 
-  String get shareWhatsApp =>
-      _regionalFallback('Share WhatsApp') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu => '\u0c37\u0c47\u0c30\u0c4d',
-        SupportedUiLanguage.hindi => '\u0936\u0947\u092f\u0930',
-        SupportedUiLanguage.english => 'Share WhatsApp',
-        SupportedUiLanguage.tamil => '\u0baa\u0b95\u0bbf\u0bb0\u0bcd',
-        SupportedUiLanguage.kannada => '\u0cb9\u0c82\u0c9a\u0cbf\u0c95\u0cc6',
-        SupportedUiLanguage.malayalam => '\u0d37\u0d46\u0d2f\u0d7c',
-        _ => 'Share WhatsApp',
-      };
+  String get shareWhatsApp => localized(
+    telugu: 'షేర్',
+    english: 'Share WhatsApp',
+    hindi: 'शेयर',
+    tamil: 'பகிர்',
+    kannada: 'ಹಂಚಿಕೆ',
+    malayalam: 'ഷെയർ',
+    marathi: 'WhatsApp वर शेअर करा',
+    gujarati: 'WhatsApp પર શેર કરો',
+    bengali: 'WhatsApp-এ শেয়ার করুন',
+    punjabi: 'WhatsApp ਤੇ ਸ਼ੇਅਰ ਕਰੋ',
+    odia: 'WhatsApp ରେ ସେୟାର୍ କରନ୍ତୁ',
+    assamese: 'WhatsAppত শ্বেয়াৰ কৰক',
+    konkani: 'WhatsApp चेर शेअर करात',
+    nepali: 'WhatsApp मा शेयर गर्नुहोस्',
+    meitei: 'WhatsApp দা শেয়ার তৌবিয়ু',
+    mizo: 'WhatsApp-ah share rawh',
+    kashmiri: 'WhatsApp پر شیئر کریں',
+    ladakhi: 'WhatsApp ནང share',
+  );
 
-  String get downloadLabel =>
-      _regionalFallback('Download') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu =>
-          '\u0c21\u0c4c\u0c28\u0c4d\u0c32\u0c4b\u0c21\u0c4d',
-        SupportedUiLanguage.hindi =>
-          '\u0921\u093e\u0909\u0928\u0932\u094b\u0921',
-        SupportedUiLanguage.english => 'Download',
-        SupportedUiLanguage.tamil =>
-          '\u0baa\u0ba4\u0bbf\u0bb5\u0bbf\u0bb1\u0b95\u0bcd\u0b95\u0bc1',
-        SupportedUiLanguage.kannada =>
-          '\u0ca1\u0ccc\u0ca8\u0ccd\u200c\u0cb2\u0ccb\u0ca1\u0ccd',
-        SupportedUiLanguage.malayalam =>
-          '\u0d21\u0d57\u0d7a\u0d32\u0d4b\u0d21\u0d4d',
-        _ => 'Download',
-      };
+  String get downloadLabel => localized(
+    telugu: 'డౌన్లోడ్',
+    english: 'Download',
+    hindi: 'डाउनलोड',
+    tamil: 'பதிவிறக்கு',
+    kannada: 'ಡೌನ್‌ಲೋಡ್',
+    malayalam: 'ഡൗൺലോഡ്',
+    marathi: 'डाउनलोड',
+    gujarati: 'ડાઉનલોડ',
+    bengali: 'ডাউনলোড',
+    punjabi: 'ਡਾਊਨਲੋਡ',
+    odia: 'ଡାଉନଲୋଡ୍',
+    assamese: 'ডাউনলোড',
+    konkani: 'डाउनलोड',
+    nepali: 'डाउनलोड',
+    meitei: 'ডাউনলোড',
+    mizo: 'Download',
+    kashmiri: 'ڈاؤن لوڈ',
+    ladakhi: 'Download',
+  );
 
-  String get shareLabel =>
-      _regionalFallback('Share') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu => '\u0c37\u0c47\u0c30\u0c4d',
-        SupportedUiLanguage.hindi => '\u0936\u0947\u092f\u0930',
-        SupportedUiLanguage.english => 'Share',
-        SupportedUiLanguage.tamil => '\u0baa\u0b95\u0bbf\u0bb0\u0bcd',
-        SupportedUiLanguage.kannada => '\u0cb9\u0c82\u0c9a\u0cbf\u0c95\u0cc6',
-        SupportedUiLanguage.malayalam => '\u0d37\u0d46\u0d2f\u0d7c',
-        _ => _regionalFallback('Share') ?? 'Share',
-      };
+  String get shareLabel => localized(
+    telugu: 'షేర్',
+    english: 'Share',
+    hindi: 'शेयर',
+    tamil: 'பகிர்',
+    kannada: 'ಹಂಚಿಕೆ',
+    malayalam: 'ഷെയർ',
+    marathi: 'शेअर',
+    gujarati: 'શેર',
+    bengali: 'শেয়ার',
+    punjabi: 'ਸਾਂਝਾ ਕਰੋ',
+    odia: 'ସେୟାର',
+    assamese: 'শ্বেয়াৰ',
+    konkani: 'शेअर',
+    nepali: 'शेयर',
+    meitei: 'শেয়ার',
+    mizo: 'Share',
+    kashmiri: 'شیئر',
+    ladakhi: 'Share',
+  );
 
   String get freeExportWithPhotoTitle => localized(
     telugu: 'ఫోటో, పేరు తో',
@@ -3941,301 +4144,404 @@ class AppStrings {
     ladakhi: 'ཚར།',
   );
 
-  String get profileTitle =>
-      _regionalFallback('Profile & Settings') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu =>
-          '\u0c2a\u0c4d\u0c30\u0c4a\u0c2b\u0c48\u0c32\u0c4d & \u0c38\u0c46\u0c1f\u0c4d\u0c1f\u0c3f\u0c02\u0c17\u0c4d\u0c38\u0c4d',
-        SupportedUiLanguage.hindi =>
-          '\u092a\u094d\u0930\u094b\u092b\u093e\u0907\u0932 \u0914\u0930 \u0938\u0947\u091f\u093f\u0902\u0917\u094d\u0938',
-        SupportedUiLanguage.english => 'Profile & Settings',
-        SupportedUiLanguage.tamil =>
-          '\u0b9a\u0bc1\u0baf\u0bb5\u0bbf\u0bb5\u0bb0\u0bae\u0bcd & \u0b85\u0bae\u0bc8\u0baa\u0bcd\u0baa\u0bc1\u0b95\u0bb3\u0bcd',
-        SupportedUiLanguage.kannada =>
-          '\u0caa\u0ccd\u0cb0\u0cca\u0cab\u0cc8\u0cb2\u0ccd \u0cae\u0ca4\u0ccd\u0ca4\u0cc1 \u0cb8\u0cc6\u0c9f\u0ccd\u0c9f\u0cbf\u0c82\u0c97\u0ccd\u0cb8\u0ccd',
-        SupportedUiLanguage.malayalam =>
-          '\u0d2a\u0d4d\u0d30\u0d4a\u0d2b\u0d48\u0d7d & \u0d38\u0d46\u0d31\u0d4d\u0d31\u0d3f\u0d02\u0d17\u0d4d\u0d38\u0d4d',
-        _ => 'Profile & Settings',
-      };
+    String get profileTitle => localized(
+    telugu: 'ప్రొఫైల్ & సెట్టింగ్స్',
+    english: 'Profile & Settings',
+    hindi: 'प्रोफाइल और सेटिंग्स',
+    tamil: 'சுயவிவரம் & அமைப்புகள்',
+    kannada: 'ಪ್ರೊಫೈಲ್ ಮತ್ತು ಸೆಟ್ಟಿಂಗ್ಸ್',
+    malayalam: 'പ്രൊഫൈൽ & സെറ്റിംഗ്സ്',
+    marathi: 'प्रोफाइल आणि सेटिंग्स',
+    gujarati: 'પ્રોફાઇલ અને સેટિંગ્સ',
+    bengali: 'প্রোফাইল ও সেটিংস',
+    punjabi: 'ਪ੍ਰੋਫਾਈਲ ਅਤੇ ਸੈਟਿੰਗਾਂ',
+    odia: 'ପ୍ରୋଫାଇଲ୍ ଓ ସେଟିଂସ୍',
+    assamese: 'প্ৰফাইল আৰু ছেটিংছ',
+    konkani: 'प्रोफाइल आनी सेटिंग्स',
+    nepali: 'प्रोफाइल र सेटिङहरू',
+    meitei: 'Profile অমসুং Settings',
+    mizo: 'Profile & Settings',
+    kashmiri: 'پروفائل اور سیٹنگز',
+    ladakhi: 'Profile & Settings',
+  );
 
-  String get accountSection =>
-      _regionalFallback('Account') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu => '\u0c05\u0c15\u0c4c\u0c02\u0c1f\u0c4d',
-        SupportedUiLanguage.hindi => '\u0905\u0915\u093e\u0909\u0902\u091f',
-        SupportedUiLanguage.english => 'Account',
-        SupportedUiLanguage.tamil => '\u0b95\u0ba3\u0b95\u0bcd\u0b95\u0bc1',
-        SupportedUiLanguage.kannada => '\u0c96\u0cbe\u0ca4\u0cc6',
-        SupportedUiLanguage.malayalam =>
-          '\u0d05\u0d15\u0d4d\u0d15\u0d57\u0d23\u0d4d\u0d1f\u0d4d',
-        _ => 'Account',
-      };
+  String get accountSection => localized(
+    telugu: 'అకౌంట్',
+    english: 'Account',
+    hindi: 'अकाउंट',
+    tamil: 'கணக்கு',
+    kannada: 'ಖಾತೆ',
+    malayalam: 'അക്കൗണ്ട്',
+    marathi: 'खाते',
+    gujarati: 'એકાઉન્ટ',
+    bengali: 'অ্যাকাউন্ট',
+    punjabi: 'ਖਾਤਾ',
+    odia: 'ଆକାଉଣ୍ଟ',
+    assamese: 'একাউণ্ট',
+    konkani: 'खातें',
+    nepali: 'खाता',
+    meitei: 'একাউন্ট',
+    mizo: 'Account',
+    kashmiri: 'اکاؤنٹ',
+    ladakhi: 'Account',
+  );
 
-  String get appSettingsSection =>
-      _regionalFallback('App Settings') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu =>
-          '\u0c2f\u0c3e\u0c2a\u0c4d \u0c38\u0c46\u0c1f\u0c4d\u0c1f\u0c3f\u0c02\u0c17\u0c4d\u0c38\u0c4d',
-        SupportedUiLanguage.hindi =>
-          '\u090f\u092a \u0938\u0947\u091f\u093f\u0902\u0917\u094d\u0938',
-        SupportedUiLanguage.english => 'App Settings',
-        SupportedUiLanguage.tamil =>
-          '\u0b86\u0baa\u0bcd \u0b85\u0bae\u0bc8\u0baa\u0bcd\u0baa\u0bc1\u0b95\u0bb3\u0bcd',
-        SupportedUiLanguage.kannada =>
-          '\u0c86\u0caa\u0ccd \u0cb8\u0cc6\u0c9f\u0ccd\u0c9f\u0cbf\u0c82\u0c97\u0ccd\u0cb8\u0ccd',
-        SupportedUiLanguage.malayalam =>
-          '\u0d06\u0d2a\u0d4d\u0d2a\u0d4d \u0d38\u0d46\u0d31\u0d4d\u0d31\u0d3f\u0d02\u0d17\u0d4d\u0d38\u0d4d',
-        _ => 'App Settings',
-      };
+  String get appSettingsSection => localized(
+    telugu: 'యాప్ సెట్టింగ్స్',
+    english: 'App Settings',
+    hindi: 'एप सेटिंग्स',
+    tamil: 'ஆப் அமைப்புகள்',
+    kannada: 'ಆಪ್ ಸೆಟ್ಟಿಂಗ್ಸ್',
+    malayalam: 'ആപ്പ് സെറ്റിംഗ്സ്',
+    marathi: 'अ‍ॅप सेटिंग्ज',
+    gujarati: 'એપ સેટિંગ્સ',
+    bengali: 'অ্যাপ সেটিংস',
+    punjabi: 'ਐਪ ਸੈਟਿੰਗਾਂ',
+    odia: 'ଆପ୍ ସେଟିଂସ୍',
+    assamese: 'এপ ছেটিংছ',
+    konkani: 'ऍप सेटिंग्स',
+    nepali: 'एप सेटिङहरू',
+    meitei: 'এপ সেটিংস',
+    mizo: 'App settings',
+    kashmiri: 'ایپ سیٹنگز',
+    ladakhi: 'App settings',
+  );
 
-  String get supportSection =>
-      _regionalFallback('Support') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu =>
-          '\u0c38\u0c2a\u0c4b\u0c30\u0c4d\u0c1f\u0c4d',
-        SupportedUiLanguage.hindi => '\u0938\u092a\u094b\u0930\u094d\u091f',
-        SupportedUiLanguage.english => 'Support',
-        SupportedUiLanguage.tamil => '\u0b86\u0ba4\u0bb0\u0bb5\u0bc1',
-        SupportedUiLanguage.kannada => '\u0cb8\u0cb9\u0cbe\u0caf',
-        SupportedUiLanguage.malayalam => '\u0d38\u0d39\u0d3e\u0d2f\u0d02',
-        _ => 'Support',
-      };
+  String get supportSection => localized(
+    telugu: 'సపోర్ట్',
+    english: 'Support',
+    hindi: 'सपोर्ट',
+    tamil: 'ஆதரவு',
+    kannada: 'ಸಹಾಯ',
+    malayalam: 'സഹായം',
+    marathi: 'सपोर्ट',
+    gujarati: 'સપોર્ટ',
+    bengali: 'সাপোর্ট',
+    punjabi: 'ਸਪੋਰਟ',
+    odia: 'ସପୋର୍ଟ',
+    assamese: 'সমৰ্থন',
+    konkani: 'सपोर्ट',
+    nepali: 'सपोर्ट',
+    meitei: 'সাপোর্ট',
+    mizo: 'Support',
+    kashmiri: 'سپورٹ',
+    ladakhi: 'Support',
+  );
 
-  String get languageOption =>
-      _regionalFallback('Language') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu => '\u0c2d\u0c3e\u0c37',
-        SupportedUiLanguage.hindi => '\u092d\u093e\u0937\u093e',
-        SupportedUiLanguage.english => 'Language',
-        SupportedUiLanguage.tamil => '\u0bae\u0bca\u0bb4\u0bbf',
-        SupportedUiLanguage.kannada => '\u0cad\u0cbe\u0cb7\u0cc6',
-        SupportedUiLanguage.malayalam => '\u0d2d\u0d3e\u0d37',
-        _ => 'Language',
-      };
+  String get languageOption => localized(
+    telugu: 'భాష',
+    english: 'Language',
+    hindi: 'भाषा',
+    tamil: 'மொழி',
+    kannada: 'ಭಾಷೆ',
+    malayalam: 'ഭാഷ',
+    marathi: 'भाषा',
+    gujarati: 'ભાષા',
+    bengali: 'ভাষা',
+    punjabi: 'ਭਾਸ਼ਾ',
+    odia: 'ଭାଷା',
+    assamese: 'ভাষা',
+    konkani: 'भास',
+    nepali: 'भाषा',
+    meitei: 'লোল',
+    mizo: 'Tawng',
+    kashmiri: 'زبان',
+    ladakhi: 'Language',
+  );
 
-  String get languageOptionSubtitle =>
-      _regionalFallback('Choose your app language') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu =>
-          '\u0c2e\u0c40 app \u0c2d\u0c3e\u0c37\u0c28\u0c41 \u0c0e\u0c02\u0c1a\u0c41\u0c15\u0c4b\u0c02\u0c21\u0c3f',
-        SupportedUiLanguage.hindi =>
-          '\u0905\u092a\u0928\u0940 app language \u091a\u0941\u0928\u0947\u0902',
-        SupportedUiLanguage.english => 'Choose your app language',
-        SupportedUiLanguage.tamil =>
-          '\u0b89\u0b99\u0bcd\u0b95\u0bb3\u0bcd app \u0bae\u0bca\u0bb4\u0bbf\u0baf\u0bc8 \u0ba4\u0bc7\u0bb0\u0bcd\u0bb5\u0bc1 \u0b9a\u0bc6\u0baf\u0bcd\u0baf\u0bc1\u0b99\u0bcd\u0b95\u0bb3\u0bcd',
-        SupportedUiLanguage.kannada =>
-          '\u0ca8\u0cbf\u0cae\u0ccd\u0cae app \u0cad\u0bbe\u0cb7\u0cc6\u0caf\u0ca8\u0ccd\u0ca8\u0cc1 \u0c86\u0caf\u0ccd\u0c95\u0cc6\u0cae\u0abe\u0ca1\u0cbf',
-        SupportedUiLanguage.malayalam =>
-          '\u0d28\u0d3f\u0d19\u0d4d\u0d19\u0d33\u0d41\u0d1f\u0d46 app \u0d2d\u0d3e\u0d37 \u0d24\u0d3f\u0d30\u0d1e\u0d4d\u0d1e\u0d46\u0d1f\u0d41\u0d15\u0d4d\u0d15\u0d42',
-        _ => 'Choose your app language',
-      };
+  String get languageOptionSubtitle => localized(
+    telugu: 'మీ app భాషను ఎంచుకోండి',
+    english: 'Choose your app language',
+    hindi: 'अपनी app language चुनें',
+    tamil: 'உங்கள் app மொழியை தேர்வு செய்யுங்கள்',
+    kannada: 'ನಿಮ್ಮ app ಭாಷೆಯನ್ನು ಆಯ್ಕೆಮાಡಿ',
+    malayalam: 'നിങ്ങളുടെ app ഭാഷ തിരഞ്ഞെടുക്കൂ',
+    marathi: 'तुमची अ‍ॅप भाषा निवडा',
+    gujarati: 'તમારી એપ ભાષા પસંદ કરો',
+    bengali: 'আপনার অ্যাপের ভাষা বেছে নিন',
+    punjabi: 'ਆਪਣੀ ਐਪ ਭਾਸ਼ਾ ਚੁਣੋ',
+    odia: 'ଆପଣଙ୍କ ଆପ୍ ଭାଷା ବାଛନ୍ତୁ',
+    assamese: 'আপোনাৰ এপৰ ভাষা বাছক',
+    konkani: 'तुमची ऍप भास निवडात',
+    nepali: 'आफ्नो एप भाषा छान्नुहोस्',
+    meitei: 'নহাক্কী এপ লোল খনবিয়ু',
+    mizo: 'I app tawng thlang rawh',
+    kashmiri: 'اپنی ایپ زبان منتخب کریں',
+    ladakhi: 'App language འདེམས།',
+  );
 
-  String get subscriptionOption =>
-      _regionalFallback('Subscription') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu =>
-          '\u0c38\u0c2c\u0c4d\u200c\u0c38\u0c4d\u0c15\u0c4d\u0c30\u0c3f\u0c2a\u0c4d\u0c37\u0c28\u0c4d / \u0c2a\u0c4d\u0c32\u0c3e\u0c28\u0c4d\u0c32\u0c41',
-        SupportedUiLanguage.hindi =>
-          '\u0938\u092c\u094d\u0938\u094d\u0915\u094d\u0930\u093f\u092a\u094d\u0936\u0928 / \u092a\u094d\u0932\u093e\u0928',
-        SupportedUiLanguage.english => 'Subscription / Plans',
-        SupportedUiLanguage.tamil => '\u0b9a\u0ba8\u0bcd\u0ba4\u0bbe / Plans',
-        SupportedUiLanguage.kannada => '\u0c9a\u0c82\u0ca6\u0cbe / Plans',
-        SupportedUiLanguage.malayalam =>
-          '\u0d38\u0d2c\u0d4d\u0d38\u0d4d\u0d15\u0d4d\u0d30\u0d3f\u0d2a\u0d4d\u0d37\u0d7b / Plans',
-        _ => 'Subscription / Plans',
-      };
+  String get subscriptionOption => localized(
+    telugu: 'సబ్‌స్క్రిప్షన్ / ప్లాన్లు',
+    english: 'Subscription / Plans',
+    hindi: 'सब्स्क्रिप्शन / प्लान',
+    tamil: 'சந்தா / Plans',
+    kannada: 'ಚಂದಾ / Plans',
+    malayalam: 'സബ്സ്ക്രിപ്ഷൻ / Plans',
+    marathi: 'सदस्यता / प्लॅन्स',
+    gujarati: 'સબ્સ્ક્રિપ્શન / પ્લાન્સ',
+    bengali: 'সাবস্ক্রিপশন / প্ল্যান',
+    punjabi: 'ਗਾਹਕੀ / ਯੋਜਨਾਵਾਂ',
+    odia: 'ସବସ୍କ୍ରିପସନ୍ / ପ୍ଲାନ',
+    assamese: 'সদস্যতা / পৰিকল্পনা',
+    konkani: 'वर्गणी / योजना',
+    nepali: 'सदस्यता / योजनाहरू',
+    meitei: 'সবস্ক্রিপ্সন / প্লানশিং',
+    mizo: 'Subscription / Plans',
+    kashmiri: 'سَبسکِرپشَن / پَلان',
+    ladakhi: 'ཐོ་འགོད་ / འཆར་གཞི',
+  );
 
-  String get subscriptionSubtitle =>
-      _regionalFallback('Manage current plan and upgrades') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu =>
-          '\u0c2a\u0c4d\u0c30\u0c38\u0c4d\u0c24\u0c41\u0c24\u0c02 \u0c09\u0c28\u0c4d\u0c28 plan \u0c2e\u0c30\u0c3f\u0c2f\u0c41 upgrades',
-        SupportedUiLanguage.hindi =>
-          'Current plan \u0914\u0930 upgrades manage \u0915\u0930\u0947\u0902',
-        SupportedUiLanguage.english => 'Manage current plan and upgrades',
-        SupportedUiLanguage.tamil =>
-          '\u0ba4\u0bb1\u0bcd\u0baa\u0bcb\u0ba4\u0bc1\u0baf plan \u0bae\u0bb1\u0bcd\u0bb1\u0bc1\u0bae\u0bcd upgrades-\u0b90 manage \u0b9a\u0bc6\u0baf\u0bcd\u0baf\u0bb5\u0bc1\u0bae\u0bcd',
-        SupportedUiLanguage.kannada =>
-          '\u0cbf\u0caa\u0ccd\u0caa\u0cbf\u0ca8 current plan \u0cae\u0ca4\u0ccd\u0ca4\u0cc1 upgrades \u0ca8\u0ccd\u0ca8\u0cc1 manage \u0cae\u0cbe\u0ca1\u0cbf',
-        SupportedUiLanguage.malayalam =>
-          '\u0d28\u0d3f\u0d32\u0d35\u0d3f\u0d32\u0d41\u0d33\u0d4d\u0d33 plan \u0d09\u0d02 upgrades-\u0d09\u0d02 manage \u0d1a\u0d46\u0d2f\u0d4d\u0d2f\u0d41\u0d15',
-        _ => 'Manage current plan and upgrades',
-      };
+  String get subscriptionSubtitle => localized(
+    telugu: 'ప్రస్తుతం ఉన్న plan మరియు upgrades',
+    english: 'Manage current plan and upgrades',
+    hindi: 'Current plan और upgrades manage करें',
+    tamil: 'தற்போதுய plan மற்றும் upgrades-ஐ manage செய்யவும்',
+    kannada: 'ಿಪ್ಪಿನ current plan ಮತ್ತು upgrades ನ್ನು manage ಮಾಡಿ',
+    malayalam: 'നിലവിലുള്ള plan ഉം upgrades-ഉം manage ചെയ്യുക',
+    marathi: 'सध्याचा प्लॅन आणि अपग्रेड व्यवस्थापित करा',
+    gujarati: 'વર્તમાન પ્લાન અને અપગ્રેડ મેનેજ કરો',
+    bengali: 'বর্তমান প্ল্যান এবং আপগ্রেড পরিচালনা করুন',
+    punjabi: 'ਮੌਜੂਦਾ ਯੋਜਨਾ ਅਤੇ ਅੱਪਗ੍ਰੇਡਾਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ',
+    odia: 'ବର୍ତ୍ତମାନର ପ୍ଲାନ୍ ଏବଂ ଅପଗ୍ରେଡ୍ ପରିଚାଳନା କରନ୍ତୁ',
+    assamese: 'বৰ্তমানৰ পৰিকল্পনা আৰু আপগ্ৰেডসমূহ পৰিচালনা কৰক',
+    konkani: 'सद्याची योजना आनी अपग्रेड वेवस्थापीत करात',
+    nepali: 'हालको योजना र अपग्रेडहरू व्यवस्थापन गर्नुहोस्',
+    meitei: 'হৌজিক্কী প্লান অমসুং অপগ্রেতশিং য়েংশিনবীয়ু',
+    mizo: 'Tunlaia plan leh upgrade enkawlna',
+    kashmiri: 'مَوجوٗدٕ پَلان تہٕ اَپگریڈَس سَنبھالِو',
+    ladakhi: 'ད་ལྟའི་འཆར་གཞི་དང་ཡར་རྒྱས་བདག་གཉེར་གནང་',
+  );
 
-  String get permissionsOptionSubtitle =>
-      _regionalFallback('Photos, storage and other access') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu =>
-          'Photos, storage \u0c2e\u0c30\u0c3f\u0c2f\u0c41 \u0c07\u0c24\u0c30 access',
-        SupportedUiLanguage.hindi =>
-          'Photos, storage \u0914\u0930 other access',
-        SupportedUiLanguage.english => 'Photos, storage and other access',
-        SupportedUiLanguage.tamil =>
-          'Photos, storage \u0bae\u0bb1\u0bcd\u0bb1\u0bc1\u0bae\u0bcd \u0baa\u0bbf\u0bb1 access',
-        SupportedUiLanguage.kannada =>
-          'Photos, storage \u0cae\u0ca4\u0ccd\u0ca4\u0cc1 \u0c87\u0ca4\u0cb0 access',
-        SupportedUiLanguage.malayalam =>
-          'Photos, storage \u0d15\u0d42\u0d1f\u0d3e\u0d24\u0d46 \u0d2e\u0d31\u0d4d\u0d31 access',
-        _ => 'Photos, storage and other access',
-      };
+  String get permissionsOptionSubtitle => localized(
+    telugu: 'Photos, storage మరియు ఇతర access',
+    english: 'Photos, storage and other access',
+    hindi: 'Photos, storage और other access',
+    tamil: 'Photos, storage மற்றும் பிற access',
+    kannada: 'Photos, storage ಮತ್ತು ಇತರ access',
+    malayalam: 'Photos, storage കൂടാതെ മറ്റ access',
+    marathi: 'फोटो, स्टोरेज आणि इतर प्रवेश',
+    gujarati: 'ફોટા, સ્ટોરેજ અને અન્ય ઍક્સેસ',
+    bengali: 'ফটো, স্টোরেজ এবং অন্যান্য অ্যাক্সেস',
+    punjabi: 'ਫੋਟੋਆਂ, ਸਟੋਰੇਜ ਅਤੇ ਹੋਰ ਪਹੁੰਚ',
+    odia: 'ଫଟୋ, ଷ୍ଟୋରେଜ୍ ଏବଂ ଅନ୍ୟ ଆକ୍ସେସ୍',
+    assamese: 'ফটো, সংৰক্ষণ আৰু আন প্ৰৱেশাধিকাৰ',
+    konkani: 'फोटो, स्टोरेज आनी हेर प्रवेश',
+    nepali: 'फोटो, स्टोरेज र अन्य पहुँच',
+    meitei: 'ফোটো, স্টোরেজ অমসুং অতোপ্পা এক্সেস',
+    mizo: 'Photos, storage leh access dangte',
+    kashmiri: 'فوٹوز، اسٹوریج اور دیگر رسائی',
+    ladakhi: 'Photos, storage དང access གཞན།',
+  );
 
-  String get notificationsOptionSubtitle =>
-      _regionalFallback('Control alerts and updates') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu =>
-          'Alerts \u0c2e\u0c30\u0c3f\u0c2f\u0c41 updates \u0c28\u0c3f\u0c2f\u0c02\u0c24\u0c4d\u0c30\u0c3f\u0c02\u0c1a\u0c02\u0c21\u0c3f',
-        SupportedUiLanguage.hindi =>
-          'Alerts \u0914\u0930 updates \u0928\u093f\u092f\u0902\u0924\u094d\u0930\u093f\u0924 \u0915\u0930\u0947\u0902',
-        SupportedUiLanguage.english => 'Control alerts and updates',
-        SupportedUiLanguage.tamil =>
-          'Alerts \u0bae\u0bb1\u0bcd\u0bb1\u0bc1\u0bae\u0bcd updates-\u0b90 \u0b95\u0b9f\u0bcd\u0b9f\u0bc1\u0baa\u0bcd\u0baa\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4\u0bc1\u0b99\u0bcd\u0b95\u0bb3\u0bcd',
-        SupportedUiLanguage.kannada =>
-          'Alerts \u0cae\u0ca4\u0ccd\u0ca4\u0cc1 updates \u0ca8\u0cbf\u0caf\u0c82\u0ca4\u0ccd\u0cb0\u0cbf\u0cb8\u0cbf',
-        SupportedUiLanguage.malayalam =>
-          'Alerts \u0d09\u0d02 updates-\u0d09\u0d02 \u0d28\u0d3f\u0d2f\u0d28\u0d4d\u0d24\u0d4d\u0d30\u0d3f\u0d15\u0d4d\u0d15\u0d41\u0d15',
-        _ => 'Control alerts and updates',
-      };
+  String get notificationsOptionSubtitle => localized(
+    telugu: 'Alerts మరియు updates నియంత్రించండి',
+    english: 'Control alerts and updates',
+    hindi: 'Alerts और updates नियंत्रित करें',
+    tamil: 'Alerts மற்றும் updates-ஐ கட்டுப்படுத்துங்கள்',
+    kannada: 'Alerts ಮತ್ತು updates ನಿಯಂತ್ರಿಸಿ',
+    malayalam: 'Alerts ഉം updates-ഉം നിയന്ത്രിക്കുക',
+    marathi: 'सूचना आणि अपडेट्स नियंत्रित करा',
+    gujarati: 'ચેતવણીઓ અને અપડેટ્સ નિયંત્રિત કરો',
+    bengali: 'সতর্কতা ও আপডেট নিয়ন্ত্রণ করুন',
+    punjabi: 'ਅਲਰਟ ਅਤੇ ਅਪਡੇਟ ਕੰਟਰੋਲ ਕਰੋ',
+    odia: 'ସତର୍କତା ଏବଂ ଅପଡେଟ୍ ନିୟନ୍ତ୍ରଣ କରନ୍ତୁ',
+    assamese: 'সতৰ্কবাণী আৰু আপডেট নিয়ন্ত্ৰণ কৰক',
+    konkani: 'सूचना आनी अपडेट नियंत्रण करात',
+    nepali: 'सूचना र अपडेट नियन्त्रण गर्नुहोस्',
+    meitei: 'এলার্ট অমসুং আপডেট কন্ট্রোল তৌবিয়ু',
+    mizo: 'Alerts leh updates control rawh',
+    kashmiri: 'الرٹس اور اپ ڈیٹس کنٹرول کریں',
+    ladakhi: 'Alerts དང updates སྟངས་འཛིན།',
+  );
 
-  String get helpSupport =>
-      _regionalFallback('Help & Support') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu =>
-          '\u0c38\u0c39\u0c3e\u0c2f\u0c02 & \u0c38\u0c2a\u0c4b\u0c30\u0c4d\u0c1f\u0c4d',
-        SupportedUiLanguage.hindi =>
-          '\u092e\u0926\u0926 \u0914\u0930 \u0938\u092a\u094b\u0930\u094d\u091f',
-        SupportedUiLanguage.english => 'Help & Support',
-        SupportedUiLanguage.tamil => '\u0b89\u0ba4\u0bb5\u0bbf & Support',
-        SupportedUiLanguage.kannada => '\u0cb8\u0cb9\u0cbe\u0caf & Support',
-        SupportedUiLanguage.malayalam =>
-          '\u0d38\u0d39\u0d3e\u0d2f\u0d02 & Support',
-        _ => 'Help & Support',
-      };
+  String get helpSupport => localized(
+    telugu: 'సహాయం & సపోర్ట్',
+    english: 'Help & Support',
+    hindi: 'मदद और सपोर्ट',
+    tamil: 'உதவி & Support',
+    kannada: 'ಸಹಾಯ & Support',
+    malayalam: 'സഹായം & Support',
+    marathi: 'मदत आणि सपोर्ट',
+    gujarati: 'મદદ અને સપોર્ટ',
+    bengali: 'সহায়তা ও সাপোর্ট',
+    punjabi: 'ਮਦਦ ਅਤੇ ਸਪੋਰਟ',
+    odia: 'ସହାୟତା ଏବଂ ସପୋର୍ଟ',
+    assamese: 'সহায় আৰু সমৰ্থন',
+    konkani: 'मदत आनी सपोर्ट',
+    nepali: 'मद्दत र सपोर्ट',
+    meitei: 'মতেং অমসুং সাপোর্ট',
+    mizo: 'Tanpuina leh support',
+    kashmiri: 'مدد اور سپورٹ',
+    ladakhi: 'Help & Support',
+  );
 
-  String get helpSupportSubtitle =>
-      _regionalFallback('Get help and contact support') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu =>
-          '\u0c38\u0c39\u0c3e\u0c2f\u0c02 \u0c2a\u0c4a\u0c02\u0c26\u0c02\u0c21\u0c3f \u0c2e\u0c30\u0c3f\u0c2f\u0c41 support \u0c28\u0c41 \u0c38\u0c02\u0c2a\u0c4d\u0c30\u0c26\u0c3f\u0c02\u0c1a\u0c02\u0c21\u0c3f',
-        SupportedUiLanguage.hindi =>
-          '\u092e\u0926\u0926 \u0932\u0947\u0902 \u0914\u0930 support \u0938\u0947 \u0938\u0902\u092a\u0930\u094d\u0915 \u0915\u0930\u0947\u0902',
-        SupportedUiLanguage.english => 'Get help and contact support',
-        SupportedUiLanguage.tamil =>
-          '\u0b89\u0ba4\u0bb5\u0bbf \u0baa\u0bc6\u0bb1\u0bcd\u0bb1\u0bc1 support-\u0b90 \u0ba4\u0bca\u0b9f\u0bb0\u0bcd\u0baa\u0bc1 \u0b95\u0bca\u0bb3\u0bcd\u0bb3\u0bc1\u0b99\u0bcd\u0b95\u0bb3\u0bcd',
-        SupportedUiLanguage.kannada =>
-          '\u0cb8\u0cb9\u0cbe\u0caf \u0caa\u0ca1\u0cc6\u0ca6\u0cc1 support \u0ca8\u0cbf\u0c82\u0ca6 \u0cb8\u0c82\u0caa\u0cb0\u0ccd\u0c95 \u0cae\u0cbe\u0ca1\u0cbf',
-        SupportedUiLanguage.malayalam =>
-          '\u0d38\u0d39\u0d3e\u0d2f\u0d02 \u0d32\u0d2d\u0d3f\u0d15\u0d4d\u0d15\u0d42 \u0d15\u0d42\u0d1f\u0d3e\u0d24\u0d46 support-\u0d28\u0d47\u0d1f\u0d4d\u0d1f\u0d3f \u0d2c\u0d28\u0d4d\u0d27\u0d2a\u0d46\u0d1f\u0d41\u0d15',
-        _ => 'Get help and contact support',
-      };
+  String get helpSupportSubtitle => localized(
+    telugu: 'సహాయం పొందండి మరియు support ను సంప్రదించండి',
+    english: 'Get help and contact support',
+    hindi: 'मदद लें और support से संपर्क करें',
+    tamil: 'உதவி பெற்று support-ஐ தொடர்பு கொள்ளுங்கள்',
+    kannada: 'ಸಹಾಯ ಪಡೆದು support ನಿಂದ ಸಂಪರ್ಕ ಮಾಡಿ',
+    malayalam: 'സഹായം ലഭിക്കൂ കൂടാതെ support-നേട്ടി ബന്ധപെടുക',
+    marathi: 'मदत घ्या आणि सपोर्टशी संपर्क करा',
+    gujarati: 'મદદ મેળવો અને સપોર્ટનો સંપર્ક કરો',
+    bengali: 'সহায়তা নিন এবং সাপোর্টে যোগাযোগ করুন',
+    punjabi: 'ਮਦਦ ਲਵੋ ਅਤੇ ਸਪੋਰਟ ਨਾਲ ਸੰਪਰਕ ਕਰੋ',
+    odia: 'ସହାୟତା ପ୍ରାପ୍ତ କରନ୍ତୁ ଏବଂ ସମର୍ଥନ ସହିତ ଯୋଗାଯୋଗ କରନ୍ତୁ',
+    assamese: 'সহায় লওক আৰু সমৰ্থনৰ সৈতে যোগাযোগ কৰক',
+    konkani: 'मदत घेवची आनी सपोर्टाक संपर्क करात',
+    nepali: 'सहयोग लिनुहोस् र समर्थन सम्पर्क गर्नुहोस्',
+    meitei: 'মতেং লৌবিয়ু অমসুং সাপোর্টদা পাও ফাওবিয়ু',
+    mizo: 'Tanpuina la la, support biak rawh',
+    kashmiri: 'مدد حاصل کریں اور سپورٹ سے رابطہ کریں',
+    ladakhi: 'Help ལེན། support ལ་འབྲེལ།',
+  );
 
-  String get aboutApp =>
-      _regionalFallback('About App') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu =>
-          '\u0c2f\u0c3e\u0c2a\u0c4d \u0c17\u0c41\u0c30\u0c3f\u0c02\u0c1a\u0c3f',
-        SupportedUiLanguage.hindi =>
-          '\u090f\u092a \u0915\u0947 \u092c\u093e\u0930\u0947 \u092e\u0947\u0902',
-        SupportedUiLanguage.english => 'About App',
-        SupportedUiLanguage.tamil => 'App \u0baa\u0bb1\u0bcd\u0bb1\u0bbf',
-        SupportedUiLanguage.kannada => 'App \u0cac\u0c97\u0ccd\u0c97\u0cc6',
-        SupportedUiLanguage.malayalam =>
-          'App-\u0d28\u0d46\u0d15\u0dcd\u0d15\u0d41\u0d31\u0d3f\u0d1a\u0d4d\u0d1a\u0d4d',
-        _ => 'About App',
-      };
+  String get aboutApp => localized(
+    telugu: 'యాప్ గురించి',
+    english: 'About App',
+    hindi: 'एप के बारे में',
+    tamil: 'App பற்றி',
+    kannada: 'App ಬಗ್ಗೆ',
+    malayalam: 'App-നെക෍കുറിച്ച്',
+    marathi: 'अ‍ॅप बद्दल',
+    gujarati: 'એપ વિશે',
+    bengali: 'অ্যাপ সম্পর্কে',
+    punjabi: 'ਐਪ ਬਾਰੇ',
+    odia: 'ଆପ୍ ବିଷୟରେ',
+    assamese: 'এপৰ বিষয়ে',
+    konkani: 'ऍप विशीं',
+    nepali: 'एपको बारेमा',
+    meitei: 'এপকী মরমদা',
+    mizo: 'App chungchang',
+    kashmiri: 'ایپ کے بارے میں',
+    ladakhi: 'App སྐོར།',
+  );
 
-  String get aboutAppSubtitle =>
-      _regionalFallback('App details and version info') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu =>
-          'App \u0c35\u0c3f\u0c35\u0c30\u0c3e\u0c32\u0c41 \u0c2e\u0c30\u0c3f\u0c2f\u0c41 version \u0c38\u0c2e\u0c3e\u0c1a\u0c3e\u0c30\u0c02',
-        SupportedUiLanguage.hindi => 'App details \u0914\u0930 version info',
-        SupportedUiLanguage.english => 'App details and version info',
-        SupportedUiLanguage.tamil =>
-          'App details \u0bae\u0bb1\u0bcd\u0bb1\u0bc1\u0bae\u0bcd version info',
-        SupportedUiLanguage.kannada =>
-          'App details \u0cae\u0ca4\u0ccd\u0ca4\u0cc1 version info',
-        SupportedUiLanguage.malayalam =>
-          'App details \u0d09\u0d02 version info-\u0d09\u0d02',
-        _ => 'App details and version info',
-      };
+  String get aboutAppSubtitle => localized(
+    telugu: 'App వివరాలు మరియు version సమాచారం',
+    english: 'App details and version info',
+    hindi: 'App details और version info',
+    tamil: 'App details மற்றும் version info',
+    kannada: 'App details ಮತ್ತು version info',
+    malayalam: 'App details ഉം version info-ഉം',
+    marathi: 'अ‍ॅप तपशील आणि आवृत्ती माहिती',
+    gujarati: 'એપ વિગતો અને વર્ઝન માહિતી',
+    bengali: 'অ্যাপের বিবরণ ও সংস্করণ তথ্য',
+    punjabi: 'ਐਪ ਵੇਰਵੇ ਅਤੇ ਵਰਜਨ ਜਾਣਕਾਰੀ',
+    odia: 'ଆପ୍ ବିବରଣୀ ଏବଂ ଭର୍ସନ ସୂଚନା',
+    assamese: 'এপৰ বিৱৰণ আৰু সংস্কৰণৰ তথ্য',
+    konkani: 'ऍप तपशील आनी आवृत्ती माहिती',
+    nepali: 'एप विवरण र संस्करण जानकारी',
+    meitei: 'এপকী মচাক অমসুং ভার্সনগী তথ্য',
+    mizo: 'App details leh version info',
+    kashmiri: 'ایپ کی تفصیل اور ورژن معلومات',
+    ladakhi: 'App details དང version info',
+  );
 
-  String get logout =>
-      _regionalFallback('Logout') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu =>
-          '\u0c32\u0c3e\u0c17\u0c4d \u0c05\u0c35\u0c41\u0c1f\u0c4d',
-        SupportedUiLanguage.hindi => '\u0932\u0949\u0917 \u0906\u0909\u091f',
-        SupportedUiLanguage.english => 'Logout',
-        SupportedUiLanguage.tamil =>
-          '\u0bb5\u0bc6\u0bb3\u0bbf\u0baf\u0bc7\u0bb1\u0bc1',
-        SupportedUiLanguage.kannada =>
-          '\u0cb2\u0cbe\u0c97\u0ccd\u0c85\u0cb5\u0cc1\u0c9f\u0ccd',
-        SupportedUiLanguage.malayalam =>
-          '\u0d32\u0d4b\u0d17\u0d4d\u0d05\u0d57\u0d1f\u0d4d',
-        _ => 'Logout',
-      };
+  String get logout => localized(
+    telugu: 'లాగ్ అవుట్',
+    english: 'Logout',
+    hindi: 'लॉग आउट',
+    tamil: 'வெளியேறு',
+    kannada: 'ಲಾಗ್ಅವುಟ್',
+    malayalam: 'ലോഗ്അൗട്',
+    marathi: 'लॉगआउट',
+    gujarati: 'લોગઆઉટ',
+    bengali: 'লগআউট',
+    punjabi: 'ਲਾਗਆਉਟ',
+    odia: 'ଲଗଆଉଟ୍',
+    assamese: 'লগআউট',
+    konkani: 'लॉगआउट',
+    nepali: 'लगआउट',
+    meitei: 'লগআউট',
+    mizo: 'Logout',
+    kashmiri: 'لاگ آؤٹ',
+    ladakhi: 'Logout',
+  );
 
-  String get logoutSubtitle =>
-      _regionalFallback('Sign out logic can be connected later') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu =>
-          'Sign out logic \u0c24\u0c30\u0c4d\u0c35\u0c3e\u0c24 connect \u0c05\u0c35\u0c41\u0c24\u0c41\u0c02\u0c26\u0c3f',
-        SupportedUiLanguage.hindi =>
-          'Sign out logic \u092c\u093e\u0926 \u092e\u0947\u0902 connect \u0939\u094b\u0917\u0940',
-        SupportedUiLanguage.english => 'Sign out logic can be connected later',
-        SupportedUiLanguage.tamil =>
-          'Sign out logic \u0baa\u0bbf\u0ba9\u0bcd\u0ba9\u0bb0\u0bcd connect \u0b9a\u0bc6\u0baf\u0bcd\u0baf\u0bb2\u0bbe\u0bae\u0bcd.',
-        SupportedUiLanguage.kannada =>
-          'Sign out logic \u0ca8\u0c82\u0ca4\u0cb0 connect \u0cae\u0cbe\u0ca1\u0cac\u0cb9\u0cc1\u0ca6\u0cc1.',
-        SupportedUiLanguage.malayalam =>
-          'Sign out logic \u0d2a\u0d3f\u0d28\u0d4d\u0d28\u0d40\u0d1f\u0d4d connect \u0d1a\u0d46\u0d2f\u0d4d\u0d2f\u0dbe\u0d35\u0d41\u0d28\u0d4d\u0d28\u0d24\u0d3e\u0d23\u0d4d.',
-        _ => 'Sign out logic can be connected later',
-      };
+  String get logoutSubtitle => localized(
+    telugu: 'Sign out logic తర్వాత connect అవుతుంది',
+    english: 'Sign out logic can be connected later',
+    hindi: 'Sign out logic बाद में connect होगी',
+    tamil: 'Sign out logic பின்னர் connect செய்யலாம்.',
+    kannada: 'Sign out logic ನಂತರ connect ಮಾಡಬಹುದು.',
+    malayalam: 'Sign out logic പിന്നീട് connect ചെയ്യ඾വുന്നതാണ്.',
+    marathi: 'साइन आउट लॉजिक नंतर जोडता येईल',
+    gujarati: 'સાઇન આઉટ લોજિક પછીથી જોડી શકાય છે',
+    bengali: 'সাইন আউট লজিক পরে সংযুক্ত করা যাবে',
+    punjabi: 'ਸਾਈਨ ਆਊਟ ਲਾਜਿਕ ਬਾਅਦ ਵਿੱਚ ਜੋੜਿਆ ਜਾ ਸਕਦਾ ਹੈ',
+    odia: 'ସାଇନ୍ ଆଉଟ୍ ଲଜିକ୍ ପରେ ସଂଯୋଗ କରାଯାଇପାରିବ',
+    assamese: 'ছাইন আউট লজিক পিছত সংযোগ কৰিব পাৰি',
+    konkani: 'साइन आउट लॉजिक उपरांत जोडूं येता',
+    nepali: 'साइन आउट तर्क पछि जोड्न सकिन्छ',
+    meitei: 'সাইন্ আউত তৌবা মতুংদা শম্নহনবা য়াই',
+    mizo: 'Sign out logic chu nakinah thlunzawm theih a ni',
+    kashmiri: 'سائن آوٗٹ لاجِک ہیٚکِو پَتہٕ جوڈِتھ',
+    ladakhi: 'ཕྱིར་འབུད་ཀྱི་རིམ་པ་རྗེས་སུ་སྦྲེལ་ཆོག',
+  );
 
-  String get languageSettingsTitle =>
-      _regionalFallback('Language Settings') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu =>
-          '\u0c2d\u0c3e\u0c37 \u0c38\u0c46\u0c1f\u0c4d\u0c1f\u0c3f\u0c02\u0c17\u0c4d\u0c38\u0c4d',
-        SupportedUiLanguage.hindi =>
-          '\u092d\u093e\u0937\u093e \u0938\u0947\u091f\u093f\u0902\u0917\u094d\u0938',
-        SupportedUiLanguage.english => 'Language Settings',
-        SupportedUiLanguage.tamil => '\u0bae\u0bca\u0bb4\u0bbf Settings',
-        SupportedUiLanguage.kannada => '\u0cad\u0bbe\u0cb7\u0cc6 Settings',
-        SupportedUiLanguage.malayalam => '\u0d2d\u0d3e\u0d37 Settings',
-        _ => 'Language Settings',
-      };
+  String get languageSettingsTitle => localized(
+    telugu: 'భాష సెట్టింగ్స్',
+    english: 'Language Settings',
+    hindi: 'भाषा सेटिंग्स',
+    tamil: 'மொழி Settings',
+    kannada: 'ಭாಷೆ Settings',
+    malayalam: 'ഭാഷ Settings',
+    marathi: 'भाषा सेटिंग्ज',
+    gujarati: 'ભાષા સેટિંગ્સ',
+    bengali: 'ভাষা সেটিংস',
+    punjabi: 'ਭਾਸ਼ਾ ਸੈਟਿੰਗਾਂ',
+    odia: 'ଭାଷା ସେଟିଂସ୍',
+    assamese: 'ভাষা ছেটিংছ',
+    konkani: 'भास सेटिंग्स',
+    nepali: 'भाषा सेटिङहरू',
+    meitei: 'লোল সেটিংস',
+    mizo: 'Tawng settings',
+    kashmiri: 'زبان کی سیٹنگز',
+    ladakhi: 'Language settings',
+  );
 
-  String get currentLanguageLabel =>
-      _regionalFallback('Current language') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu =>
-          '\u0c2a\u0c4d\u0c30\u0c38\u0c4d\u0c24\u0c41\u0c24 \u0c2d\u0c3e\u0c37',
-        SupportedUiLanguage.hindi =>
-          '\u0935\u0930\u094d\u0924\u092e\u093e\u0928 \u092d\u093e\u0937\u093e',
-        SupportedUiLanguage.english => 'Current language',
-        SupportedUiLanguage.tamil =>
-          '\u0ba4\u0bb1\u0bcd\u0baa\u0bcb\u0ba4\u0bc8\u0baf \u0bae\u0bca\u0bb4\u0bbf',
-        SupportedUiLanguage.kannada =>
-          '\u0caa\u0ccd\u0cb0\u0cb8\u0ccd\u0ca4\u0cc1\u0ca4 \u0cad\u0bbe\u0cb7\u0cc6',
-        SupportedUiLanguage.malayalam =>
-          '\u0d28\u0d3f\u0d32\u0d35\u0d3f\u0d32\u0d46 \u0d2d\u0d3e\u0d37',
-        _ => 'Current language',
-      };
+  String get currentLanguageLabel => localized(
+    telugu: 'ప్రస్తుత భాష',
+    english: 'Current language',
+    hindi: 'वर्तमान भाषा',
+    tamil: 'தற்போதைய மொழி',
+    kannada: 'ಪ್ರಸ್ತುತ ಭாಷೆ',
+    malayalam: 'നിലവിലെ ഭാഷ',
+    marathi: 'सध्याची भाषा',
+    gujarati: 'હાલની ભાષા',
+    bengali: 'বর্তমান ভাষা',
+    punjabi: 'ਮੌਜੂਦਾ ਭਾਸ਼ਾ',
+    odia: 'ବର୍ତ୍ତମାନ ଭାଷା',
+    assamese: 'বৰ্তমান ভাষা',
+    konkani: 'सध्याची भास',
+    nepali: 'हालको भाषा',
+    meitei: 'হৌজিক্কী লোল',
+    mizo: 'Tuna tawng',
+    kashmiri: 'موجودہ زبان',
+    ladakhi: 'ད་ལྟའི language',
+  );
 
-  String get saveApply =>
-      _regionalFallback('Save / Apply') ??
-      switch (language.supportedUiLanguage) {
-        SupportedUiLanguage.telugu =>
-          '\u0c38\u0c47\u0c35\u0c4d / \u0c05\u0c2a\u0c4d\u0c32\u0c48',
-        SupportedUiLanguage.hindi =>
-          '\u0938\u0947\u0935 / \u0905\u092a\u094d\u0932\u093e\u0908',
-        SupportedUiLanguage.english => 'Save / Apply',
-        SupportedUiLanguage.tamil => '\u0b9a\u0bc7\u0bae\u0bbf / Apply',
-        SupportedUiLanguage.kannada => '\u0c89\u0cb3\u0cbf\u0cb8\u0cbf / Apply',
-        SupportedUiLanguage.malayalam => '\u0d38\u0d47\u0d35\u0d4d / Apply',
-        _ => 'Save / Apply',
-      };
+  String get saveApply => localized(
+    telugu: 'సేవ్ / అప్లై',
+    english: 'Save / Apply',
+    hindi: 'सेव / अप्लाई',
+    tamil: 'சேமி / Apply',
+    kannada: 'ಉಳಿಸಿ / Apply',
+    malayalam: 'സേവ് / Apply',
+    marathi: 'जतन करा / लागू करा',
+    gujarati: 'સાચવો / લાગુ કરો',
+    bengali: 'সেভ / প্রয়োগ',
+    punjabi: 'ਸੇਵ / ਲਾਗੂ ਕਰੋ',
+    odia: 'ସେଭ୍ / ପ୍ରୟୋଗ',
+    assamese: 'সংৰক্ষণ / প্ৰয়োগ',
+    konkani: 'सेव्ह / लागू करात',
+    nepali: 'सेभ / लागू गर्नुहोस्',
+    meitei: 'সেভ / এপ্লাই',
+    mizo: 'Save / Apply',
+    kashmiri: 'محفوظ / لاگو کریں',
+    ladakhi: 'Save / Apply',
+  );
 
   String languageName(AppLanguage value) =>
       _sanitizeDisplayText(switch (value) {

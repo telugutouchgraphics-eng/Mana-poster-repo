@@ -2120,16 +2120,22 @@ class NotificationService {
     final prefix = switch (language) {
       AppLanguage.telugu => '$name గారు, ',
       AppLanguage.hindi => '$name जी, ',
+      AppLanguage.english => '$name, ',
       AppLanguage.tamil => '$name அவர்களே, ',
       AppLanguage.kannada => '$name ಅವರೇ, ',
+      AppLanguage.malayalam => '$name, ',
       AppLanguage.marathi => '$name जी, ',
       AppLanguage.gujarati => '$name જી, ',
+      AppLanguage.bengali => '$name বাবু, ',
       AppLanguage.punjabi => '$name ਜੀ, ',
       AppLanguage.odia => '$name ଆଜ୍ଞା, ',
       AppLanguage.assamese => '$name ডাঙৰীয়া, ',
+      AppLanguage.konkani => '$name बाब, ',
       AppLanguage.nepali => '$name जी, ',
+      AppLanguage.meitei => '$name, ',
+      AppLanguage.mizo => '$name, ',
       AppLanguage.kashmiri => '$name جناب, ',
-      _ => '$name, ',
+      AppLanguage.ladakhi => '$name, ',
     };
     return '$prefix$fallbackBody';
   }
@@ -2539,7 +2545,22 @@ class NotificationService {
     return switch (language.supportedUiLanguage) {
       SupportedUiLanguage.telugu => '$name గారు, $resolvedTitle!',
       SupportedUiLanguage.hindi => '$name जी, $resolvedTitle!',
-      _ => '$resolvedTitle, $name!',
+      SupportedUiLanguage.english => '$name, $resolvedTitle!',
+      SupportedUiLanguage.tamil => '$name அவர்களே, $resolvedTitle!',
+      SupportedUiLanguage.kannada => '$name ಅವರೇ, $resolvedTitle!',
+      SupportedUiLanguage.malayalam => '$name, $resolvedTitle!',
+      SupportedUiLanguage.marathi => '$name जी, $resolvedTitle!',
+      SupportedUiLanguage.gujarati => '$name જી, $resolvedTitle!',
+      SupportedUiLanguage.bengali => '$name বাবু, $resolvedTitle!',
+      SupportedUiLanguage.punjabi => '$name ਜੀ, $resolvedTitle!',
+      SupportedUiLanguage.odia => '$name ଆଜ୍ଞା, $resolvedTitle!',
+      SupportedUiLanguage.assamese => '$name ডাঙৰীয়া, $resolvedTitle!',
+      SupportedUiLanguage.konkani => '$name बाब, $resolvedTitle!',
+      SupportedUiLanguage.nepali => '$name जी, $resolvedTitle!',
+      SupportedUiLanguage.meitei => '$name, $resolvedTitle!',
+      SupportedUiLanguage.mizo => '$name, $resolvedTitle!',
+      SupportedUiLanguage.kashmiri => '$name جناب, $resolvedTitle!',
+      SupportedUiLanguage.ladakhi => '$name, $resolvedTitle!',
     };
   }
 
