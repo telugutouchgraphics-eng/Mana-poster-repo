@@ -282,7 +282,7 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
                   punjabi: 'ਸਥਾਨ ਸੇਵਾ ਬੰਦ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਜੀਪੀਐਸ ਚਾਲੂ ਕਰੋ।',
                   odia: 'ସ୍ଥାନ ସେବା ବନ୍ଦ ଅଛି। ଦୟାକରି ଜିପିଏସ୍ ଅନ୍ କରନ୍ତୁ।',
                   assamese: 'স্থান সেৱা বন্ধ হৈ আছে। জিপিএছ অন কৰক।',
-                  konkani: 'स्थान सेवा बंद आसा. उपकार करून जीपीएस चालू कराਤ.',
+                  konkani: 'स्थान सेवा बंद आसा. उपकार करून जीपीएस चालू करात.',
                   nepali: 'स्थान सेवा बन्द छ। कृपया जीपीएस सुरु गर्नुहोस्।',
                   meitei: 'মফমগী সর্বিস থিংলে। জিপিএস হাংদোকপীয়ু।',
                   mizo: 'Location service a inoff. Khawngaihin GPS on rawh.',
@@ -1889,22 +1889,21 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
                       children: [
                         Flexible(
                           child: Text(
-                            f.titleTelugu,
+                            PanchangamLocalization.festivalTitle(context, f.festivalIndex),
                             style: const TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.bold),
                           ),
                         ),
-                        if (f.badgeText != null)
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                            decoration: BoxDecoration(
-                              color: const Color(0xFFF59E0B),
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            child: Text(
-                              f.badgeText!,
-                              style: const TextStyle(color: Colors.black, fontSize: 10, fontWeight: FontWeight.bold),
-                            ),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFF59E0B),
+                            borderRadius: BorderRadius.circular(10),
                           ),
+                          child: Text(
+                            PanchangamLocalization.festivalBadge(context, f.daysAway),
+                            style: const TextStyle(color: Colors.black, fontSize: 10, fontWeight: FontWeight.bold),
+                          ),
+                        ),
                       ],
                     ),
                     const SizedBox(height: 4),
@@ -1914,7 +1913,7 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      f.significanceTelugu,
+                      PanchangamLocalization.festivalSignificance(context),
                       style: const TextStyle(color: Color(0xFFCBD5E1), fontSize: 12.5),
                     ),
                   ],

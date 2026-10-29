@@ -164,6 +164,8 @@ class FestivalEventData {
     required this.significanceTelugu,
     required this.significanceEnglish,
     this.badgeText,
+    this.festivalIndex = 0,
+    this.daysAway = 0,
   });
 
   final String titleTelugu;
@@ -172,6 +174,8 @@ class FestivalEventData {
   final String significanceTelugu;
   final String significanceEnglish;
   final String? badgeText;
+  final int festivalIndex;
+  final int daysAway;
 }
 
 /// User Birth Details Profile for Personalized Kundali & Horoscope

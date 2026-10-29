@@ -462,7 +462,7 @@ class _NotificationsCopy {
     odia: 'ଆପଣ ଏଠାରୁ କେଉଁ ଆପ୍ ସତର୍କତା ଗ୍ରହଣ କରିବାକୁ ଚାହାଁନ୍ତି ତାହା ବାଛନ୍ତୁ।',
     assamese: 'আপুনি ইয়াত কি কি এপ সতৰ্কবাৰ্তা পাব বিচাৰে বাছক।',
     konkani:
-        'तुमी हांगाच्याਨ खंयचीं अ‍ॅप शिटकावणी मेळोवंक सोदतात तें वेंचून काडात.',
+        'तुमी हांगाच्यान खंयचीं अ‍ॅप शिटकावणी मेळोवंक सोदतात तें वेंचून काडात.',
     nepali:
         'यहाँबाट तपाईं कुन एप अलर्टहरू प्राप्त गर्न चाहनुहुन्छ छनौट गर्नुहोस्।',
     meitei: 'Nangna aphaba app alert sing khallu.',
@@ -553,7 +553,7 @@ class _NotificationsCopy {
     meitei: 'Anouba posters',
     mizo: 'Poster thar',
     kashmiri: 'نٔوۍ پوسٹر',
-    ladakhi: 'པੋꯁཊར་གསར་པ།',
+    ladakhi: '\u0F54\u0F7C\u0F66\u0F4A\u0F62\u0F0B\u0F42\u0F66\u0F62\u0F0B\u0F54\u0F0D',
   );
 
   String get newPostersSubtitle => _localized(

@@ -1412,7 +1412,7 @@ static String detectingLocationTitle(BuildContext context) {
       assamese: 'জ্যোতিষ অন্তৰ্দৃষ্টি পৰম্পৰাগত বৈদিক নীতিৰ ওপৰত ভিত্তি কৰি আধ্যাত্মিক পথপ্ৰদৰ্শনৰ বাবেহে প্ৰদান কৰা হৈছে।',
       konkani: 'ज्योतिषीय म्हायती पारंपारीक वैदीक तत्वांचेर आदारिल्ल्या आसा. ह्यो खात्रीचीं भाकितां न्हय.',
       nepali: 'ज्योतिषीय अन्तर्दृष्टि केवल आध्यात्मिक मार्गदर्शनका लागि परम्परागत वैदिक सिद्धान्तहरूमा आधारित छन्।',
-      meitei: 'জ্যোতিষগী ৱাফমশিং অসি অরিবা বৈদিক কাংলোনদা য়ুম্ফم ওইরগা ইকায়খুম্নবগা লোয়ননা ফোংদোকপনি।',
+      meitei: 'জ্যোতিষগী ৱাফমশিং অসি অরিবা বৈদিক কাংলোনদা য়ুম্ফম ওইরগা ইকায়খুম্নবগা লোয়ননা ফোংদোকপনি।',
       mizo: 'Astrology hi hmasang Vedic zirtirna atanga lak a ni a, thutlukna lian tham atan chauh innghahna tling a ni lo.',
       kashmiri: 'جوتیش مولوٗماتھ چَھ صِرِف روٗحانی رَہنُمٲیی خٲطِر روایتی ویدِک اَصوٗلَن پؠٹھ مَبنی۔',
       ladakhi: 'སྐར་རྩིས་ཀྱི་ལམ་སྟོན་འདི་དད་པའི་ཆེད་དུ་ཡིན་པས་གལ་ཆེའི་ཐག་གཅོད་ཀྱི་གཞི་འཛིན་སར་མི་རུང།',
@@ -1847,4 +1847,12 @@ static String detectingLocationTitle(BuildContext context) {
       kashmiri: 'زَنٛم راشِ', ladakhi: 'སྐྱེས་རཱཤི',
     );
   }
+  static String festivalTitle(BuildContext context, int festivalIndex) =>
+      PanchangamAstronomicalTranslations.getFestival(context, festivalIndex);
+
+  static String festivalBadge(BuildContext context, int daysAway) =>
+      PanchangamAstronomicalTranslations.getFestivalBadge(context, daysAway);
+
+  static String festivalSignificance(BuildContext context) =>
+      PanchangamAstronomicalTranslations.getFestivalSignificance(context);
 }

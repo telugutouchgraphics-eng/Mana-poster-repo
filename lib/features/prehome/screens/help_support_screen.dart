@@ -656,7 +656,7 @@ class _HelpSupportCopy {
       AppLanguage.hindi: 'गोपनीयता और शर्तें',
       AppLanguage.tamil: 'தனியுரிமை மற்றும் விதிமுறைகள்',
       AppLanguage.kannada: 'ಗೌಪ್ಯತೆ ಮತ್ತು ನಿಯಮಗಳು',
-      AppLanguage.malayalam: 'സ്വകാര്യതയും നിబంధനകളും',
+      AppLanguage.malayalam: 'സ്വകാര്യതയും നിബന്ധനകളും',
       AppLanguage.marathi: 'गोपनीयता आणि अटी',
       AppLanguage.gujarati: 'ગોપનીયતા અને શરતો',
       AppLanguage.bengali: 'গোপনীয়তা এবং শর্তাবলী',
@@ -676,7 +676,7 @@ class _HelpSupportCopy {
           'செயலி தனியுரிமைக் கொள்கை மற்றும் பயன்பாட்டு விதிமுறைகளை இங்கே படிக்கவும்.',
       AppLanguage.kannada: 'ಆಪ್ ಗೌಪ್ಯತಾ ನೀತಿ ಮತ್ತು ಬಳಕೆಯ ನಿಯಮಗಳನ್ನು ಇಲ್ಲಿ ಓದಿ.',
       AppLanguage.malayalam:
-          'ആപ്പ് സ്വകാര്യതാ നയവും ഉപയോഗ നിబంధനകളും ഇവിടെ വായിക്കുക.',
+          'ആപ്പ് സ്വകാര്യതാ നയവും ഉപയോഗ നിബന്ധനകളും ഇവിടെ വായിക്കുക.',
       AppLanguage.marathi: 'अ‍ॅप गोपनीयता धोरण आणि वापराच्या अटी येथे वाचा.',
       AppLanguage.gujarati:
           'એપ્લિકેશન ગોપનીયતા નીતિ અને ઉપયોગની શરતો અહીં વાંચો.',
@@ -862,7 +862,7 @@ class _HelpSupportCopy {
       AppLanguage.punjabi: 'ਚੁਣਿਆ ਵਿਸ਼ਾ',
       AppLanguage.odia: 'ଚୟନିତ ବିଷୟ',
       AppLanguage.assamese: 'নিৰ্বাচিত বিষয়',
-      AppLanguage.konkani: 'वेंचून കാડिल्लो विशय',
+      AppLanguage.konkani: 'वेंचून काडिल्लो विशय',
       AppLanguage.nepali: 'चयनित विषय',
       AppLanguage.meitei: 'Selected topic',
       AppLanguage.mizo: 'Thupui thlan',

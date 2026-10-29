@@ -526,7 +526,7 @@ class _PermissionIntroCopy {
       AppLanguage.hindi: 'अपनी फ़ोटो लेने के लिए।',
       AppLanguage.tamil: 'உங்கள் புகைப்படத்தை எடுக்க.',
       AppLanguage.kannada: 'ನಿಮ್ಮ ಫೋಟೋ ಸೆರೆಹಿಡಿಯಲು.',
-      AppLanguage.malayalam: 'ನಿങ്ങളുടെ ഫോട്ടോ പകർത്താൻ.',
+      AppLanguage.malayalam: 'നിങ്ങളുടെ ഫോട്ടോ പകർത്താൻ.',
       AppLanguage.marathi: 'तुमचा फोटो काढण्यासाठी.',
       AppLanguage.gujarati: 'તમારો ફોટો પાડવા માટે.',
       AppLanguage.bengali: 'আপনার ছবি তুলতে।',

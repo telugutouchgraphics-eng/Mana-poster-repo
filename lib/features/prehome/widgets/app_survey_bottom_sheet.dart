@@ -590,7 +590,7 @@ class _AppSurveyBottomSheetState extends State<AppSurveyBottomSheet> {
         punjabi: 'ਵਾਧੂ ਫੀਡਬੈਕ / ਸੁਝਾਅ (ਵਿਕਲਪਿਕ)',
         odia: 'ଅତିରିକ୍ତ ମତାମତ / ପରାମର୍ଶ (ଐଚ୍ଛିକ)',
         assamese: 'অতিৰিক্ত মতামত / পৰামৰ্শ (ঐচ্ছিক)',
-        konkani: 'चડतीक प्रतिक्रिया / सुचोवणी (ऐच्छिक)',
+        konkani: 'चडतीक प्रतिक्रिया / सुचोवणी (ऐच्छिक)',
         nepali: 'थप प्रतिक्रिया / सुझावहरू (वैकल्पिक)',
         meitei: 'Additional feedback / suggestions (optional)',
         mizo: 'Ngaihdan dang / rawtna (optional)',

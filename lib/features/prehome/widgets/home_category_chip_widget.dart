@@ -1031,7 +1031,7 @@ String _subscriptionButtonLabelAppLocalized(BuildContext context) {
     gujarati: 'સબ્સ્ક્રાઇબ કરો',
     bengali: 'সাবস্ক্রাইব করুন',
     punjabi: 'ਗਾਹਕ ਬਣੋ',
-    odia: 'ସବସ୍କ੍ਰਾਈବ୍ କରନ୍ତୁ',
+    odia: 'ସବସ୍କ୍ରାଇବ୍ କରନ୍ତୁ',
     assamese: 'চাবস্ক্ৰাইব কৰক',
     konkani: 'वर्गणीदार जायात',
     nepali: 'सदस्यता लिनुहोस्',

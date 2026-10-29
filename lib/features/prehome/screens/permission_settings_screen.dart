@@ -692,7 +692,7 @@ class _PermissionCopy {
       AppLanguage.punjabi: 'ਸੈਟਿੰਗਾਂ ਤੋਂ ਫੋਟੋਆਂ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ।',
       AppLanguage.odia: 'ସେଟିଙ୍ଗରୁ ଫଟୋ ଅନୁମତି ଦିଅନ୍ତୁ।',
       AppLanguage.assamese: 'ছেটিংছৰ পৰা ফটোৰ অনুমতি দিয়ক।',
-      AppLanguage.konkani: 'मांडणींतल्याન फोटोंक परवांगी दियात.',
+      AppLanguage.konkani: 'मांडणींतल्यान फोटोंक परवांगी दियात.',
       AppLanguage.nepali: 'सेटिङबाट फोटोहरूलाई अनुमति दिनुहोस्।',
       AppLanguage.meitei: 'Settings tagi photos allow toubiyu.',
       AppLanguage.mizo: 'Settings aṭangin thlalak phalna pe rawh.',

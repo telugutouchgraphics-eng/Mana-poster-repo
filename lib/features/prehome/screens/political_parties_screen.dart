@@ -333,7 +333,7 @@ class _PoliticalPartiesScreenState extends State<PoliticalPartiesScreen> {
                                   nepali: 'छोड्नुहोस्',
                                   meitei: 'Houdokpidana thambiyu',
                                   mizo: 'Kalsan rawh',
-                                  kashmiri: 'ترٛٲవిو',
+                                  kashmiri: 'ترٛٲوِو',
                                   ladakhi: 'ཕྱིར་འཐེན།',
                                 ),
                               ),

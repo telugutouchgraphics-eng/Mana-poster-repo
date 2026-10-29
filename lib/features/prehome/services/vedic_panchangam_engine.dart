@@ -515,6 +515,7 @@ class VedicPanchangamEngine {
       final checkDate = fromDate.add(Duration(days: i));
       final p = calculatePanchangam(forDate: checkDate);
       if (p.specialOccasion != null) {
+        final fIdx = _detectFestivalIndex(p.tithiIndex, checkDate, p.masamIndex);
         list.add(FestivalEventData(
           titleTelugu: p.specialOccasion!,
           titleEnglish: p.specialOccasion!,
@@ -522,6 +523,8 @@ class VedicPanchangamEngine {
           significanceTelugu: 'వ్రతములు, పూజలకు మరియు దానధర్మాలకు అత్యంత పవిత్రమైన పుణ్యదినం.',
           significanceEnglish: 'Highly auspicious day for prayer, temple visits and charity.',
           badgeText: i == 0 ? 'ఈరోజు' : (i == 1 ? 'రేపు' : '$i రోజుల్లో'),
+          festivalIndex: fIdx,
+          daysAway: i,
         ));
       }
     }
@@ -671,6 +674,18 @@ class VedicPanchangamEngine {
     final ampm = dt.hour < 12 ? 'AM' : 'PM';
     final minute = dt.minute.toString().padLeft(2, '0');
     return '$hour:$minute $ampm';
+  }
+
+  static int _detectFestivalIndex(int tithi, DateTime dt, int masamIndex) {
+    if (tithi == 10 || tithi == 25) return 0;
+    if (tithi == 12 || tithi == 27) return 1;
+    if (tithi == 14) return masamIndex == 7 ? 2 : 3;
+    if (tithi == 29) return masamIndex == 6 ? 4 : 5;
+    if (tithi == 3 || tithi == 18) return 6;
+    if (dt.month == 1 && dt.day == 14) return 7;
+    if (dt.month == 1 && dt.day == 15) return 8;
+    if (dt.month == 1 && dt.day == 16) return 9;
+    return 0;
   }
 
   static String? _detectFestival(int tithi, DateTime dt, String masam, String paksham) {

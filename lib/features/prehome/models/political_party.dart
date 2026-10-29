@@ -383,7 +383,7 @@ const Map<String, Map<AppLanguage, String>> _localizedPartyNames =
         AppLanguage.tamil: 'பாட்டாளி மக்கள் கட்சி',
       },
       'vck': <AppLanguage, String>{
-        AppLanguage.telugu: 'విడுதలై చిరుతైగల్ కచ్చి',
+        AppLanguage.telugu: 'విడుతలై చిరుతైగల్ కచ్చి',
         AppLanguage.hindi: 'विदुथलाई चिरुथैगल कच्ची',
         AppLanguage.tamil: 'விடுதலை சிறுத்தைகள் கட்சி',
       },
@@ -491,7 +491,7 @@ const Map<String, Map<AppLanguage, String>> _localizedPartyNames =
         AppLanguage.marathi: 'राष्ट्रवादी काँग्रेस पक्ष - शरदचंद्र पवार',
       },
       'shs_ubt': <AppLanguage, String>{
-        AppLanguage.telugu: 'శివసేన (ఉద్ధవ్ బాలాసాహెబ్ ठाकरे)',
+        AppLanguage.telugu: 'శివసేన (ఉద్ధవ్ బాలాసాహెబ్ ఠాక్రే)',
         AppLanguage.hindi: 'शिवसेना (उद्धव बालासाहेब ठाकरे)',
         AppLanguage.marathi: 'शिवसेना (उद्धव बाळासाहेब ठाकरे)',
       },

@@ -83,7 +83,7 @@ Future<void> showSubscriptionExitVideoPromptIfAvailable(
         nepali: 'छोड्नुहोस्',
         meitei: 'Houdokpidana thambiyu',
         mizo: 'Kalsan rawh',
-        kashmiri: 'ترٛٲవిو',
+        kashmiri: 'ترٛٲوِو',
         ladakhi: 'ཕྱིར་འཐེན།',
       ),
       fallbackTitle: context.strings.localized(

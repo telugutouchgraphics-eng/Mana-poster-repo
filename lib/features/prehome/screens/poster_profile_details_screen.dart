@@ -2273,7 +2273,7 @@ class _PosterProfileDetailsScreenState
                         hindi: 'व्यापार टैगलाइन',
                         tamil: 'வணிக வாசகம்',
                         kannada: 'ವ್ಯವಹಾರದ ಟ್ಯಾಗ್‌ಲೈನ್',
-                        malayalam: 'ബിസിനസ്സ് ടാഗ്‌లైൻ',
+                        malayalam: 'ബിസിനസ്സ് ടാഗ്‌ലൈൻ',
                         marathi: 'व्यवसाय टॅगलाइन',
                         gujarati: 'વ્યવસાય ટેગલાઇન',
                         bengali: 'ব্যবসার ট্যাগলাইন',

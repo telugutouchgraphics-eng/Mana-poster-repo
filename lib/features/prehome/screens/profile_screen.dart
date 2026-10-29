@@ -2272,7 +2272,7 @@ class _ProfileCopy {
     bengali: 'পোস্টার বা সমস্যার রিপোর্ট করুন',
     punjabi: 'ਪੋਸਟਰ ਜਾਂ ਸਮੱਸਿਆ ਦੀ ਰਿਪੋਰਟ ਕਰੋ',
     odia: 'ପୋଷ୍ଟର କିମ୍ବା ସମସ୍ୟା ରିପୋର୍ଟ କରନ୍ତୁ',
-    assamese: 'পোষ্টাৰ বা समस्या ৰিপ’ৰ্ট কৰক',
+    assamese: 'পোষ্টাৰ বা সমস্যা ৰিপ’ৰ্ট কৰক',
     konkani: 'पोस्टर वा समस्येची तक्रार करात',
     nepali: 'पोस्टर वा समस्या रिपोर्ट गर्नुहोस्',
     meitei: 'Poster natraga afaba nattaba report toubiyu',

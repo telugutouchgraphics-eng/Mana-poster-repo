@@ -150,7 +150,7 @@ class _HomeHeroBannerState extends State<_HomeHeroBanner> {
                     assamese: 'অনুগ্ৰহ কৰি অলপ পিছত পুনৰ চেষ্টা কৰক।',
                     konkani: 'उपकार करून थोड्या वेळान परत यत्न करा.',
                     nepali: 'कृपया केही समयपछि पुन: प्रयास गर्नुहोस्।',
-                    meitei: 'চানবীদুना মতম খরা লৈরগা অমুক হন্না হোৎনবীয়ু।',
+                    meitei: 'চানবীদুনা মতম খরা লৈরগা অমুক হন্না হোৎনবীয়ু।',
                     mizo: 'Khawngaihin nakin deuhvah ti nawn leh rawh.',
                     kashmiri:
                         'مہر بانی کٔرِتھ کیٚنٛہہ کال پتہٕ دُوبارٕ کوٗشِش کٔرِو۔',

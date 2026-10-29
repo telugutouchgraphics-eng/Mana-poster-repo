@@ -1218,7 +1218,7 @@ class _PurchaseInvoicesCopy {
     bengali: 'প্রযোজ্য কর (GST)',
     punjabi: 'ਲਾਗੂ ਟੈਕਸ (GST)',
     odia: 'ପ୍ରଯୁଜ୍ୟ ଟ୍ୟାକ୍ସ (GST)',
-    assamese: 'প্ৰଯোজ্য কৰ (GST)',
+    assamese: 'প্ৰযোজ্য কৰ (GST)',
     konkani: 'लागू कर (GST)',
     nepali: 'लागू कर (GST)',
     meitei: 'চৎনবা তেক্স (GST)',
