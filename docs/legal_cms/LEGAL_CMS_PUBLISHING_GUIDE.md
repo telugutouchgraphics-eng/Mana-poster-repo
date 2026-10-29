@@ -30,3 +30,4 @@ The mobile Flutter app has already been updated with identical legal sections in
 - `LegalDocumentScreen` (`lib/features/prehome/screens/legal_document_screen.dart`) across **all 18 Indian languages**.
 - Contextual legal safety disclaimer on `DailyPanchangamScreen` (`lib/features/prehome/screens/daily_panchangam_screen.dart`).
 - Data wipe / control action buttons on `PersonalHoroscopeViewWidget` (`lib/features/prehome/widgets/personal_horoscope_view_widget.dart`).
+
