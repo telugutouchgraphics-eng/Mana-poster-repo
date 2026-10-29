@@ -223,8 +223,8 @@ class VedicPanchangamEngine {
     final paksham = tithiIndex < 15 ? 'శుక్ల పక్షం' : 'కృష్ణ పక్షం';
 
     // 10. Accurate Root-Finding for Tithi and Nakshatra Transition End-Times
-    final tithiEnd = _findTithiEndTime(sunrise, location, tithiIndex);
-    final nakEnd = _findNakshatraEndTime(sunrise, location, nakIndex);
+    final tithiResult = _findTithiEndTime(sunrise, location, tithiIndex);
+    final nakResult = _findNakshatraEndTime(sunrise, location, nakIndex);
 
     // 11. Muhurthams & Timings
     final rahu = _calculateRahuKalam(date.weekday, sunrise, sunset);
@@ -251,10 +251,10 @@ class VedicPanchangamEngine {
       masam: masam,
       paksham: paksham,
       tithi: _tithisTelugu[tithiIndex],
-      tithiEndTime: tithiEnd,
+      tithiEndTime: tithiResult.$4,
       vaaram: _weekdaysTelugu[date.weekday - 1],
       nakshatram: _nakshatrasTelugu[nakIndex],
-      nakshatraEndTime: nakEnd,
+      nakshatraEndTime: nakResult.$4,
       nakshatraPada: nakPada,
       yogam: _yogasTelugu[yogaIndex],
       karanam: _karanasTelugu[karanaIndex],
@@ -270,6 +270,23 @@ class VedicPanchangamEngine {
       brahmaMuhurtham: brahma,
       moonRasiIndex: moonRasi,
       specialOccasion: occasion,
+      samvatsaraIndex: samvatsaraIndex,
+      isUttarayanam: isUttarayanam,
+      solarMonthIndex: solarMonthIndex,
+      ruthuIndex: (solarMonthIndex ~/ 2) % 6,
+      masamIndex: solarMonthIndex,
+      isShukla: tithiIndex < 15,
+      tithiIndex: tithiIndex,
+      tithiEndDateTime: tithiResult.$1,
+      isTithiNextDaySunrise: tithiResult.$2,
+      isTithiTomorrow: tithiResult.$3,
+      nakshatraIndex: nakIndex,
+      nakshatraEndDateTime: nakResult.$1,
+      isNakshatraNextDaySunrise: nakResult.$2,
+      isNakshatraTomorrow: nakResult.$3,
+      yogaIndex: yogaIndex,
+      karanaIndex: karanaIndex,
+      weekdayIndex: date.weekday,
     );
   }
 
@@ -358,7 +375,7 @@ class VedicPanchangamEngine {
   }
 
   /// Numerical root-finding for exact minute of Tithi transition
-  static String _findTithiEndTime(DateTime sunrise, PanchangamLocation loc, int currentTithi) {
+  static (DateTime?, bool, bool, String) _findTithiEndTime(DateTime sunrise, PanchangamLocation loc, int currentTithi) {
     final targetAngle = ((currentTithi + 1) * 12.0) % 360.0;
     final sunriseUtc = TimezoneHelper.localToUtc(
       localDate: sunrise,
@@ -392,17 +409,17 @@ class VedicPanchangamEngine {
     }
 
     if (crossingTime == null) {
-      return 'మరుసటి రోజు సూర్యోదయం వరకు';
+      return (null, true, false, 'మరుసటి రోజు సూర్యోదయం వరకు');
     }
 
     if (crossingTime.day != sunrise.day) {
-      return 'రేపు ${_formatTime(crossingTime)} వరకు';
+      return (crossingTime, false, true, 'రేపు ${_formatTime(crossingTime)} వరకు');
     }
-    return '${_formatTime(crossingTime)} వరకు';
+    return (crossingTime, false, false, '${_formatTime(crossingTime)} వరకు');
   }
 
   /// Numerical root-finding for exact minute of Nakshatra transition
-  static String _findNakshatraEndTime(DateTime sunrise, PanchangamLocation loc, int currentNak) {
+  static (DateTime?, bool, bool, String) _findNakshatraEndTime(DateTime sunrise, PanchangamLocation loc, int currentNak) {
     const nakSpan = 360.0 / 27.0;
     final targetAngle = ((currentNak + 1) * nakSpan) % 360.0;
     final sunriseUtc = TimezoneHelper.localToUtc(
@@ -437,13 +454,13 @@ class VedicPanchangamEngine {
     }
 
     if (crossingTime == null) {
-      return 'మరుసటి రోజు సూర్యోదయం వరకు';
+      return (null, true, false, 'మరుసటి రోజు సూర్యోదయం వరకు');
     }
 
     if (crossingTime.day != sunrise.day) {
-      return 'రేపు ${_formatTime(crossingTime)} వరకు';
+      return (crossingTime, false, true, 'రేపు ${_formatTime(crossingTime)} వరకు');
     }
-    return '${_formatTime(crossingTime)} వరకు';
+    return (crossingTime, false, false, '${_formatTime(crossingTime)} వరకు');
   }
 
   static bool _angleCrosses(double a1, double a2, double target) {

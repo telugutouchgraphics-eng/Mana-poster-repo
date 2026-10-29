@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:mana_poster/app/localization/app_language.dart';
+import 'package:mana_poster/features/prehome/models/vedic_panchangam_data.dart';
+import 'package:mana_poster/features/prehome/screens/panchangam_astronomical_translations.dart';
 
 /// Centralized 18-Language Localization Helper for Panchangam & Horoscope
 class PanchangamLocalization {
@@ -1455,4 +1457,53 @@ class PanchangamLocalization {
       ladakhi: 'གནས་ཚུལ་བསུབ་པ',
     );
   }
+
+  // Astronomical Data Value Localizers
+  static String vaaramValue(BuildContext context, int weekday) =>
+      PanchangamAstronomicalTranslations.getVaaram(context, weekday);
+
+  static String samvatsaram(BuildContext context, int samvatsaraIndex) =>
+      PanchangamAstronomicalTranslations.getSamvatsaram(context, samvatsaraIndex);
+
+  static String ayanam(BuildContext context, bool isUttarayanam) =>
+      PanchangamAstronomicalTranslations.getAyanam(context, isUttarayanam);
+
+  static String ruthu(BuildContext context, int ruthuIndex) =>
+      PanchangamAstronomicalTranslations.getRuthu(context, ruthuIndex);
+
+  static String masam(BuildContext context, int masamIndex) =>
+      PanchangamAstronomicalTranslations.getMasam(context, masamIndex);
+
+  static String paksham(BuildContext context, bool isShukla) =>
+      PanchangamAstronomicalTranslations.getPaksham(context, isShukla);
+
+  static String tithiValue(BuildContext context, int tithiIndex) =>
+      PanchangamAstronomicalTranslations.getTithi(context, tithiIndex);
+
+  static String nakshatramValue(BuildContext context, int nakshatraIndex) =>
+      PanchangamAstronomicalTranslations.getNakshatram(context, nakshatraIndex);
+
+  static String yogamValue(BuildContext context, int yogaIndex) =>
+      PanchangamAstronomicalTranslations.getYogam(context, yogaIndex);
+
+  static String karanamValue(BuildContext context, int karanaIndex) =>
+      PanchangamAstronomicalTranslations.getKaranam(context, karanaIndex);
+
+  static String formatEndTime(
+    BuildContext context, {
+    DateTime? time,
+    bool isNextDaySunrise = false,
+    bool isTomorrow = false,
+    String fallback = '',
+  }) =>
+      PanchangamAstronomicalTranslations.formatEndTime(
+        context,
+        time: time,
+        isNextDaySunrise: isNextDaySunrise,
+        isTomorrow: isTomorrow,
+        fallback: fallback,
+      );
+
+  static String locationName(BuildContext context, PanchangamLocation location) =>
+      PanchangamAstronomicalTranslations.getLocationName(context, location);
 }

@@ -543,6 +543,17 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
     if (_isSharing || _panchangam == null) return;
     final panchangam = _panchangam!;
     final strings = context.strings;
+    final locSamvatsaram = PanchangamLocalization.samvatsaram(context, panchangam.samvatsaraIndex);
+    final locTithi = PanchangamLocalization.tithiValue(context, panchangam.tithiIndex);
+    final locTithiEnd = PanchangamLocalization.formatEndTime(
+      context,
+      time: panchangam.tithiEndDateTime,
+      isNextDaySunrise: panchangam.isTithiNextDaySunrise,
+      isTomorrow: panchangam.isTithiTomorrow,
+      fallback: panchangam.tithiEndTime,
+    );
+    final locNakshatram = PanchangamLocalization.nakshatramValue(context, panchangam.nakshatraIndex);
+
     setState(() => _isSharing = true);
 
     try {
@@ -557,111 +568,111 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
       await file.writeAsBytes(imageBytes);
 
       final shareText = strings.localized(
-        telugu: '🚩 నేటి శుభ పంచాంగం & రాశి ఫలాలు (${panchangam.samvatsaram})\n'
-            '📅 తిథి: ${panchangam.tithi} (${panchangam.tithiEndTime})\n'
-            '⭐ నక్షత్రం: ${panchangam.nakshatram} (${panchangam.nakshatraPada}వ పాదం)\n'
+        telugu: '🚩 నేటి శుభ పంచాంగం & రాశి ఫలాలు ($locSamvatsaram)\n'
+            '📅 తిథి: $locTithi ($locTithiEnd)\n'
+            '⭐ నక్షత్రం: $locNakshatram (${panchangam.nakshatraPada}వ పాదం)\n'
             '✨ అభిజిత్ ముహూర్తం: ${panchangam.abhijitMuhurtham}\n'
             '⚠️ రాహు కాలం: ${panchangam.rahuKalam}\n\n'
             'డౌన్‌లోడ్ చేయండి: Mana Poster App',
-        english: '🚩 Daily Vedic Panchangam & Horoscope (${panchangam.samvatsaram})\n'
-            '📅 Tithi: ${panchangam.tithi} (${panchangam.tithiEndTime})\n'
-            '⭐ Nakshatra: ${panchangam.nakshatram} (Pada ${panchangam.nakshatraPada})\n'
+        english: '🚩 Daily Vedic Panchangam & Horoscope ($locSamvatsaram)\n'
+            '📅 Tithi: $locTithi ($locTithiEnd)\n'
+            '⭐ Nakshatra: $locNakshatram (Pada ${panchangam.nakshatraPada})\n'
             '✨ Abhijit Muhurtham: ${panchangam.abhijitMuhurtham}\n'
             '⚠️ Rahu Kalam: ${panchangam.rahuKalam}\n\n'
             'Download: Mana Poster App',
-        hindi: '🚩 आज का शुभ पंचांग और राशिफल (${panchangam.samvatsaram})\n'
-            '📅 तिथि: ${panchangam.tithi} (${panchangam.tithiEndTime})\n'
-            '⭐ नक्षत्र: ${panchangam.nakshatram} (${panchangam.nakshatraPada}वां पद)\n'
+        hindi: '🚩 आज का शुभ पंचांग और राशिफल ($locSamvatsaram)\n'
+            '📅 तिथि: $locTithi ($locTithiEnd)\n'
+            '⭐ नक्षत्र: $locNakshatram (${panchangam.nakshatraPada}वां पद)\n'
             '✨ अभिजित मुहूर्त: ${panchangam.abhijitMuhurtham}\n'
             '⚠️ राहु काल: ${panchangam.rahuKalam}\n\n'
             'डाउनलोड करें: Mana Poster App',
-        tamil: '🚩 இன்றைய சுப பஞ்சாங்கம் & ராசி பலன்கள் (${panchangam.samvatsaram})\n'
-            '📅 திதி: ${panchangam.tithi} (${panchangam.tithiEndTime})\n'
-            '⭐ நட்சத்திரம்: ${panchangam.nakshatram} (${panchangam.nakshatraPada}-ம் பாதம்)\n'
+        tamil: '🚩 இன்றைய சுப பஞ்சாங்கம் & ராசி பலன்கள் ($locSamvatsaram)\n'
+            '📅 திதி: $locTithi ($locTithiEnd)\n'
+            '⭐ நட்சத்திரம்: $locNakshatram (${panchangam.nakshatraPada}-ம் பாதம்)\n'
             '✨ அபிஜித் முகூர்த்தம்: ${panchangam.abhijitMuhurtham}\n'
             '⚠️ ராகு காலம்: ${panchangam.rahuKalam}\n\n'
             'பதிவிறக்கம் செய்யுங்கள்: Mana Poster App',
-        kannada: '🚩 ಇಂದಿನ ಶುಭ ಪಂಚಾಂಗ ಮತ್ತು ರಾಶಿ ಫಲಗಳು (${panchangam.samvatsaram})\n'
-            '📅 ತಿಥಿ: ${panchangam.tithi} (${panchangam.tithiEndTime})\n'
-            '⭐ ನಕ್ಷತ್ರ: ${panchangam.nakshatram} (${panchangam.nakshatraPada}ನೇ ಪಾದ)\n'
+        kannada: '🚩 ಇಂದಿನ ಶುಭ ಪಂಚಾಂಗ ಮತ್ತು ರಾಶಿ ಫಲಗಳು ($locSamvatsaram)\n'
+            '📅 ತಿಥಿ: $locTithi ($locTithiEnd)\n'
+            '⭐ ನಕ್ಷತ್ರ: $locNakshatram (${panchangam.nakshatraPada}ನೇ ಪಾದ)\n'
             '✨ ಅಭಿಜಿತ್ ಮುಹೂರ್ತ: ${panchangam.abhijitMuhurtham}\n'
             '⚠️ ರಾಹು ಕಾಲ: ${panchangam.rahuKalam}\n\n'
             'ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ: Mana Poster App',
-        malayalam: '🚩 ഇന്നത്തെ ശുഭ പഞ്ചാംഗം & രാശിഫലം (${panchangam.samvatsaram})\n'
-            '📅 തിഥി: ${panchangam.tithi} (${panchangam.tithiEndTime})\n'
-            '⭐ നക്ഷത്രം: ${panchangam.nakshatram} (${panchangam.nakshatraPada}-ാം പാദം)\n'
+        malayalam: '🚩 ഇന്നത്തെ ശുഭ പഞ്ചാംഗം & രാശിഫലം ($locSamvatsaram)\n'
+            '📅 തിഥി: $locTithi ($locTithiEnd)\n'
+            '⭐ നക്ഷത്രം: $locNakshatram (${panchangam.nakshatraPada}-ാം പാദം)\n'
             '✨ അഭിജിത്ത് മുഹൂർത്തം: ${panchangam.abhijitMuhurtham}\n'
             '⚠️ രാഹു കാലം: ${panchangam.rahuKalam}\n\n'
             'ഡൗൺലോഡ് ചെയ്യുക: Mana Poster App',
-        marathi: '🚩 आजचे शुभ पंचांग आणि राशी भविष्य (${panchangam.samvatsaram})\n'
-            '📅 तिथी: ${panchangam.tithi} (${panchangam.tithiEndTime})\n'
-            '⭐ नक्षत्र: ${panchangam.nakshatram} (${panchangam.nakshatraPada}वे चरण)\n'
+        marathi: '🚩 आजचे शुभ पंचांग आणि राशी भविष्य ($locSamvatsaram)\n'
+            '📅 तिथी: $locTithi ($locTithiEnd)\n'
+            '⭐ नक्षत्र: $locNakshatram (${panchangam.nakshatraPada}वे चरण)\n'
             '✨ अभिजित मुहूर्त: ${panchangam.abhijitMuhurtham}\n'
             '⚠️ राहु काळ: ${panchangam.rahuKalam}\n\n'
             'डाउनलोड करा: Mana Poster App',
-        gujarati: '🚩 આજનું શુભ પંચાંગ અને રાશિફળ (${panchangam.samvatsaram})\n'
-            '📅 તિથિ: ${panchangam.tithi} (${panchangam.tithiEndTime})\n'
-            '⭐ નક્ષત્ર: ${panchangam.nakshatram} (${panchangam.nakshatraPada}મો ચરણ)\n'
+        gujarati: '🚩 આજનું શુભ પંચાંગ અને રાશિફળ ($locSamvatsaram)\n'
+            '📅 તિથિ: $locTithi ($locTithiEnd)\n'
+            '⭐ નક્ષત્ર: $locNakshatram (${panchangam.nakshatraPada}મો ચરણ)\n'
             '✨ અભિજિત મુહૂર્ત: ${panchangam.abhijitMuhurtham}\n'
             '⚠️ રાહુ કાળ: ${panchangam.rahuKalam}\n\n'
             'ડાઉનલોડ કરો: Mana Poster App',
-        bengali: '🚩 আজকের শুভ পঞ্চাঙ্গ ও রাশিফল (${panchangam.samvatsaram})\n'
-            '📅 তিথি: ${panchangam.tithi} (${panchangam.tithiEndTime})\n'
-            '⭐ নক্ষত্র: ${panchangam.nakshatram} (${panchangam.nakshatraPada}য় পদ)\n'
+        bengali: '🚩 আজকের শুভ পঞ্চাঙ্গ ও রাশিফল ($locSamvatsaram)\n'
+            '📅 তিথি: $locTithi ($locTithiEnd)\n'
+            '⭐ নক্ষত্র: $locNakshatram (${panchangam.nakshatraPada}য় পদ)\n'
             '✨ অভিজিৎ মুহূর্ত: ${panchangam.abhijitMuhurtham}\n'
             '⚠️ রাহু কাল: ${panchangam.rahuKalam}\n\n'
             'ডাউনলোড করুন: Mana Poster App',
-        punjabi: '🚩 ਅੱਜ ਦਾ ਸ਼ੁਭ ਪੰਚਾਂਗ ਅਤੇ ਰਾਸ਼ੀਫਲ (${panchangam.samvatsaram})\n'
-            '📅 ਤਿਥੀ: ${panchangam.tithi} (${panchangam.tithiEndTime})\n'
-            '⭐ ਨਕਸ਼ਤਰ: ${panchangam.nakshatram} (${panchangam.nakshatraPada}ਵਾਂ ਚਰਨ)\n'
+        punjabi: '🚩 ਅੱਜ ਦਾ ਸ਼ੁਭ ਪੰਚਾਂਗ ਅਤੇ ਰਾਸ਼ੀਫਲ ($locSamvatsaram)\n'
+            '📅 ਤਿਥੀ: $locTithi ($locTithiEnd)\n'
+            '⭐ ਨਕਸ਼ਤਰ: $locNakshatram (${panchangam.nakshatraPada}ਵਾਂ ਚਰਨ)\n'
             '✨ ਅਭਿਜੀਤ ਮੁਹੂਰਤ: ${panchangam.abhijitMuhurtham}\n'
             '⚠️ ਰਾਹੂ ਕਾਲ: ${panchangam.rahuKalam}\n\n'
             'ਡਾਊਨਲੋਡ ਕਰੋ: Mana Poster App',
-        odia: '🚩 ଆଜିର ଶୁଭ ପଞ୍ଚାଙ୍ଗ ଓ ରାଶିଫଳ (${panchangam.samvatsaram})\n'
-            '📅 ତିଥି: ${panchangam.tithi} (${panchangam.tithiEndTime})\n'
-            '⭐ ନକ୍ଷତ୍ର: ${panchangam.nakshatram} (${panchangam.nakshatraPada}ୟ ପାଦ)\n'
+        odia: '🚩 ଆଜିର ଶୁଭ ପଞ୍ଚାଙ୍ଗ ଓ ରାଶିଫଳ ($locSamvatsaram)\n'
+            '📅 ତିଥି: $locTithi ($locTithiEnd)\n'
+            '⭐ ନକ୍ଷତ୍ର: $locNakshatram (${panchangam.nakshatraPada}ୟ ପାଦ)\n'
             '✨ ଅଭିଜିତ୍ ମୁହୂର୍ତ୍ତ: ${panchangam.abhijitMuhurtham}\n'
             '⚠️ ରାହୁ କାଳ: ${panchangam.rahuKalam}\n\n'
             'ଡାଉନଲୋଡ୍ କରନ୍ତୁ: Mana Poster App',
-        assamese: '🚩 আজিৰ শুভ পঞ্চাঙ্গ আৰু ৰাশিফল (${panchangam.samvatsaram})\n'
-            '📅 তিথি: ${panchangam.tithi} (${panchangam.tithiEndTime})\n'
-            '⭐ নক্ষত্ৰ: ${panchangam.nakshatram} (${panchangam.nakshatraPada}য় পদ)\n'
+        assamese: '🚩 আজিৰ শুভ পঞ্চাঙ্গ আৰু ৰাশিফল ($locSamvatsaram)\n'
+            '📅 তিথি: $locTithi ($locTithiEnd)\n'
+            '⭐ নক্ষত্ৰ: $locNakshatram (${panchangam.nakshatraPada}য় পদ)\n'
             '✨ অভিজিৎ মুহূৰ্ত: ${panchangam.abhijitMuhurtham}\n'
             '⚠️ ৰাহু কাল: ${panchangam.rahuKalam}\n\n'
             'ডাউনলোড কৰক: Mana Poster App',
-        konkani: '🚩 आयचें शुभ पंचांग आनी राशीभविष्य (${panchangam.samvatsaram})\n'
-            '📅 तिथी: ${panchangam.tithi} (${panchangam.tithiEndTime})\n'
-            '⭐ नक्षत्र: ${panchangam.nakshatram} (${panchangam.nakshatraPada}वे चरण)\n'
+        konkani: '🚩 आयचें शुभ पंचांग आनी राशीभविष्य ($locSamvatsaram)\n'
+            '📅 तिथी: $locTithi ($locTithiEnd)\n'
+            '⭐ नक्षत्र: $locNakshatram (${panchangam.nakshatraPada}वे चरण)\n'
             '✨ अभिजित मुहूर्त: ${panchangam.abhijitMuhurtham}\n'
             '⚠️ राहु काळ: ${panchangam.rahuKalam}\n\n'
             'डाऊनलोड करात: Mana Poster App',
-        nepali: '🚩 आजको शुभ पञ्चाङ्ग र राशिफल (${panchangam.samvatsaram})\n'
-            '📅 तिथि: ${panchangam.tithi} (${panchangam.tithiEndTime})\n'
-            '⭐ नक्षत्र: ${panchangam.nakshatram} (${panchangam.nakshatraPada}औं पाउ)\n'
+        nepali: '🚩 आजको शुभ पञ्चाङ्ग र राशिफल ($locSamvatsaram)\n'
+            '📅 तिथि: $locTithi ($locTithiEnd)\n'
+            '⭐ नक्षत्र: $locNakshatram (${panchangam.nakshatraPada}औं पाउ)\n'
             '✨ अभिजित मुहूर्त: ${panchangam.abhijitMuhurtham}\n'
             '⚠️ राहु काल: ${panchangam.rahuKalam}\n\n'
             'डाउनलोड गर्नुहोस्: Mana Poster App',
-        meitei: '🚩 ঙসিগী অপুনবা পঞ্চাঙ্গ অমসুং রাশিফল (${panchangam.samvatsaram})\n'
-            '📅 তিথি: ${panchangam.tithi} (${panchangam.tithiEndTime})\n'
-            '⭐ থৌগল/নক্ষত্র: ${panchangam.nakshatram} (${panchangam.nakshatraPada} পদ)\n'
+        meitei: '🚩 ঙসিগী অপুনবা পঞ্চাঙ্গ অমসুং রাশিফল ($locSamvatsaram)\n'
+            '📅 তিথি: $locTithi ($locTithiEnd)\n'
+            '⭐ থৌগল/নক্ষত্র: $locNakshatram (${panchangam.nakshatraPada} পদ)\n'
             '✨ অভিজিত মুহূৰ্ত্ত: ${panchangam.abhijitMuhurtham}\n'
             '⚠️ রাহু কাল: ${panchangam.rahuKalam}\n\n'
             'ডাউনলোড তৌবীয়ু: Mana Poster App',
-        mizo: '🚩 Vawiin Panchangam & Horoscope (${panchangam.samvatsaram})\n'
-            '📅 Tithi: ${panchangam.tithi} (${panchangam.tithiEndTime})\n'
-            '⭐ Nakshatra: ${panchangam.nakshatram} (Pada ${panchangam.nakshatraPada})\n'
+        mizo: '🚩 Vawiin Panchangam & Horoscope ($locSamvatsaram)\n'
+            '📅 Tithi: $locTithi ($locTithiEnd)\n'
+            '⭐ Nakshatra: $locNakshatram (Pada ${panchangam.nakshatraPada})\n'
             '✨ Abhijit Muhurtham: ${panchangam.abhijitMuhurtham}\n'
             '⚠️ Rahu Kalam: ${panchangam.rahuKalam}\n\n'
             'Download rawh: Mana Poster App',
-        kashmiri: '🚩 اَزُک شُبھ پنچانگ تہٕ راشِ پھل (${panchangam.samvatsaram})\n'
-            '📅 تِتھی: ${panchangam.tithi} (${panchangam.tithiEndTime})\n'
-            '⭐ نَکشَتر: ${panchangam.nakshatram} (${panchangam.nakshatraPada} پَد)\n'
+        kashmiri: '🚩 اَزُک شُبھ پنچانگ تہٕ راشِ پھل ($locSamvatsaram)\n'
+            '📅 تِتھی: $locTithi ($locTithiEnd)\n'
+            '⭐ نَکشَتر: $locNakshatram (${panchangam.nakshatraPada} پَد)\n'
             '✨ اَبھِجیٖت مُہوٗرتھ: ${panchangam.abhijitMuhurtham}\n'
             '⚠️ راہوٗ کال: ${panchangam.rahuKalam}\n\n'
             'ڈاوٗنلوڈ کٔرِو: Mana Poster App',
-        ladakhi: '🚩 དེ་རིང་གི་ལོ་ཐོ་དང་སྐར་རྩིས (${panchangam.samvatsaram})\n'
-            '📅 ཚེས་པ: ${panchangam.tithi} (${panchangam.tithiEndTime})\n'
-            '⭐ སྐར་མ: ${panchangam.nakshatram} (${panchangam.nakshatraPada} རྐང་པ)\n'
+        ladakhi: '🚩 དེ་རིང་གི་ལོ་ཐོ་དང་སྐར་རྩིས ($locSamvatsaram)\n'
+            '📅 ཚེས་པ: $locTithi ($locTithiEnd)\n'
+            '⭐ སྐར་མ: $locNakshatram (${panchangam.nakshatraPada} རྐང་པ)\n'
             '✨ དགེ་བའི་དུས: ${panchangam.abhijitMuhurtham}\n'
             '⚠️ ངན་པའི་དུས: ${panchangam.rahuKalam}\n\n'
             'ཕབ་ལེན་མཛོད: Mana Poster App',
@@ -809,8 +820,8 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
                             const SizedBox(width: 6),
                             Text(
                               isToday
-                                  ? '${PanchangamLocalization.today(context)}${_panchangam != null ? " (${_panchangam!.vaaram})" : ""}'
-                                  : '${_selectedDate.day}-${_selectedDate.month}-${_selectedDate.year}${_panchangam != null ? " (${_panchangam!.vaaram})" : ""}',
+                                  ? '${PanchangamLocalization.today(context)}${_panchangam != null ? " (${PanchangamLocalization.vaaramValue(context, _panchangam!.weekdayIndex)})" : ""}'
+                                  : '${_selectedDate.day}-${_selectedDate.month}-${_selectedDate.year}${_panchangam != null ? " (${PanchangamLocalization.vaaramValue(context, _panchangam!.weekdayIndex)})" : ""}',
                               style: TextStyle(
                                 color: isToday ? Colors.black : Colors.white,
                                 fontWeight: FontWeight.bold,
@@ -1003,24 +1014,24 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
                       const Icon(Icons.location_on, color: Color(0xFFF59E0B), size: 13),
                       const SizedBox(width: 4),
                       Text(
-                        selectedLocation.nameTelugu,
+                        PanchangamLocalization.locationName(context, selectedLocation),
                         style: const TextStyle(color: Color(0xFFFDE68A), fontSize: 12, fontWeight: FontWeight.bold),
                       ),
                     ],
                   ),
                 ),
                 Text(
-                  panchangam.samvatsaram,
+                  PanchangamLocalization.samvatsaram(context, panchangam.samvatsaraIndex),
                   style: const TextStyle(color: Color(0xFFF59E0B), fontSize: 16, fontWeight: FontWeight.bold),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  '${panchangam.ayanam} • ${panchangam.ruthu}',
+                  '${PanchangamLocalization.ayanam(context, panchangam.isUttarayanam)} • ${PanchangamLocalization.ruthu(context, panchangam.ruthuIndex)}',
                   style: const TextStyle(color: Color(0xFFE2E8F0), fontSize: 13, fontWeight: FontWeight.w600),
                 ),
                 Text(
-                  '${panchangam.masam} • ${panchangam.paksham}',
+                  '${PanchangamLocalization.masam(context, panchangam.masamIndex)} • ${PanchangamLocalization.paksham(context, panchangam.isShukla)}',
                   style: const TextStyle(color: Color(0xFF94A3B8), fontSize: 13),
                 ),
                 const SizedBox(height: 12),
@@ -1115,11 +1126,31 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
           ),
           const SizedBox(height: 8),
 
-          _buildAngaRow(PanchangamLocalization.tithi(context), panchangam.tithi, panchangam.tithiEndTime),
-          _buildAngaRow(PanchangamLocalization.nakshatram(context), '${panchangam.nakshatram} (${PanchangamLocalization.pada(context, panchangam.nakshatraPada)})', panchangam.nakshatraEndTime),
-          _buildAngaRow(PanchangamLocalization.yogam(context), panchangam.yogam, null),
-          _buildAngaRow(PanchangamLocalization.karanam(context), panchangam.karanam, null),
-          _buildAngaRow(PanchangamLocalization.vaaram(context), panchangam.vaaram, null),
+          _buildAngaRow(
+            PanchangamLocalization.tithi(context),
+            PanchangamLocalization.tithiValue(context, panchangam.tithiIndex),
+            PanchangamLocalization.formatEndTime(
+              context,
+              time: panchangam.tithiEndDateTime,
+              isNextDaySunrise: panchangam.isTithiNextDaySunrise,
+              isTomorrow: panchangam.isTithiTomorrow,
+              fallback: panchangam.tithiEndTime,
+            ),
+          ),
+          _buildAngaRow(
+            PanchangamLocalization.nakshatram(context),
+            '${PanchangamLocalization.nakshatramValue(context, panchangam.nakshatraIndex)} (${PanchangamLocalization.pada(context, panchangam.nakshatraPada)})',
+            PanchangamLocalization.formatEndTime(
+              context,
+              time: panchangam.nakshatraEndDateTime,
+              isNextDaySunrise: panchangam.isNakshatraNextDaySunrise,
+              isTomorrow: panchangam.isNakshatraTomorrow,
+              fallback: panchangam.nakshatraEndTime,
+            ),
+          ),
+          _buildAngaRow(PanchangamLocalization.yogam(context), PanchangamLocalization.yogamValue(context, panchangam.yogaIndex), null),
+          _buildAngaRow(PanchangamLocalization.karanam(context), PanchangamLocalization.karanamValue(context, panchangam.karanaIndex), null),
+          _buildAngaRow(PanchangamLocalization.vaaram(context), PanchangamLocalization.vaaramValue(context, panchangam.weekdayIndex), null),
 
           const SizedBox(height: 16),
 
@@ -1562,6 +1593,17 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
     if (_panchangam == null || _allRasiPhalalu.isEmpty) return const SizedBox();
     final panchangam = _panchangam!;
     final rasi = _allRasiPhalalu[_selectedRasiIndex];
+    final locSamvatsaram = PanchangamLocalization.samvatsaram(context, panchangam.samvatsaraIndex);
+    final locMasam = PanchangamLocalization.masam(context, panchangam.masamIndex);
+    final locTithi = PanchangamLocalization.tithiValue(context, panchangam.tithiIndex);
+    final locTithiEnd = PanchangamLocalization.formatEndTime(
+      context,
+      time: panchangam.tithiEndDateTime,
+      isNextDaySunrise: panchangam.isTithiNextDaySunrise,
+      isTomorrow: panchangam.isTithiTomorrow,
+      fallback: panchangam.tithiEndTime,
+    );
+    final locNakshatram = PanchangamLocalization.nakshatramValue(context, panchangam.nakshatraIndex);
 
     return Container(
       width: 420,
@@ -1584,7 +1626,7 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
             style: const TextStyle(color: Color(0xFFF59E0B), fontSize: 20, fontWeight: FontWeight.bold),
           ),
           Text(
-            '${panchangam.samvatsaram} • ${panchangam.masam}',
+            '$locSamvatsaram • $locMasam',
             style: const TextStyle(color: Color(0xFFCBD5E1), fontSize: 12),
           ),
           const SizedBox(height: 12),
@@ -1597,8 +1639,8 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
             ),
             child: Column(
               children: [
-                _buildPosterRow(PanchangamLocalization.tithi(context), '${panchangam.tithi} (${panchangam.tithiEndTime})'),
-                _buildPosterRow(PanchangamLocalization.nakshatram(context), '${panchangam.nakshatram} (${PanchangamLocalization.pada(context, panchangam.nakshatraPada)})'),
+                _buildPosterRow(PanchangamLocalization.tithi(context), '$locTithi ($locTithiEnd)'),
+                _buildPosterRow(PanchangamLocalization.nakshatram(context), '$locNakshatram (${PanchangamLocalization.pada(context, panchangam.nakshatraPada)})'),
                 _buildPosterRow(PanchangamLocalization.abhijitMuhurtham(context), panchangam.abhijitMuhurtham),
                 _buildPosterRow(PanchangamLocalization.rahuKalam(context), panchangam.rahuKalam),
               ],

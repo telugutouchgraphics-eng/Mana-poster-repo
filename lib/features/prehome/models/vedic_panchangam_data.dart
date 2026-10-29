@@ -47,6 +47,23 @@ class PanchangamDayData {
     required this.brahmaMuhurtham,
     required this.moonRasiIndex,
     required this.specialOccasion,
+    this.samvatsaraIndex = 0,
+    this.isUttarayanam = true,
+    this.solarMonthIndex = 0,
+    this.ruthuIndex = 0,
+    this.masamIndex = 0,
+    this.isShukla = true,
+    this.tithiIndex = 0,
+    this.tithiEndDateTime,
+    this.isTithiNextDaySunrise = false,
+    this.isTithiTomorrow = false,
+    this.nakshatraIndex = 0,
+    this.nakshatraEndDateTime,
+    this.isNakshatraNextDaySunrise = false,
+    this.isNakshatraTomorrow = false,
+    this.yogaIndex = 0,
+    this.karanaIndex = 0,
+    this.weekdayIndex = 1,
   });
 
   final DateTime date;
@@ -76,6 +93,23 @@ class PanchangamDayData {
   final String brahmaMuhurtham;
   final int moonRasiIndex; // 0=Mesha, 1=Vrishabha...
   final String? specialOccasion;
+  final int samvatsaraIndex;
+  final bool isUttarayanam;
+  final int solarMonthIndex;
+  final int ruthuIndex;
+  final int masamIndex;
+  final bool isShukla;
+  final int tithiIndex;
+  final DateTime? tithiEndDateTime;
+  final bool isTithiNextDaySunrise;
+  final bool isTithiTomorrow;
+  final int nakshatraIndex;
+  final DateTime? nakshatraEndDateTime;
+  final bool isNakshatraNextDaySunrise;
+  final bool isNakshatraTomorrow;
+  final int yogaIndex;
+  final int karanaIndex;
+  final int weekdayIndex;
 }
 
 /// Daily Vedic Astrology & Horoscope prediction for a single Rasi
