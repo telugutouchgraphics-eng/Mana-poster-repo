@@ -61,7 +61,12 @@ test("opening a category finds a published poster beyond scheduled first-page en
 });
 
 test("good-night availability follows the same next-IST-midnight release as the app", () => {
-  const item = {categoryId: "good_night", createdAt: Date.parse("2026-10-08T10:00:00Z")};
+  const item = {
+    categoryId: "good_night",
+    createdAt: Date.parse("2026-10-08T10:00:00Z"),
+    requestedPublishAt: Date.parse("2026-10-08T10:00:00Z"),
+    publishAt: Date.parse("2026-10-08T10:00:00Z") + 300000,
+  };
   assert.equal(isGoodNightPosterReleased(item, Date.parse("2026-10-08T18:29:59Z")), false);
   assert.equal(isGoodNightPosterReleased(item, Date.parse("2026-10-08T18:30:00Z")), true);
   assert.equal(isGoodNightPosterReleased({...item, categoryId: "good_morning"}, item.createdAt), true);
