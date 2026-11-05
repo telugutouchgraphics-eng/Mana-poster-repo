@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:mana_poster/app/config/app_public_info.dart';
 import 'package:mana_poster/app/services/interstitial_access_service.dart';
+import 'package:mana_poster/app/services/screen_security_service.dart';
 import 'package:mana_poster/features/image_editor/services/pro_purchase_gateway.dart';
 import 'package:mana_poster/features/image_editor/services/subscription_backend_service.dart';
 
@@ -69,6 +70,7 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
     });
     _loadSavedData();
     _loadSavedHoroscopeProfile();
+    unawaited(ScreenSecurityService.protectScreen());
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _initLiveLocation();
       _initBackgroundAudio();
@@ -82,6 +84,7 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
 
   @override
   void dispose() {
+    unawaited(ScreenSecurityService.unprotectScreen());
     _tabController.dispose();
     _audioPlayer?.stop();
     _audioPlayer?.dispose();
@@ -599,6 +602,7 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
     setState(() => _isSharing = true);
 
     try {
+      await ScreenSecurityService.disableSecure();
       final imageBytes = await _screenshotController.captureFromWidget(
         _buildStatusPosterCard(),
         delay: const Duration(milliseconds: 150),
@@ -729,6 +733,7 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
     } catch (e) {
       debugPrint('Share error: $e');
     } finally {
+      await ScreenSecurityService.enableSecure();
       if (mounted) setState(() => _isSharing = false);
     }
   }
@@ -779,6 +784,7 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
     setState(() => _isSharing = true);
 
     try {
+      await ScreenSecurityService.disableSecure();
       final imageBytes = await _screenshotController.captureFromWidget(
         _buildJathakamStatusPosterCard(kundali, profile),
         delay: const Duration(milliseconds: 150),
@@ -927,6 +933,7 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
     } catch (e) {
       debugPrint('Error sharing Jathakam poster: $e');
     } finally {
+      await ScreenSecurityService.enableSecure();
       if (mounted) setState(() => _isSharing = false);
     }
   }
@@ -945,6 +952,7 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
     setState(() => _isSharing = true);
 
     try {
+      await ScreenSecurityService.disableSecure();
       final imageBytes = await _screenshotController.captureFromWidget(
         _buildRasiPhalamStatusPosterCard(rasi),
         delay: const Duration(milliseconds: 150),
@@ -1075,6 +1083,7 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
     } catch (e) {
       debugPrint('Error sharing Rasi Phalam poster: $e');
     } finally {
+      await ScreenSecurityService.enableSecure();
       if (mounted) setState(() => _isSharing = false);
     }
   }
