@@ -97,3 +97,5 @@ packages/**/example/android/.gradle/
 packages/**/android/.gradle/
 
 .vscode/
+
+*.aab
