@@ -18,15 +18,21 @@ import 'package:mana_poster/features/prehome/services/poster_profile_service.dar
 
 enum PosterAspectRatio { square, portrait, story }
 
-class CanvasTextElement {
-  CanvasTextElement({
+enum ElementType { text, badge, sticker }
+
+// Professional Canvas Element Model
+class CanvasElement {
+  CanvasElement({
     required this.id,
-    required this.text,
-    this.dx = 0.5,
-    this.dy = 0.42,
-    this.fontSize = 24.0,
+    required this.type,
+    required this.dx,
+    required this.dy,
+    this.text = '',
+    this.fontSize = 22.0,
     this.textColor = Colors.white,
     this.backgroundColor,
+    this.letterSpacing = 0.0,
+    this.lineHeight = 1.25,
     this.textAlign = TextAlign.center,
     this.fontWeight = FontWeight.bold,
     this.fontStyle = FontStyle.normal,
@@ -34,15 +40,32 @@ class CanvasTextElement {
     this.isUppercase = false,
     this.fontFamily,
     this.hasShadow = true,
+    this.shadowColor = Colors.black54,
+    this.shadowBlur = 6.0,
+    this.hasOutline = false,
+    this.outlineColor = Colors.black,
+    this.outlineWidth = 1.5,
+    this.scale = 1.0,
+    this.rotation = 0.0,
+    this.wrapWidth = 320.0,
+    this.icon,
+    this.iconColor = Colors.amberAccent,
+    this.imageBytes,
+    this.badgeLabel = '',
+    this.badgeColor = const Color(0xFFE11D48),
+    this.isLocked = false,
   });
 
   final String id;
+  final ElementType type;
+  double dx; // Canvas relative 0.0 to 1.0 (center)
+  double dy; // Canvas relative 0.0 to 1.0 (center)
   String text;
-  double dx; // Relative 0.0 - 1.0 on canvas
-  double dy; // Relative 0.0 - 1.0 on canvas
   double fontSize;
   Color textColor;
   Color? backgroundColor;
+  double letterSpacing;
+  double lineHeight;
   TextAlign textAlign;
   FontWeight fontWeight;
   FontStyle fontStyle;
@@ -50,15 +73,31 @@ class CanvasTextElement {
   bool isUppercase;
   String? fontFamily;
   bool hasShadow;
+  Color shadowColor;
+  double shadowBlur;
+  bool hasOutline;
+  Color outlineColor;
+  double outlineWidth;
+  double scale;
+  double rotation; // Radians
+  double wrapWidth;
+  IconData? icon;
+  Color iconColor;
+  Uint8List? imageBytes;
+  String badgeLabel;
+  Color badgeColor;
+  bool isLocked;
 
-  CanvasTextElement copyWith({
-    String? text,
+  CanvasElement copyWith({
     double? dx,
     double? dy,
+    String? text,
     double? fontSize,
     Color? textColor,
     Color? backgroundColor,
     bool clearBackgroundColor = false,
+    double? letterSpacing,
+    double? lineHeight,
     TextAlign? textAlign,
     FontWeight? fontWeight,
     FontStyle? fontStyle,
@@ -66,15 +105,32 @@ class CanvasTextElement {
     bool? isUppercase,
     String? fontFamily,
     bool? hasShadow,
+    Color? shadowColor,
+    double? shadowBlur,
+    bool? hasOutline,
+    Color? outlineColor,
+    double? outlineWidth,
+    double? scale,
+    double? rotation,
+    double? wrapWidth,
+    IconData? icon,
+    Color? iconColor,
+    Uint8List? imageBytes,
+    String? badgeLabel,
+    Color? badgeColor,
+    bool? isLocked,
   }) {
-    return CanvasTextElement(
+    return CanvasElement(
       id: id,
-      text: text ?? this.text,
+      type: type,
       dx: dx ?? this.dx,
       dy: dy ?? this.dy,
+      text: text ?? this.text,
       fontSize: fontSize ?? this.fontSize,
       textColor: textColor ?? this.textColor,
       backgroundColor: clearBackgroundColor ? null : (backgroundColor ?? this.backgroundColor),
+      letterSpacing: letterSpacing ?? this.letterSpacing,
+      lineHeight: lineHeight ?? this.lineHeight,
       textAlign: textAlign ?? this.textAlign,
       fontWeight: fontWeight ?? this.fontWeight,
       fontStyle: fontStyle ?? this.fontStyle,
@@ -82,24 +138,39 @@ class CanvasTextElement {
       isUppercase: isUppercase ?? this.isUppercase,
       fontFamily: fontFamily ?? this.fontFamily,
       hasShadow: hasShadow ?? this.hasShadow,
+      shadowColor: shadowColor ?? this.shadowColor,
+      shadowBlur: shadowBlur ?? this.shadowBlur,
+      hasOutline: hasOutline ?? this.hasOutline,
+      outlineColor: outlineColor ?? this.outlineColor,
+      outlineWidth: outlineWidth ?? this.outlineWidth,
+      scale: scale ?? this.scale,
+      rotation: rotation ?? this.rotation,
+      wrapWidth: wrapWidth ?? this.wrapWidth,
+      icon: icon ?? this.icon,
+      iconColor: iconColor ?? this.iconColor,
+      imageBytes: imageBytes ?? this.imageBytes,
+      badgeLabel: badgeLabel ?? this.badgeLabel,
+      badgeColor: badgeColor ?? this.badgeColor,
+      isLocked: isLocked ?? this.isLocked,
     );
   }
 }
 
-class CanvasStickerElement {
-  CanvasStickerElement({
+// Designer Preset Template Model
+class StudioTemplatePreset {
+  const StudioTemplatePreset({
     required this.id,
-    required this.bytes,
-    this.dx = 0.5,
-    this.dy = 0.5,
-    this.size = 110.0,
+    required this.name,
+    required this.category,
+    required this.gradientColors,
+    required this.elements,
   });
 
   final String id;
-  final Uint8List bytes;
-  double dx;
-  double dy;
-  double size;
+  final String name;
+  final String category;
+  final List<Color> gradientColors;
+  final List<CanvasElement> Function() elements;
 }
 
 class CustomPosterCreatorScreen extends StatefulWidget {
@@ -131,17 +202,19 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
   ];
   Uint8List? _customBackgroundBytes;
 
-  // Canvas elements
-  final List<CanvasTextElement> _textElements = <CanvasTextElement>[];
-  final List<CanvasStickerElement> _stickers = <CanvasStickerElement>[];
-  String? _selectedTextId;
-  String? _selectedStickerId;
+  // Layer Stack of Elements
+  final List<CanvasElement> _elements = <CanvasElement>[];
+  String? _selectedElementId;
 
   // Profile Footer
   bool _showProfileFooter = true;
 
-  // Active Main Tab: 0: Background, 1: Text, 2: Photo, 3: Profile
-  int _activeMainTab = 0;
+  // Active Bottom Drawer Tab: 0: Templates, 1: Text, 2: Background, 3: Badges, 4: Branding
+  int _activeDrawerTab = 0;
+
+  // Smart Snap Crosshairs
+  bool _snapX = false;
+  bool _snapY = false;
 
   bool _isExporting = false;
   bool _hasUnsavedChanges = false;
@@ -178,13 +251,13 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
     Color(0xFFFF5722), // Deep Orange
     Color(0xFF795548), // Brown
     Color(0xFF607D8B), // Blue Grey
-    Color(0xFF263238), // Charcoal
+    Color(0xFF1E293B), // Dark Slate
   ];
 
   @override
   void initState() {
     super.initState();
-    _initDefaultContent();
+    _loadInitialTemplate();
     _initBannerAd();
   }
 
@@ -194,43 +267,9 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
     super.dispose();
   }
 
-  void _initDefaultContent() {
-    final strings = context.strings;
-    final initialText = strings.localized(
-      telugu: 'మీ శుభాకాంక్షలు ఇక్కడ వ్రాయండి',
-      english: 'Write your wishes here',
-      hindi: 'अपनी शुभकामनाएं यहां लिखें',
-      tamil: 'உங்கள் வாழ்த்துகளை இங்கே எழுதுங்கள்',
-      kannada: 'ನಿಮ್ಮ ಶುಭಾಶಯಗಳನ್ನು ಇಲ್ಲಿ ಬರೆಯಿರಿ',
-      malayalam: 'നിങ്ങളുടെ ആശംസകൾ ഇവിടെ എഴുതുക',
-      marathi: 'येथे तुमच्या शुभेच्छा लिहा',
-      gujarati: 'અહીં તમારી શુભેચ્છાઓ લખો',
-      bengali: 'এখানে আপনার শুভেচ্ছা লিখুন',
-      punjabi: 'ਇੱਥੇ ਆਪਣੀਆਂ ਸ਼ੁਭਕਾਮਨਾਵਾਂ ਲਿਖੋ',
-      odia: 'ଆପଣଙ୍କ ଶୁଭକାମନା ଏଠାରେ ଲେଖନ୍ତୁ',
-      assamese: 'আপোনাৰ শুভকামনা ইয়াত লিখক',
-      konkani: 'तुमच्यो परबीं हांगा बरयात',
-      nepali: 'यहाँ आफ्नो शुभकामना लेख्नुहोस्',
-      meitei: 'নহাক্কী য়াইফ-পাউজেল মফমসিদা ইবিয়ু',
-      mizo: 'I duhsakna thu hetah ziak rawh',
-      kashmiri: 'پھنٛز مبارکباد لکھیو یتین',
-      ladakhi: 'ཁྱེད་ཀྱི་བཀྲ་ཤིས་བདེ་ལེགས་འདིར་བྲིས།',
-    );
-
-    final element = CanvasTextElement(
-      id: 'default_text_1',
-      text: initialText,
-      dx: 0.5,
-      dy: 0.42,
-      fontSize: 24.0,
-      textColor: Colors.white,
-      fontWeight: FontWeight.bold,
-      textAlign: TextAlign.center,
-      hasShadow: true,
-    );
-    _textElements.add(element);
-    // Don't auto-select initially so user gets a clean view of the canvas
-    _selectedTextId = null;
+  void _loadInitialTemplate() {
+    _applyPresetTemplate(_buildFestivalGreetingPreset());
+    _hasUnsavedChanges = false;
   }
 
   void _initBannerAd() {
@@ -256,32 +295,259 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
     } catch (_) {}
   }
 
-  CanvasTextElement? get _activeText {
-    if (_selectedTextId == null) return null;
+  CanvasElement? get _activeElement {
+    if (_selectedElementId == null) return null;
     try {
-      return _textElements.firstWhere((e) => e.id == _selectedTextId);
+      return _elements.firstWhere((e) => e.id == _selectedElementId);
     } catch (_) {
       return null;
     }
   }
 
-  void _updateActiveText(CanvasTextElement Function(CanvasTextElement) update) {
-    final active = _activeText;
+  void _updateActiveElement(CanvasElement Function(CanvasElement) update) {
+    final active = _activeElement;
     if (active == null) return;
     setState(() {
-      final index = _textElements.indexWhere((e) => e.id == active.id);
+      final index = _elements.indexWhere((e) => e.id == active.id);
       if (index != -1) {
-        _textElements[index] = update(_textElements[index]);
+        _elements[index] = update(_elements[index]);
         _hasUnsavedChanges = true;
       }
+    });
+  }
+
+  // Preset Template 1: Festival & Sacred
+  StudioTemplatePreset _buildFestivalGreetingPreset() {
+    return StudioTemplatePreset(
+      id: 'festival_greeting_1',
+      name: 'పండుగ శుభాకాంక్షలు',
+      category: 'Festival',
+      gradientColors: const <Color>[
+        Color(0xFF7F1D1D),
+        Color(0xFF991B1B),
+        Color(0xFFD97706),
+      ],
+      elements: () => [
+        CanvasElement(
+          id: 'badge_top',
+          type: ElementType.badge,
+          dx: 0.5,
+          dy: 0.16,
+          badgeLabel: '★ పవిత్ర పర్వదినం ★',
+          badgeColor: const Color(0xFFF59E0B),
+          textColor: const Color(0xFF78350F),
+          fontSize: 12.0,
+          fontWeight: FontWeight.w800,
+        ),
+        CanvasElement(
+          id: 'title_1',
+          type: ElementType.text,
+          dx: 0.5,
+          dy: 0.32,
+          text: 'శ్రీరామ నవమి\nశుభాకాంక్షలు',
+          fontSize: 30.0,
+          lineHeight: 1.15,
+          letterSpacing: 0.5,
+          textColor: const Color(0xFFFFFBEB),
+          fontWeight: FontWeight.w900,
+          textAlign: TextAlign.center,
+          hasShadow: true,
+          shadowColor: const Color(0xFF450A0A),
+          shadowBlur: 10.0,
+        ),
+        CanvasElement(
+          id: 'sub_1',
+          type: ElementType.text,
+          dx: 0.5,
+          dy: 0.54,
+          text: 'మీ కుటుంబానికి ఆయురారోగ్యాలు,\nసుఖసంతోషాలు కలగాలని మనసారా కోరుకుంటూ...',
+          fontSize: 14.5,
+          lineHeight: 1.35,
+          textColor: const Color(0xFFFEF3C7),
+          fontWeight: FontWeight.w600,
+          textAlign: TextAlign.center,
+          hasShadow: true,
+          shadowBlur: 5.0,
+        ),
+      ],
+    );
+  }
+
+  // Preset Template 2: Business & Promo Offer
+  StudioTemplatePreset _buildBusinessOfferPreset() {
+    return StudioTemplatePreset(
+      id: 'business_offer_2',
+      name: 'వ్యాపార ఆఫర్ & ప్రమోషన్',
+      category: 'Business',
+      gradientColors: const <Color>[
+        Color(0xFF0F172A),
+        Color(0xFF1E3A8A),
+        Color(0xFF0284C7),
+      ],
+      elements: () => [
+        CanvasElement(
+          id: 'badge_offer',
+          type: ElementType.badge,
+          dx: 0.5,
+          dy: 0.18,
+          badgeLabel: '⚡ SPECIAL DISCOUNT 50% OFF ⚡',
+          badgeColor: const Color(0xFFE11D48),
+          textColor: Colors.white,
+          fontSize: 11.5,
+          fontWeight: FontWeight.w800,
+        ),
+        CanvasElement(
+          id: 'title_biz',
+          type: ElementType.text,
+          dx: 0.5,
+          dy: 0.34,
+          text: 'భారీ తగ్గింపు సేల్\nఇప్పుడే ప్రారంభం!',
+          fontSize: 28.0,
+          lineHeight: 1.15,
+          textColor: Colors.white,
+          fontWeight: FontWeight.w900,
+          textAlign: TextAlign.center,
+          hasShadow: true,
+          shadowColor: Colors.black87,
+        ),
+        CanvasElement(
+          id: 'sub_biz',
+          type: ElementType.text,
+          dx: 0.5,
+          dy: 0.54,
+          text: 'మా సరికొత్త కలెక్షన్ పై ప్రత్యేక ఆఫర్లు.\nపరిమిత సమయం మాత్రమే!',
+          fontSize: 15.0,
+          textColor: const Color(0xFFBAE6FD),
+          fontWeight: FontWeight.w600,
+          textAlign: TextAlign.center,
+        ),
+      ],
+    );
+  }
+
+  // Preset Template 3: Birthday & Celebration
+  StudioTemplatePreset _buildBirthdayPreset() {
+    return StudioTemplatePreset(
+      id: 'birthday_3',
+      name: 'జన్మదిన శుభాకాంక్షలు',
+      category: 'Birthday',
+      gradientColors: const <Color>[
+        Color(0xFF312E81),
+        Color(0xFF7C3AED),
+        Color(0xFFEC4899),
+      ],
+      elements: () => [
+        CanvasElement(
+          id: 'badge_bday',
+          type: ElementType.badge,
+          dx: 0.5,
+          dy: 0.16,
+          badgeLabel: '🎉 HAPPY BIRTHDAY 🎉',
+          badgeColor: const Color(0xFFFBBF24),
+          textColor: const Color(0xFF78350F),
+          fontSize: 12.0,
+          fontWeight: FontWeight.w900,
+        ),
+        CanvasElement(
+          id: 'title_bday',
+          type: ElementType.text,
+          dx: 0.5,
+          dy: 0.34,
+          text: 'జన్మదిన వేడుకల\nహృదయపూర్వక శుభాకాంక్షలు!',
+          fontSize: 26.0,
+          lineHeight: 1.2,
+          textColor: Colors.white,
+          fontWeight: FontWeight.w900,
+          textAlign: TextAlign.center,
+          hasShadow: true,
+        ),
+        CanvasElement(
+          id: 'sub_bday',
+          type: ElementType.text,
+          dx: 0.5,
+          dy: 0.54,
+          text: 'మీరు మరిన్ని విజయాలు సాధిస్తూ\nనిండు నూరేళ్లు ఆనందంగా జీవించాలి!',
+          fontSize: 14.0,
+          lineHeight: 1.3,
+          textColor: const Color(0xFFFCE7F3),
+          fontWeight: FontWeight.w600,
+          textAlign: TextAlign.center,
+        ),
+      ],
+    );
+  }
+
+  // Preset Template 4: Daily Quote & Motivation
+  StudioTemplatePreset _buildDailyQuotePreset() {
+    return StudioTemplatePreset(
+      id: 'quote_4',
+      name: 'నేటి మంచి మాట & కొటేషన్',
+      category: 'Quotes',
+      gradientColors: const <Color>[
+        Color(0xFF064E3B),
+        Color(0xFF047857),
+        Color(0xFF10B981),
+      ],
+      elements: () => [
+        CanvasElement(
+          id: 'quote_mark',
+          type: ElementType.text,
+          dx: 0.5,
+          dy: 0.18,
+          text: '“',
+          fontSize: 48.0,
+          textColor: const Color(0xFF6EE7B7),
+          fontWeight: FontWeight.w900,
+          textAlign: TextAlign.center,
+        ),
+        CanvasElement(
+          id: 'title_quote',
+          type: ElementType.text,
+          dx: 0.5,
+          dy: 0.38,
+          text: 'విశ్వాసమే మన అతిపెద్ద బలం.\nప్రతిరోజూ కొత్త ఉత్సాహంతో\nముందుకు సాగండి!',
+          fontSize: 22.0,
+          lineHeight: 1.35,
+          letterSpacing: 0.3,
+          textColor: Colors.white,
+          fontWeight: FontWeight.w800,
+          textAlign: TextAlign.center,
+          hasShadow: true,
+        ),
+        CanvasElement(
+          id: 'author_tag',
+          type: ElementType.badge,
+          dx: 0.5,
+          dy: 0.58,
+          badgeLabel: '— నేటి సుభాషితం',
+          badgeColor: const Color(0xFF022C22),
+          textColor: const Color(0xFF6EE7B7),
+          fontSize: 12.0,
+          fontWeight: FontWeight.bold,
+        ),
+      ],
+    );
+  }
+
+  void _applyPresetTemplate(StudioTemplatePreset preset) {
+    setState(() {
+      _customBackgroundBytes = null;
+      _gradientColors = preset.gradientColors;
+      _elements.clear();
+      _elements.addAll(preset.elements());
+      _selectedElementId = null;
+      _hasUnsavedChanges = true;
     });
   }
 
   void _addNewText() {
     final strings = context.strings;
     final newId = 'text_${DateTime.now().millisecondsSinceEpoch}';
-    final newElement = CanvasTextElement(
+    final newElement = CanvasElement(
       id: newId,
+      type: ElementType.text,
+      dx: 0.5,
+      dy: 0.45,
       text: strings.localized(
         telugu: 'కొత్త టెక్స్ట్',
         english: 'New Text',
@@ -302,30 +568,61 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
         kashmiri: 'نٔو عبارت',
         ladakhi: 'ཚིག་གསར་པ།',
       ),
-      dx: 0.5,
-      dy: 0.5,
-      fontSize: 22.0,
+      fontSize: 24.0,
       textColor: Colors.white,
       fontWeight: FontWeight.bold,
       textAlign: TextAlign.center,
       hasShadow: true,
     );
     setState(() {
-      _textElements.add(newElement);
-      _selectedTextId = newId;
-      _selectedStickerId = null;
+      _elements.add(newElement);
+      _selectedElementId = newId;
       _hasUnsavedChanges = true;
     });
   }
 
-  void _deleteActiveText() {
-    final active = _activeText;
-    if (active == null) return;
+  void _addBadgeSticker(String label, Color color) {
+    final newId = 'badge_${DateTime.now().millisecondsSinceEpoch}';
+    final newElement = CanvasElement(
+      id: newId,
+      type: ElementType.badge,
+      dx: 0.5,
+      dy: 0.5,
+      badgeLabel: label,
+      badgeColor: color,
+      textColor: Colors.white,
+      fontSize: 13.0,
+      fontWeight: FontWeight.w800,
+    );
     setState(() {
-      _textElements.removeWhere((e) => e.id == active.id);
-      _selectedTextId = null;
+      _elements.add(newElement);
+      _selectedElementId = newId;
       _hasUnsavedChanges = true;
     });
+  }
+
+  Future<void> _addPhotoSticker() async {
+    try {
+      final file = await _picker.pickImage(source: ImageSource.gallery, imageQuality: 92);
+      if (file != null) {
+        final bytes = await file.readAsBytes();
+        final id = 'photo_${DateTime.now().millisecondsSinceEpoch}';
+        setState(() {
+          _elements.add(
+            CanvasElement(
+              id: id,
+              type: ElementType.sticker,
+              dx: 0.5,
+              dy: 0.5,
+              imageBytes: bytes,
+              scale: 1.0,
+            ),
+          );
+          _selectedElementId = id;
+          _hasUnsavedChanges = true;
+        });
+      }
+    } catch (_) {}
   }
 
   Future<void> _pickBackgroundImage() async {
@@ -342,23 +639,49 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
     } catch (_) {}
   }
 
-  Future<void> _addPhotoSticker() async {
-    try {
-      final file = await _picker.pickImage(source: ImageSource.gallery, imageQuality: 90);
-      if (file != null) {
-        final bytes = await file.readAsBytes();
-        final id = 'sticker_${DateTime.now().millisecondsSinceEpoch}';
-        setState(() {
-          _stickers.add(CanvasStickerElement(id: id, bytes: bytes, dx: 0.5, dy: 0.3));
-          _selectedStickerId = id;
-          _selectedTextId = null;
-          _hasUnsavedChanges = true;
-        });
-      }
-    } catch (_) {}
+  void _deleteActiveElement() {
+    final active = _activeElement;
+    if (active == null) return;
+    setState(() {
+      _elements.removeWhere((e) => e.id == active.id);
+      _selectedElementId = null;
+      _hasUnsavedChanges = true;
+    });
   }
 
-  void _editTextDialog(CanvasTextElement element) {
+  void _duplicateActiveElement() {
+    final active = _activeElement;
+    if (active == null) return;
+    final newId = 'copy_${DateTime.now().millisecondsSinceEpoch}';
+    final duplicate = active.copyWith()..dx = (active.dx + 0.05).clamp(0.1, 0.9)..dy = (active.dy + 0.05).clamp(0.1, 0.9);
+    setState(() {
+      _elements.add(duplicate);
+      _selectedElementId = newId;
+      _hasUnsavedChanges = true;
+    });
+  }
+
+  void _bringActiveToFront() {
+    final active = _activeElement;
+    if (active == null) return;
+    setState(() {
+      _elements.removeWhere((e) => e.id == active.id);
+      _elements.add(active);
+      _hasUnsavedChanges = true;
+    });
+  }
+
+  void _sendActiveToBack() {
+    final active = _activeElement;
+    if (active == null) return;
+    setState(() {
+      _elements.removeWhere((e) => e.id == active.id);
+      _elements.insert(0, active);
+      _hasUnsavedChanges = true;
+    });
+  }
+
+  void _editTextDialog(CanvasElement element) {
     final strings = context.strings;
     final controller = TextEditingController(text: element.text);
 
@@ -371,7 +694,7 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
           title: Text(
             strings.localized(
-              telugu: 'టెక్స్ట్ సవరించండి',
+              telugu: 'టెక్స్ట్ ఎడిట్ చేయండి',
               english: 'Edit Text',
               hindi: 'टेक्स्ट संपादित करें',
               tamil: 'உரையைத் திருத்து',
@@ -390,11 +713,11 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
               kashmiri: 'عبارت ایڈیٹ کٔریو',
               ladakhi: 'ཚིག་བཅོས་པ།',
             ),
-            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 18, color: Color(0xFF0F172A)),
+            style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 18, color: Color(0xFF0F172A)),
           ),
           content: TextField(
             controller: controller,
-            maxLines: 4,
+            maxLines: 5,
             minLines: 1,
             autofocus: true,
             style: const TextStyle(fontSize: 15, color: Color(0xFF1E293B)),
@@ -462,7 +785,7 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
               onPressed: () {
                 final newText = controller.text.trim();
                 if (newText.isNotEmpty) {
-                  _updateActiveText((t) => t.copyWith(text: newText));
+                  _updateActiveElement((t) => t.copyWith(text: newText));
                 }
                 Navigator.of(dialogContext).pop();
               },
@@ -498,8 +821,9 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
 
   Future<Uint8List?> _captureCanvas() async {
     setState(() {
-      _selectedTextId = null;
-      _selectedStickerId = null;
+      _selectedElementId = null;
+      _snapX = false;
+      _snapY = false;
       _isExporting = true;
     });
 
@@ -604,7 +928,7 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
 
     try {
       final tempDir = await getTemporaryDirectory();
-      final file = File('${tempDir.path}/custom_poster_${DateTime.now().millisecondsSinceEpoch}.png');
+      final file = File('${tempDir.path}/agency_poster_${DateTime.now().millisecondsSinceEpoch}.png');
       await file.writeAsBytes(bytes);
       await SharePlus.instance.share(
         ShareParams(
@@ -613,137 +937,6 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
         ),
       );
     } catch (_) {}
-  }
-
-  void _resetCanvas() {
-    final strings = context.strings;
-    showDialog<void>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.transparent,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-        title: Text(
-          strings.localized(
-            telugu: 'రీసెట్ చేయాలా?',
-            english: 'Reset Canvas?',
-            hindi: 'रीसेट करें?',
-            tamil: 'மீட்டமைக்கவா?',
-            kannada: 'ಮರುಹೊಂದಿಸುವುದೇ?',
-            malayalam: 'റീസെറ്റ് చేయണോ?',
-            marathi: 'रीसेट करायचे?',
-            gujarati: 'રીસેટ કરવું?',
-            bengali: 'রিসেট করবেন?',
-            punjabi: 'ਰੀਸੈਟ ਕਰੀਏ?',
-            odia: 'ରିସେଟ୍ କରିବେ କି?',
-            assamese: 'ৰিচেট কৰিব নেকি?',
-            konkani: 'परत सुरवात करची?',
-            nepali: 'रिसेट गर्ने?',
-            meitei: 'রিসেত তৌগদরা?',
-            mizo: 'Reset duh em?',
-            kashmiri: 'دوبارہ شروٗع کرُن؟',
-            ladakhi: 'ཡང་བསྐྱར་འགོ་འཛུགས་བྱེད་དམ།?',
-          ),
-          style: const TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF0F172A)),
-        ),
-        content: Text(
-          strings.localized(
-            telugu: 'మీరు చేసిన మార్పులన్నీ తొలగించబడతాయి.',
-            english: 'All current changes will be cleared.',
-            hindi: 'सभी वर्तमान परिवर्तन हटा दिए जाएंगे।',
-            tamil: 'தற்போதைய அனைத்து மாற்றங்களும் அழிக்கப்படும்.',
-            kannada: 'ಪ್ರಸ್ತುತ ಎಲ್ಲಾ ಬದಲಾವಣೆಗಳನ್ನು ತೆರವುಗೊಳಿಸಲಾಗುತ್ತದೆ.',
-            malayalam: 'എല്ലാ മാറ്റങ്ങളും നീക്കം చేయപ്പെടും.',
-            marathi: 'सर्व बदल काढून टाकले जातील.',
-            gujarati: 'તમામ ફેરફારો સાફ થઈ જશે.',
-            bengali: 'সমস্ত পরিবর্তন সাফ করা হবে।',
-            punjabi: 'ਸਾਰੀਆਂ ਤਬਦੀਲੀਆਂ ਮਿਟਾ ਦਿੱਤੀਆਂ ਜਾਣਗੀਆਂ।',
-            odia: 'ସମସ୍ତ ପରିବର୍ତ୍ତନ ହଟାଇ ଦିଆଯିବ।',
-            assamese: 'সকলো পৰিৱৰ্তন আঁতৰোৱা হʼব।',
-            konkani: 'सगळे बदल काडून उडयतले.',
-            nepali: 'सबै परिवर्तनहरू हटाइनेछन्।',
-            meitei: 'হোংদোক-হোংজিন খুদিংমক মুত্থৎকনি।',
-            mizo: 'Thil danglam zawng zawng paih a ni ang.',
-            kashmiri: 'تمام تبدیلیاں ختم گژھن۔',
-            ladakhi: 'བཟོ་བཅོས་ཚང་མ་བསུབ་རྒྱུ།',
-          ),
-          style: const TextStyle(color: Color(0xFF475569)),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(),
-            child: Text(
-              strings.localized(
-                telugu: 'రద్దు',
-                english: 'Cancel',
-                hindi: 'रद्द करें',
-                tamil: 'ரத்து செய்',
-                kannada: 'ರದ್ದು',
-                malayalam: 'റദ്ദാക്കുക',
-                marathi: 'रद्द करा',
-                gujarati: 'રદ કરો',
-                bengali: 'বাতিল',
-                punjabi: 'ਰੱਦ ਕਰੋ',
-                odia: 'ବାତିଲ୍',
-                assamese: 'বাতিল',
-                konkani: 'रद्द करा',
-                nepali: 'रद्द गर्नुहोस्',
-                meitei: 'তৌদবা',
-                mizo: 'Tihtawp',
-                kashmiri: 'منسوخ',
-                ladakhi: 'ཕྱིར་འཐེན།',
-              ),
-              style: const TextStyle(fontWeight: FontWeight.w600, color: Color(0xFF64748B)),
-            ),
-          ),
-          FilledButton(
-            style: FilledButton.styleFrom(
-              backgroundColor: const Color(0xFFDC2626),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-            ),
-            onPressed: () {
-              Navigator.of(ctx).pop();
-              setState(() {
-                _textElements.clear();
-                _stickers.clear();
-                _customBackgroundBytes = null;
-                _backgroundColor = const Color(0xFF1E1B4B);
-                _gradientColors = const <Color>[
-                  Color(0xFF312E81),
-                  Color(0xFF5B21B6),
-                  Color(0xFF7C3AED),
-                ];
-                _hasUnsavedChanges = false;
-                _initDefaultContent();
-              });
-            },
-            child: Text(
-              strings.localized(
-                telugu: 'రీసెట్',
-                english: 'Reset',
-                hindi: 'रीसेट',
-                tamil: 'மீட்டமை',
-                kannada: 'ಮರುಹೊಂದಿಸಿ',
-                malayalam: 'റീസെറ്റ്',
-                marathi: 'रीसेट',
-                gujarati: 'રીસેટ',
-                bengali: 'রিসেট',
-                punjabi: 'ਰੀਸੈਟ',
-                odia: 'ରିସେଟ୍',
-                assamese: 'ৰিচেট',
-                konkani: 'रीसेट',
-                nepali: 'रिसेट',
-                meitei: 'রিসেত',
-                mizo: 'Reset',
-                kashmiri: 'ریسیٹ',
-                ladakhi: 'ཡང་བསྐྱར།',
-              ),
-              style: const TextStyle(fontWeight: FontWeight.bold),
-            ),
-          ),
-        ],
-      ),
-    );
   }
 
   Future<bool> _onWillPop() async {
@@ -796,7 +989,7 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
             nepali: 'बचत नगरिएका परिवर्तनहरू हराउनेछन्।',
             meitei: 'কনদবা শেমদোকপশিং মাংখিগনি।',
             mizo: 'I save loh chuan a bo ang.',
-            kashmiri: 'محفوظ نتہ کٔرمژ تبدیلیاں گژھن ضائع।',
+            kashmiri: 'محفوظ نتہ کٔرمژ تبدیلیاں گژھن ضائع۔',
             ladakhi: 'མ་ཉར་བའི་བཟོ་བཅོས་རྣམས་བརླག་རྒྱུ།',
           ),
           style: const TextStyle(color: Color(0xFF475569)),
@@ -841,7 +1034,7 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
                 hindi: 'छोड़ें',
                 tamil: 'வெளியேறு',
                 kannada: 'ತ್ಯಜಿಸಿ',
-                malayalam: 'ഉപേക്ഷിക്കുക',
+                malayalam: 'உപേക്ഷിക്കുക',
                 marathi: 'सोडा',
                 gujarati: 'છોડો',
                 bengali: 'বাতিল',
@@ -867,7 +1060,7 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
   @override
   Widget build(BuildContext context) {
     final strings = context.strings;
-    final active = _activeText;
+    final active = _activeElement;
 
     return PopScope(
       canPop: !_hasUnsavedChanges,
@@ -897,34 +1090,34 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
           ),
           title: Text(
             strings.localized(
-              telugu: 'పోస్టర్ డిజైన్',
-              english: 'Poster Studio',
-              hindi: 'पोस्टर डिजाइन',
-              tamil: 'சுவரொட்டி வடிவமைப்பு',
-              kannada: 'ಪೋಸ್ಟರ್ ವಿನ್ಯಾಸ',
-              malayalam: 'പോസ്റ്റർ ഡിസൈൻ',
-              marathi: 'पोस्टर डिझाइन',
-              gujarati: 'પોસ્ટર ડિઝાઇન',
-              bengali: 'পোস্টার ডিজাইন',
-              punjabi: 'ਪੋਸਟਰ ਡਿਜ਼ਾਈਨ',
-              odia: 'ପୋଷ୍ଟର ଡିଜାଇନ୍',
-              assamese: 'পোষ্টাৰ ডিজাইন',
-              konkani: 'पोस्टर डिझाइन',
-              nepali: 'पोस्टर डिजाइन',
-              meitei: 'পোস্তর দিজাইন',
-              mizo: 'Poster Design',
-              kashmiri: 'پوسٹر ڈِزائن',
-              ladakhi: 'པོ་སི་ཊར་བཟོ་བཀོད།',
+              telugu: 'పోస్టర్ స్టూడియో ప్రో',
+              english: 'Poster Studio Pro',
+              hindi: 'पोस्टर स्टूडियो प्रो',
+              tamil: 'சுவரொட்டி ஸ்டுடியோ புரோ',
+              kannada: 'ಪೋಸ್ಟರ್ ಸ್ಟುಡಿಯೋ ಪ್ರೊ',
+              malayalam: 'പോസ്റ്റർ സ്റ്റുഡിയോ പ്രോ',
+              marathi: 'पोस्टर स्टुडिओ प्रो',
+              gujarati: 'પોસ્ટર સ્ટુડિયો પ્રો',
+              bengali: 'পোস্টার স্টুডিও প্রো',
+              punjabi: 'ਪੋਸਟਰ ਸਟੂਡੀਓ ਪ੍ਰੋ',
+              odia: 'ପୋଷ୍ଟର ଷ୍ଟୁଡିଓ ପ୍ରୋ',
+              assamese: 'পোষ্টাৰ ষ্টুডিঅʼ প্ৰʼ',
+              konkani: 'पोस्टर स्टुडियो प्रो',
+              nepali: 'पोस्टर स्टुडियो प्रो',
+              meitei: 'পোস্তর স্তুদিও প্রো',
+              mizo: 'Poster Studio Pro',
+              kashmiri: 'پوسٹر سٹوڈیو پرو',
+              ladakhi: 'པོ་སི་ཊར་སི་ཊུ་ཌི་ཡོ་ཕྲོ།',
             ),
             style: const TextStyle(
               fontSize: 17,
-              fontWeight: FontWeight.w700,
+              fontWeight: FontWeight.w800,
               color: Color(0xFF0F172A),
               letterSpacing: -0.2,
             ),
           ),
           actions: [
-            // Modern Save Pill Button
+            // Pro Save Pill Button
             FilledButton.icon(
               onPressed: _isExporting ? null : _saveToGallery,
               style: FilledButton.styleFrom(
@@ -967,7 +1160,7 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
             ),
             const SizedBox(width: 4),
 
-            // Material 3 3-dots Overflow Menu
+            // Material 3 Overflow Menu
             PopupMenuButton<String>(
               icon: const Icon(Icons.more_vert_rounded, color: Color(0xFF334155)),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -986,9 +1179,6 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
                     break;
                   case 'share':
                     _sharePoster();
-                    break;
-                  case 'reset':
-                    _resetCanvas();
                     break;
                 }
               },
@@ -1055,37 +1245,6 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
                     ],
                   ),
                 ),
-                PopupMenuItem(
-                  value: 'reset',
-                  child: Row(
-                    children: [
-                      const Icon(Icons.restart_alt_rounded, size: 20, color: Color(0xFFDC2626)),
-                      const SizedBox(width: 10),
-                      Text(
-                        strings.localized(
-                          telugu: 'రీసెట్ చేయండి',
-                          english: 'Reset Canvas',
-                          hindi: 'रीसेट करें',
-                          tamil: 'மீட்டமை',
-                          kannada: 'ಮರುಹೊಂದಿಸಿ',
-                          malayalam: 'റീസെറ്റ്',
-                          marathi: 'रीसेट करा',
-                          gujarati: 'રીસેટ કરો',
-                          bengali: 'রিসেট করুন',
-                          punjabi: 'ਰੀਸੈਟ ਕਰੋ',
-                          odia: 'ରିସେଟ୍ କରନ୍ତୁ',
-                          assamese: 'ৰিচেট কৰক',
-                          konkani: 'रीसेट करा',
-                          nepali: 'रिसेट गर्नुहोस्',
-                          meitei: 'রিসেত তৌবীয়ু',
-                          mizo: 'Reset rawh',
-                          kashmiri: 'ریسیٹ کٔریو',
-                          ladakhi: 'ཡང་བསྐྱར་བཟོས།',
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
               ],
             ),
             const SizedBox(width: 6),
@@ -1093,14 +1252,15 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
         ),
         body: Column(
           children: [
-            // Canvas Workspace
+            // Studio Workbench Stage
             Expanded(
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: () {
                   setState(() {
-                    _selectedTextId = null;
-                    _selectedStickerId = null;
+                    _selectedElementId = null;
+                    _snapX = false;
+                    _snapY = false;
                   });
                 },
                 child: Center(
@@ -1112,10 +1272,10 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
               ),
             ),
 
-            // Material 3 Contextual Bottom Dock
-            active != null ? _buildContextualTextInspector(active) : _buildMainCreationDock(),
+            // Contextual Inspector vs Bottom Drawer
+            active != null ? _buildContextualFloatingToolbar(active) : _buildCorporateBottomDrawer(),
 
-            // Banner Ad Container
+            // AdMob Banner Container
             if (!widget.isPro && _isBannerLoaded && _bannerAd != null)
               Container(
                 width: _bannerAd!.size.width.toDouble(),
@@ -1164,8 +1324,8 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
             borderRadius: BorderRadius.circular(18),
             boxShadow: const [
               BoxShadow(
-                color: Color(0x18000000),
-                blurRadius: 22,
+                color: Color(0x1A000000),
+                blurRadius: 24,
                 spreadRadius: 1,
                 offset: Offset(0, 8),
               ),
@@ -1177,18 +1337,30 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                // 1. Background Layer
+                // 1. Background
                 _buildBackgroundLayer(),
 
-                // 2. Stickers
-                for (final sticker in _stickers)
-                  _buildStickerItem(sticker, canvasW, canvasH),
+                // 2. Smart Magnetic Snap Crosshairs
+                if (!_isExporting && _snapX)
+                  Positioned(
+                    top: 0,
+                    bottom: 0,
+                    left: canvasW / 2 - 0.75,
+                    child: Container(width: 1.5, color: const Color(0xFF38BDF8)),
+                  ),
+                if (!_isExporting && _snapY)
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    top: canvasH / 2 - 0.75,
+                    child: Container(height: 1.5, color: const Color(0xFF38BDF8)),
+                  ),
 
-                // 3. Texts
-                for (final element in _textElements)
-                  _buildTextItem(element, canvasH),
+                // 3. Dynamic Interactive Elements
+                for (final el in _elements)
+                  _buildInteractiveElement(el, canvasW, canvasH),
 
-                // 4. Profile Footer (if enabled)
+                // 4. Professional Branding Footer
                 if (_showProfileFooter)
                   Positioned(
                     left: 0,
@@ -1229,103 +1401,211 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
     return Container(color: _backgroundColor);
   }
 
-  Widget _buildStickerItem(CanvasStickerElement sticker, double canvasW, double canvasH) {
-    final isSelected = _selectedStickerId == sticker.id && !_isExporting;
-    final posX = (sticker.dx * canvasW) - (sticker.size / 2);
-    final posY = (sticker.dy * canvasH) - (sticker.size / 2);
+  Widget _buildInteractiveElement(CanvasElement el, double canvasW, double canvasH) {
+    final isSelected = _selectedElementId == el.id && !_isExporting;
+    final posX = (el.dx * canvasW);
+    final posY = (el.dy * canvasH);
 
     return Positioned(
-      left: posX.clamp(0.0, canvasW - sticker.size),
-      top: posY.clamp(0.0, canvasH - sticker.size),
-      child: GestureDetector(
-        onTap: () {
-          setState(() {
-            _selectedStickerId = sticker.id;
-            _selectedTextId = null;
-          });
-        },
-        onPanUpdate: (details) {
-          setState(() {
-            sticker.dx += details.delta.dx / canvasW;
-            sticker.dy += details.delta.dy / canvasH;
-            _hasUnsavedChanges = true;
-          });
-        },
-        child: Container(
-          width: sticker.size,
-          height: sticker.size,
-          decoration: BoxDecoration(
-            border: isSelected
-                ? Border.all(color: const Color(0xFF2563EB), width: 2)
-                : null,
-            borderRadius: BorderRadius.circular(10),
+      left: posX,
+      top: posY,
+      child: FractionalTranslation(
+        translation: const Offset(-0.5, -0.5),
+        child: GestureDetector(
+          onTap: () {
+            setState(() {
+              _selectedElementId = el.id;
+            });
+          },
+          onDoubleTap: () {
+            if (el.type == ElementType.text) {
+              _editTextDialog(el);
+            }
+          },
+          onPanUpdate: (details) {
+            setState(() {
+              final newDx = (el.dx + (details.delta.dx / canvasW)).clamp(0.05, 0.95);
+              final newDy = (el.dy + (details.delta.dy / canvasH)).clamp(0.05, 0.95);
+
+              // Smart Magnetic Snap to Center
+              if ((newDx - 0.5).abs() < 0.02) {
+                el.dx = 0.5;
+                _snapX = true;
+              } else {
+                el.dx = newDx;
+                _snapX = false;
+              }
+
+              if ((newDy - 0.5).abs() < 0.02) {
+                el.dy = 0.5;
+                _snapY = true;
+              } else {
+                el.dy = newDy;
+                _snapY = false;
+              }
+
+              _hasUnsavedChanges = true;
+            });
+          },
+          onPanEnd: (_) {
+            setState(() {
+              _snapX = false;
+              _snapY = false;
+            });
+          },
+          child: Transform.rotate(
+            angle: el.rotation,
+            child: Transform.scale(
+              scale: el.scale,
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Container(
+                    constraints: BoxConstraints(maxWidth: el.wrapWidth),
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      border: isSelected
+                          ? Border.all(color: const Color(0xFF38BDF8), width: 1.5)
+                          : null,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: _renderElementContent(el),
+                  ),
+
+                  // Agency Corner Manipulation Handles (Direct Interactive Scaling)
+                  if (isSelected) ...[
+                    // Bottom-Right Scale Handle
+                    Positioned(
+                      bottom: -8,
+                      right: -8,
+                      child: GestureDetector(
+                        onPanUpdate: (details) {
+                          setState(() {
+                            el.scale = (el.scale + (details.delta.dx * 0.01)).clamp(0.5, 3.0);
+                            _hasUnsavedChanges = true;
+                          });
+                        },
+                        child: Container(
+                          width: 20,
+                          height: 20,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            shape: BoxShape.circle,
+                            border: Border.all(color: const Color(0xFF0284C7), width: 2.5),
+                            boxShadow: const [
+                              BoxShadow(color: Color(0x30000000), blurRadius: 4, offset: Offset(0, 1)),
+                            ],
+                          ),
+                          child: const Icon(Icons.aspect_ratio_rounded, size: 10, color: Color(0xFF0284C7)),
+                        ),
+                      ),
+                    ),
+                    // Top-Right Rotation Handle
+                    Positioned(
+                      top: -18,
+                      right: -18,
+                      child: GestureDetector(
+                        onPanUpdate: (details) {
+                          setState(() {
+                            el.rotation += (details.delta.dx * 0.03);
+                            // Snap to 0 degrees if close
+                            if (el.rotation.abs() < 0.05) el.rotation = 0.0;
+                            _hasUnsavedChanges = true;
+                          });
+                        },
+                        child: Container(
+                          width: 22,
+                          height: 22,
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF2563EB),
+                            shape: BoxShape.circle,
+                            border: Border.all(color: Colors.white, width: 2),
+                            boxShadow: const [
+                              BoxShadow(color: Color(0x30000000), blurRadius: 4, offset: Offset(0, 1)),
+                            ],
+                          ),
+                          child: const Icon(Icons.rotate_right_rounded, size: 13, color: Colors.white),
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
           ),
-          child: Image.memory(sticker.bytes, fit: BoxFit.contain),
         ),
       ),
     );
   }
 
-  Widget _buildTextItem(CanvasTextElement element, double canvasH) {
-    final isSelected = _selectedTextId == element.id && !_isExporting;
-    final posY = (element.dy * canvasH);
-    final textToShow = element.isUppercase ? element.text.toUpperCase() : element.text;
-
-    return Positioned(
-      left: 0,
-      right: 0,
-      top: posY.clamp(12.0, canvasH - 72.0),
-      child: Center(
-        child: GestureDetector(
-          onTap: () {
-            setState(() {
-              _selectedTextId = element.id;
-              _selectedStickerId = null;
-            });
-          },
-          onDoubleTap: () => _editTextDialog(element),
-          onPanUpdate: (details) {
-            setState(() {
-              element.dy += details.delta.dy / canvasH;
-              _hasUnsavedChanges = true;
-            });
-          },
-          child: Container(
-            margin: const EdgeInsets.symmetric(horizontal: 16),
-            padding: EdgeInsets.symmetric(
-              horizontal: element.backgroundColor != null ? 14 : 8,
-              vertical: element.backgroundColor != null ? 8 : 4,
-            ),
-            decoration: BoxDecoration(
-              color: element.backgroundColor,
-              borderRadius: BorderRadius.circular(12),
-              border: isSelected
-                  ? Border.all(color: const Color(0xFF38BDF8), width: 1.8)
-                  : null,
-            ),
-            child: Text(
-              textToShow,
-              textAlign: element.textAlign,
-              style: TextStyle(
-                fontSize: element.fontSize,
-                color: element.textColor,
-                fontFamily: element.fontFamily,
-                fontWeight: element.fontWeight,
-                fontStyle: element.fontStyle,
-                decoration: element.isUnderline ? TextDecoration.underline : TextDecoration.none,
-                decorationColor: element.textColor,
-                shadows: element.hasShadow
-                    ? const [
-                        Shadow(
-                          color: Colors.black54,
-                          blurRadius: 6,
-                          offset: Offset(1.5, 1.5),
-                        ),
-                      ]
-                    : null,
-              ),
-            ),
+  Widget _renderElementContent(CanvasElement el) {
+    if (el.type == ElementType.badge) {
+      return Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+        decoration: BoxDecoration(
+          color: el.badgeColor,
+          borderRadius: BorderRadius.circular(20),
+          boxShadow: const [
+            BoxShadow(color: Color(0x20000000), blurRadius: 6, offset: Offset(0, 2)),
+          ],
+        ),
+        child: Text(
+          el.badgeLabel,
+          style: TextStyle(
+            fontSize: el.fontSize,
+            color: el.textColor,
+            fontWeight: el.fontWeight,
+            letterSpacing: 0.5,
           ),
+        ),
+      );
+    }
+
+    if (el.type == ElementType.sticker && el.imageBytes != null) {
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(12),
+        child: Image.memory(
+          el.imageBytes!,
+          width: 120,
+          height: 120,
+          fit: BoxFit.contain,
+        ),
+      );
+    }
+
+    // Text Render
+    final textToShow = el.isUppercase ? el.text.toUpperCase() : el.text;
+    return Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: el.backgroundColor != null ? 14 : 0,
+        vertical: el.backgroundColor != null ? 6 : 0,
+      ),
+      decoration: BoxDecoration(
+        color: el.backgroundColor,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Text(
+        textToShow,
+        textAlign: el.textAlign,
+        style: TextStyle(
+          fontSize: el.fontSize,
+          color: el.textColor,
+          fontFamily: el.fontFamily,
+          fontWeight: el.fontWeight,
+          fontStyle: el.fontStyle,
+          letterSpacing: el.letterSpacing,
+          height: el.lineHeight,
+          decoration: el.isUnderline ? TextDecoration.underline : TextDecoration.none,
+          decorationColor: el.textColor,
+          shadows: el.hasShadow
+              ? [
+                  Shadow(
+                    color: el.shadowColor,
+                    blurRadius: el.shadowBlur,
+                    offset: const Offset(2, 2),
+                  ),
+                ]
+              : null,
         ),
       ),
     );
@@ -1342,9 +1622,9 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
 
     return Container(
       width: canvasW,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
       decoration: BoxDecoration(
-        color: Colors.black.withValues(alpha: 0.76),
+        color: Colors.black.withValues(alpha: 0.8),
         border: const Border(
           top: BorderSide(color: Color(0xFFFFB703), width: 1.5),
         ),
@@ -1355,8 +1635,8 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
             ClipRRect(
               borderRadius: BorderRadius.circular(20),
               child: SizedBox(
-                width: 36,
-                height: 36,
+                width: 38,
+                height: 38,
                 child: Image.file(
                   File(profile.photoPath),
                   fit: BoxFit.cover,
@@ -1366,8 +1646,8 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
             )
           else
             Container(
-              width: 36,
-              height: 36,
+              width: 38,
+              height: 38,
               decoration: const BoxDecoration(
                 color: Color(0xFFE11D48),
                 shape: BoxShape.circle,
@@ -1401,14 +1681,14 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
                     designation,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 10, color: Colors.white70),
+                    style: const TextStyle(fontSize: 10.5, color: Colors.white70),
                   ),
               ],
             ),
           ),
           if (hasPhone)
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
               decoration: BoxDecoration(
                 color: Colors.white.withValues(alpha: 0.16),
                 borderRadius: BorderRadius.circular(12),
@@ -1434,8 +1714,295 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
     );
   }
 
-  // View A: Main Creation Dock (When no text element is selected)
-  Widget _buildMainCreationDock() {
+  // Floating Contextual Inspector (When any Canvas Element IS selected)
+  Widget _buildContextualFloatingToolbar(CanvasElement active) {
+    final strings = context.strings;
+
+    return Container(
+      padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        boxShadow: [
+          BoxShadow(color: Color(0x0E000000), blurRadius: 18, offset: Offset(0, -4)),
+        ],
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // Row 1: Direct Actions (Edit, Duplicate, Layer Up/Down, Delete)
+          Row(
+            children: [
+              if (active.type == ElementType.text)
+                FilledButton.tonalIcon(
+                  onPressed: () => _editTextDialog(active),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: const Color(0xFFEFF6FF),
+                    foregroundColor: const Color(0xFF2563EB),
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  ),
+                  icon: const Icon(Icons.edit_rounded, size: 15),
+                  label: Text(
+                    strings.localized(
+                      telugu: 'ఎడిట్',
+                      english: 'Edit',
+                      hindi: 'संपादित करें',
+                      tamil: 'திருத்து',
+                      kannada: 'ಸಂಪಾದಿಸಿ',
+                      malayalam: 'എഡിറ്റ്',
+                      marathi: 'संपादित करा',
+                      gujarati: 'સંપાદિત કરો',
+                      bengali: 'সম্পাদনা',
+                      punjabi: 'ਸੰਪਾਦਿਤ ਕਰੋ',
+                      odia: 'ସଂପାଦନ',
+                      assamese: 'সম্পাদনা',
+                      konkani: 'संपादीत करा',
+                      nepali: 'सम्पादन',
+                      meitei: 'শেমদোকউ',
+                      mizo: 'Siamtha',
+                      kashmiri: 'ایڈیٹ',
+                      ladakhi: 'བཅོས།',
+                    ),
+                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+                  ),
+                ),
+              const Spacer(),
+
+              // Duplicate
+              _buildTonalToolButton(
+                icon: Icons.copy_rounded,
+                tooltip: 'Duplicate',
+                onTap: _duplicateActiveElement,
+              ),
+              const SizedBox(width: 6),
+
+              // Bring to Front
+              _buildTonalToolButton(
+                icon: Icons.flip_to_front_rounded,
+                tooltip: 'Bring to Front',
+                onTap: _bringActiveToFront,
+              ),
+              const SizedBox(width: 6),
+
+              // Send to Back
+              _buildTonalToolButton(
+                icon: Icons.flip_to_back_rounded,
+                tooltip: 'Send to Back',
+                onTap: _sendActiveToBack,
+              ),
+              const SizedBox(width: 6),
+
+              // Delete
+              IconButton(
+                style: IconButton.styleFrom(
+                  backgroundColor: const Color(0xFFFEE2E2),
+                  foregroundColor: const Color(0xFFDC2626),
+                  padding: const EdgeInsets.all(8),
+                ),
+                icon: const Icon(Icons.delete_outline_rounded, size: 18),
+                onPressed: _deleteActiveElement,
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 10),
+
+          // Row 2: Typography / Font options (if text)
+          if (active.type == ElementType.text) ...[
+            SizedBox(
+              height: 32,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: _nativeFonts.length,
+                separatorBuilder: (_, _) => const SizedBox(width: 6),
+                itemBuilder: (context, index) {
+                  final font = _nativeFonts[index];
+                  final isSelected = active.fontFamily == font['family'];
+                  return ChoiceChip(
+                    label: Text(
+                      font['name']!,
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontFamily: font['family'],
+                        fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+                        color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF475569),
+                      ),
+                    ),
+                    selected: isSelected,
+                    selectedColor: const Color(0xFFEFF6FF),
+                    backgroundColor: const Color(0xFFF1F5F9),
+                    side: BorderSide(
+                      color: isSelected ? const Color(0xFF3B82F6) : const Color(0xFFE2E8F0),
+                      width: 1.2,
+                    ),
+                    onSelected: (_) {
+                      _updateActiveElement((t) => t.copyWith(fontFamily: font['family']));
+                    },
+                  );
+                },
+              ),
+            ),
+            const SizedBox(height: 10),
+
+            // Typography Controls: Align, Bold, Italic, Capsule, Colors
+            Row(
+              children: [
+                _buildTonalToolButton(
+                  icon: Icons.format_bold_rounded,
+                  isActive: active.fontWeight == FontWeight.bold,
+                  onTap: () {
+                    _updateActiveElement(
+                      (t) => t.copyWith(
+                        fontWeight: t.fontWeight == FontWeight.bold ? FontWeight.normal : FontWeight.bold,
+                      ),
+                    );
+                  },
+                ),
+                const SizedBox(width: 4),
+                _buildTonalToolButton(
+                  icon: Icons.format_italic_rounded,
+                  isActive: active.fontStyle == FontStyle.italic,
+                  onTap: () {
+                    _updateActiveElement(
+                      (t) => t.copyWith(
+                        fontStyle: t.fontStyle == FontStyle.italic ? FontStyle.normal : FontStyle.italic,
+                      ),
+                    );
+                  },
+                ),
+                const SizedBox(width: 4),
+                _buildTonalToolButton(
+                  icon: active.textAlign == TextAlign.left
+                      ? Icons.format_align_left_rounded
+                      : active.textAlign == TextAlign.right
+                          ? Icons.format_align_right_rounded
+                          : Icons.format_align_center_rounded,
+                  isActive: true,
+                  onTap: () {
+                    TextAlign next = TextAlign.center;
+                    if (active.textAlign == TextAlign.center) {
+                      next = TextAlign.left;
+                    } else if (active.textAlign == TextAlign.left) {
+                      next = TextAlign.right;
+                    } else {
+                      next = TextAlign.center;
+                    }
+                    _updateActiveElement((t) => t.copyWith(textAlign: next));
+                  },
+                ),
+                const SizedBox(width: 8),
+
+                // Capsule Highlight
+                GestureDetector(
+                  onTap: () {
+                    if (active.backgroundColor == null) {
+                      _updateActiveElement((t) => t.copyWith(backgroundColor: Colors.black.withValues(alpha: 0.65)));
+                    } else {
+                      _updateActiveElement((t) => t.copyWith(clearBackgroundColor: true));
+                    }
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: active.backgroundColor != null ? const Color(0xFFEFF6FF) : const Color(0xFFF1F5F9),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: active.backgroundColor != null ? const Color(0xFF3B82F6) : const Color(0xFFE2E8F0),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.highlight_rounded,
+                          size: 14,
+                          color: active.backgroundColor != null ? const Color(0xFF2563EB) : const Color(0xFF64748B),
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          strings.localized(
+                            telugu: 'బాక్స్',
+                            english: 'Box',
+                            hindi: 'बॉक्स',
+                            tamil: 'பெட்டி',
+                            kannada: 'ಬಾಕ್ಸ್',
+                            malayalam: 'ബോക്സ്',
+                            marathi: 'बॉक्स',
+                            gujarati: 'બોક્સ',
+                            bengali: 'বাক্স',
+                            punjabi: 'ਬਾਕਸ',
+                            odia: 'ବାକ୍ସ',
+                            assamese: 'বাকচ',
+                            konkani: 'बॉक्स',
+                            nepali: 'बक्स',
+                            meitei: 'বোক্স',
+                            mizo: 'Bawm',
+                            kashmiri: 'باکس',
+                            ladakhi: 'སྒམ།',
+                          ),
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.bold,
+                            color: active.backgroundColor != null ? const Color(0xFF2563EB) : const Color(0xFF64748B),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+
+                const SizedBox(width: 8),
+
+                // Color Carousel
+                Expanded(
+                  child: SizedBox(
+                    height: 28,
+                    child: ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      itemCount: _swatchColors.length,
+                      separatorBuilder: (_, _) => const SizedBox(width: 6),
+                      itemBuilder: (context, index) {
+                        final col = _swatchColors[index];
+                        final isSelected = active.textColor == col;
+                        return GestureDetector(
+                          onTap: () {
+                            _updateActiveElement((t) => t.copyWith(textColor: col));
+                          },
+                          child: Container(
+                            width: 28,
+                            height: 28,
+                            decoration: BoxDecoration(
+                              color: col,
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: isSelected ? const Color(0xFF2563EB) : const Color(0xFFCBD5E1),
+                                width: isSelected ? 2.5 : 1,
+                              ),
+                            ),
+                            child: isSelected
+                                ? Icon(
+                                    Icons.check,
+                                    size: 14,
+                                    color: col == Colors.white ? Colors.black : Colors.white,
+                                  )
+                                : null,
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  // Corporate Bottom Drawer (When NO element is selected)
+  Widget _buildCorporateBottomDrawer() {
     final strings = context.strings;
 
     return Container(
@@ -1443,47 +2010,47 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
         color: Colors.white,
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         boxShadow: [
-          BoxShadow(color: Color(0x0C000000), blurRadius: 16, offset: Offset(0, -3)),
+          BoxShadow(color: Color(0x0E000000), blurRadius: 18, offset: Offset(0, -4)),
         ],
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           const SizedBox(height: 10),
-          // Clean Material 3 Horizontal Tab Segment Pills
+          // Clean Segmented Tabs (Templates | Text | Background | Badges | Branding)
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: Row(
               children: [
                 Expanded(
-                  child: _buildMainTabPill(
+                  child: _buildDrawerCategoryPill(
                     0,
-                    Icons.palette_rounded,
+                    Icons.dashboard_customize_rounded,
                     strings.localized(
-                      telugu: 'బ్యాక్‌గ్రౌండ్',
-                      english: 'Background',
-                      hindi: 'पृष्ठभूमि',
-                      tamil: 'பின்னணி',
-                      kannada: 'ಹಿನ್ನೆಲೆ',
-                      malayalam: 'പശ്ചാത്തലം',
-                      marathi: 'पार्श्वभूमी',
-                      gujarati: 'પૃષ્ઠભૂમિ',
-                      bengali: 'পটভূমি',
-                      punjabi: 'ਪਿਛੋਕੜ',
-                      odia: 'ପୃଷ୍ଠଭୂମି',
-                      assamese: 'পৃষ্ঠভূমি',
-                      konkani: 'फाटभूंय',
-                      nepali: 'पृष्ठभूमि',
-                      meitei: 'নুংগী মতৌ',
-                      mizo: 'Hnunglam',
-                      kashmiri: 'پَس منظر',
-                      ladakhi: 'རྒྱབ་ལྗོངས།',
+                      telugu: 'టెంప్లేట్లు',
+                      english: 'Templates',
+                      hindi: 'टेम्प्लेट्स',
+                      tamil: 'வார்ப்புருக்கள்',
+                      kannada: 'ಟೆಂಪ್ಲೇಟ್‌ಗಳು',
+                      malayalam: 'ടെംപ്ലേറ്റുകൾ',
+                      marathi: 'टेम्पलेट्स',
+                      gujarati: 'ટેમ્પલેટ્સ',
+                      bengali: 'টেমপ্লেট',
+                      punjabi: 'ਟੈਂਪਲੇਟ',
+                      odia: 'ଟେମ୍ପଲେଟ୍',
+                      assamese: 'টেমপ্লেটসমূহ',
+                      konkani: 'टेम्पलेट्स',
+                      nepali: 'टेम्प्लेटहरू',
+                      meitei: 'তেম্প্লেতশিং',
+                      mizo: 'Templates',
+                      kashmiri: 'ٹیمپلیٹس',
+                      ladakhi: 'དཔེ་གཞི།',
                     ),
                   ),
                 ),
-                const SizedBox(width: 6),
+                const SizedBox(width: 5),
                 Expanded(
-                  child: _buildMainTabPill(
+                  child: _buildDrawerCategoryPill(
                     1,
                     Icons.title_rounded,
                     strings.localized(
@@ -1508,37 +2075,64 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
                     ),
                   ),
                 ),
-                const SizedBox(width: 6),
+                const SizedBox(width: 5),
                 Expanded(
-                  child: _buildMainTabPill(
+                  child: _buildDrawerCategoryPill(
                     2,
-                    Icons.add_photo_alternate_rounded,
+                    Icons.palette_rounded,
                     strings.localized(
-                      telugu: 'ఫోటో',
-                      english: 'Photo',
-                      hindi: 'फ़ोटो',
-                      tamil: 'படம்',
-                      kannada: 'ಫೋಟೋ',
-                      malayalam: 'ഫോട്ടോ',
-                      marathi: 'फोटो',
-                      gujarati: 'ફોટો',
-                      bengali: 'ছবি',
-                      punjabi: 'ਫੋਟੋ',
-                      odia: 'ଫଟୋ',
-                      assamese: 'ফটো',
-                      konkani: 'फोटो',
-                      nepali: 'फोटो',
-                      meitei: 'ফোতো',
-                      mizo: 'Thlalak',
-                      kashmiri: 'فوٹو',
-                      ladakhi: 'འདྲ་པར།',
+                      telugu: 'బ్యాక్‌గ్రౌండ్',
+                      english: 'Background',
+                      hindi: 'पृष्ठभूमि',
+                      tamil: 'பின்னணி',
+                      kannada: 'ಹಿನ್ನೆಲೆ',
+                      malayalam: 'പശ്ചാത്തലം',
+                      marathi: 'पार्श्वभूमी',
+                      gujarati: 'પૃષ્ઠભૂમિ',
+                      bengali: 'পটভূমি',
+                      punjabi: 'ਪਿਛੋਕੜ',
+                      odia: 'ପୃଷ୍ଠଭୂମି',
+                      assamese: 'পৃষ্ঠভূমি',
+                      konkani: 'फाटभूंय',
+                      nepali: 'पृष्ठभूमि',
+                      meitei: 'নুংগী মতৌ',
+                      mizo: 'Hnunglam',
+                      kashmiri: 'پَس منظر',
+                      ladakhi: 'རྒྱབ་ལྗོངས།',
                     ),
                   ),
                 ),
-                const SizedBox(width: 6),
+                const SizedBox(width: 5),
                 Expanded(
-                  child: _buildMainTabPill(
+                  child: _buildDrawerCategoryPill(
                     3,
+                    Icons.military_tech_rounded,
+                    strings.localized(
+                      telugu: 'బ్యాడ్జ్‌లు',
+                      english: 'Badges',
+                      hindi: 'बैज',
+                      tamil: 'பேட்ஜ்கள்',
+                      kannada: 'ಬ್ಯಾಡ್ಜ್‌ಗಳು',
+                      malayalam: 'ബാഡ്ജുകൾ',
+                      marathi: 'बॅज',
+                      gujarati: 'બેજ',
+                      bengali: 'ব্যাজ',
+                      punjabi: 'ਬੈਜ',
+                      odia: 'ବ୍ୟାଜ୍',
+                      assamese: 'বেজসমূহ',
+                      konkani: 'बॅज',
+                      nepali: 'ब्याजहरू',
+                      meitei: 'বেজশিং',
+                      mizo: 'Badge-te',
+                      kashmiri: 'بیجز',
+                      ladakhi: 'རྟགས།',
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 5),
+                Expanded(
+                  child: _buildDrawerCategoryPill(
+                    4,
                     Icons.badge_rounded,
                     strings.localized(
                       telugu: 'ప్రొఫైల్',
@@ -1568,11 +2162,11 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
 
           const SizedBox(height: 12),
 
-          // Dock Sub-Content
+          // Drawer Body Content
           Container(
-            height: 130,
+            height: 125,
             padding: const EdgeInsets.symmetric(horizontal: 14),
-            child: _buildMainDockContent(),
+            child: _buildDrawerCategoryContent(),
           ),
           const SizedBox(height: 6),
         ],
@@ -1580,18 +2174,18 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
     );
   }
 
-  Widget _buildMainTabPill(int index, IconData icon, String label) {
-    final isSelected = _activeMainTab == index;
+  Widget _buildDrawerCategoryPill(int index, IconData icon, String label) {
+    final isSelected = _activeDrawerTab == index;
     return Material(
       color: Colors.transparent,
       child: InkWell(
-        onTap: () => setState(() => _activeMainTab = index),
-        borderRadius: BorderRadius.circular(16),
+        onTap: () => setState(() => _activeDrawerTab = index),
+        borderRadius: BorderRadius.circular(14),
         child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 8),
+          padding: const EdgeInsets.symmetric(vertical: 7),
           decoration: BoxDecoration(
             color: isSelected ? const Color(0xFFEFF6FF) : const Color(0xFFF8FAFC),
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(14),
             border: Border.all(
               color: isSelected ? const Color(0xFF3B82F6) : const Color(0xFFE2E8F0),
               width: 1.2,
@@ -1602,7 +2196,7 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
             children: [
               Icon(
                 icon,
-                size: 19,
+                size: 18,
                 color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF64748B),
               ),
               const SizedBox(height: 2),
@@ -1611,7 +2205,7 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: 11,
+                  fontSize: 10.5,
                   fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
                   color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF64748B),
                 ),
@@ -1623,12 +2217,150 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
     );
   }
 
-  Widget _buildMainDockContent() {
+  Widget _buildDrawerCategoryContent() {
     final strings = context.strings;
 
-    switch (_activeMainTab) {
+    switch (_activeDrawerTab) {
       case 0:
-        // Background Options
+        // Curated Templates Shelf (Instant Professional Posters)
+        final templates = [
+          _buildFestivalGreetingPreset(),
+          _buildBusinessOfferPreset(),
+          _buildBirthdayPreset(),
+          _buildDailyQuotePreset(),
+        ];
+
+        return ListView.separated(
+          scrollDirection: Axis.horizontal,
+          itemCount: templates.length,
+          separatorBuilder: (_, _) => const SizedBox(width: 10),
+          itemBuilder: (context, index) {
+            final t = templates[index];
+            return GestureDetector(
+              onTap: () => _applyPresetTemplate(t),
+              child: Container(
+                width: 140,
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: t.gradientColors,
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
+                  borderRadius: BorderRadius.circular(16),
+                  boxShadow: const [
+                    BoxShadow(color: Color(0x18000000), blurRadius: 6, offset: Offset(0, 3)),
+                  ],
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                      decoration: BoxDecoration(
+                        color: Colors.black.withValues(alpha: 0.35),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Text(
+                        t.category,
+                        style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: Colors.white),
+                      ),
+                    ),
+                    Text(
+                      t.name,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w900,
+                        color: Colors.white,
+                        shadows: [Shadow(color: Colors.black54, blurRadius: 4)],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+
+      case 1:
+        // Add Text & Photos Shelf
+        return Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            FilledButton.icon(
+              onPressed: _addNewText,
+              style: FilledButton.styleFrom(
+                backgroundColor: const Color(0xFF2563EB),
+                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              ),
+              icon: const Icon(Icons.add_rounded, size: 20),
+              label: Text(
+                strings.localized(
+                  telugu: 'టెక్స్ట్ జోడించండి',
+                  english: 'Add Text',
+                  hindi: 'टेक्स्ट जोड़ें',
+                  tamil: 'உரை சேர்க்க',
+                  kannada: 'ಪಠ್ಯ ಸೇರಿಸಿ',
+                  malayalam: 'വാചകം ചേർക്കുക',
+                  marathi: 'मजकूर जोडा',
+                  gujarati: 'લખાણ ઉમેરો',
+                  bengali: 'পাঠ্য যোগ করুন',
+                  punjabi: 'ਟੈਕਸਟ ਸ਼ਾਮਲ ਕਰੋ',
+                  odia: 'ପାଠ୍ୟ ଯୋଡ଼ନ୍ତୁ',
+                  assamese: 'পাঠ্য যোগ কৰক',
+                  konkani: 'मजकूर जोडा',
+                  nepali: 'पाठ थप्नुहोस्',
+                  meitei: 'তেক্সত হাপচিনবা',
+                  mizo: 'Thu dah rawh',
+                  kashmiri: 'عبارت ترٛاویو',
+                  ladakhi: 'ཚིག་སྣོན།',
+                ),
+                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+              ),
+            ),
+            const SizedBox(width: 14),
+            OutlinedButton.icon(
+              onPressed: _addPhotoSticker,
+              style: OutlinedButton.styleFrom(
+                foregroundColor: const Color(0xFF1E293B),
+                side: const BorderSide(color: Color(0xFFCBD5E1)),
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              ),
+              icon: const Icon(Icons.add_photo_alternate_rounded, size: 20, color: Color(0xFF7C3AED)),
+              label: Text(
+                strings.localized(
+                  telugu: 'ఫోటో/లోగో',
+                  english: 'Photo/Logo',
+                  hindi: 'फ़ोटो/लोगो',
+                  tamil: 'படம்/லோகோ',
+                  kannada: 'ಫೋಟೋ/ಲೋಗೋ',
+                  malayalam: 'ഫോട്ടോ/ലോഗോ',
+                  marathi: 'फोटो/लोगो',
+                  gujarati: 'ફોટો/લોગો',
+                  bengali: 'ছবি/লোগো',
+                  punjabi: 'ਫੋਟੋ/ਲੋਗੋ',
+                  odia: 'ଫଟୋ/ଲୋଗୋ',
+                  assamese: 'ফটো/লোগো',
+                  konkani: 'फोटो/लोगो',
+                  nepali: 'फोटो/लोगो',
+                  meitei: 'ফোতো/লোগো',
+                  mizo: 'Thlalak/Logo',
+                  kashmiri: 'فوٹو/لوگو',
+                  ladakhi: 'འདྲ་པར/རྟགས་རིས།',
+                ),
+                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+              ),
+            ),
+          ],
+        );
+
+      case 2:
+        // Background Palette & Gallery Picker
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -1639,10 +2371,10 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
                   style: OutlinedButton.styleFrom(
                     foregroundColor: const Color(0xFF1E293B),
                     side: const BorderSide(color: Color(0xFFCBD5E1)),
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   ),
-                  icon: const Icon(Icons.add_photo_alternate_outlined, size: 16, color: Color(0xFF2563EB)),
+                  icon: const Icon(Icons.photo_library_outlined, size: 15, color: Color(0xFF2563EB)),
                   label: Text(
                     strings.localized(
                       telugu: 'గ్యాలరీ నుండి',
@@ -1664,7 +2396,7 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
                       kashmiri: 'گیَلری منٛزٕ',
                       ladakhi: 'འདྲ་པར་ཁང་ནས།',
                     ),
-                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+                    style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -1694,7 +2426,6 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
               ],
             ),
             const SizedBox(height: 8),
-            // Gradients row
             SizedBox(
               height: 38,
               child: ListView.separated(
@@ -1727,14 +2458,13 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
                 },
               ),
             ),
-            const SizedBox(height: 8),
-            // Solid colors row
+            const SizedBox(height: 6),
             SizedBox(
-              height: 32,
+              height: 30,
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 itemCount: editorBackgroundColors.length,
-                separatorBuilder: (_, _) => const SizedBox(width: 8),
+                separatorBuilder: (_, _) => const SizedBox(width: 6),
                 itemBuilder: (context, index) {
                   final col = editorBackgroundColors[index];
                   return GestureDetector(
@@ -1747,8 +2477,8 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
                       });
                     },
                     child: Container(
-                      width: 32,
-                      height: 32,
+                      width: 30,
+                      height: 30,
                       decoration: BoxDecoration(
                         color: col,
                         shape: BoxShape.circle,
@@ -1762,113 +2492,49 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
           ],
         );
 
-      case 1:
-        // Text Tab Options
-        return Center(
-          child: FilledButton.icon(
-            onPressed: _addNewText,
-            style: FilledButton.styleFrom(
-              backgroundColor: const Color(0xFF2563EB),
-              foregroundColor: Colors.white,
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-            ),
-            icon: const Icon(Icons.add_rounded, size: 20),
-            label: Text(
-              strings.localized(
-                telugu: 'క్రొత్త టెక్స్ట్ జోడించండి',
-                english: 'Add New Text',
-                hindi: 'नया टेक्स्ट जोड़ें',
-                tamil: 'புதிய உரையைச் சேர்க்கவும்',
-                kannada: 'ಹೊಸ ಪಠ್ಯವನ್ನು ಸೇರಿಸಿ',
-                malayalam: 'പുതിയ വാചകം ചേർക്കുക',
-                marathi: 'नवीन मजकूर जोडा',
-                gujarati: 'નવું લખાણ ઉમેરો',
-                bengali: 'নতুন পাঠ্য যোগ করুন',
-                punjabi: 'ਨਵਾਂ ਟੈਕਸਟ ਸ਼ਾਮਲ ਕਰੋ',
-                odia: 'ନୂତନ ପାଠ୍ୟ ଯୋଡ଼ନ୍ତୁ',
-                assamese: 'নতুন পাঠ্য যোগ কৰক',
-                konkani: 'नवो मजकूर जोडा',
-                nepali: 'नयाँ पाठ थप्नुहोस्',
-                meitei: 'অনৌবা তেক্সত হাপচিনবা',
-                mizo: 'Thu thar dah rawh',
-                kashmiri: 'نٔو عبارت ترٛاویو',
-                ladakhi: 'ཚིག་གསར་པ་སྣོན།',
-              ),
-              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
-            ),
-          ),
-        );
-
-      case 2:
-        // Photo Tab Options
-        return Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              FilledButton.icon(
-                onPressed: _addPhotoSticker,
-                style: FilledButton.styleFrom(
-                  backgroundColor: const Color(0xFF7C3AED),
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                ),
-                icon: const Icon(Icons.add_photo_alternate_rounded, size: 20),
-                label: Text(
-                  strings.localized(
-                    telugu: 'గ్యాలరీ నుండి ఫోటో/లోగో ఎంచుకోండి',
-                    english: 'Select Photo/Logo from Gallery',
-                    hindi: 'गैलरी से फ़ोटो/लोगो चुनें',
-                    tamil: 'கேலரியில் இருந்து படம்/லோகோவைத் தேர்ந்தெடுக்கவும்',
-                    kannada: 'ಗ್ಯಾಲರಿಯಿಂದ ಫೋಟೋ/ಲೋಗೋ ಆಯ್ಕೆಮಾಡಿ',
-                    malayalam: 'ഗാലറിയിൽ നിന്ന് ഫോട്ടോ/ലോഗോ തിരഞ്ഞെടുക്കുക',
-                    marathi: 'गॅलरीतून फोटो/लोगो निवडा',
-                    gujarati: 'ગેલેરીમાંથી ફોટો/લોગો પસંદ કરો',
-                    bengali: 'গ্যালারি থেকে ছবি/লোগো নির্বাচন করুন',
-                    punjabi: 'ਗੈਲਰੀ ਤੋਂ ਫੋਟੋ/ਲੋਗੋ ਚੁਣੋ',
-                    odia: 'ଗ୍ୟାଲେରୀରୁ ଫଟୋ/ଲୋଗୋ ଚୟନ କରନ୍ତୁ',
-                    assamese: 'গেলেৰীৰ পৰা ফটো/লোগো বাছক',
-                    konkani: 'गॅलरींतल्यान फोटो/लोगो विण्चात',
-                    nepali: 'ग्यालरीबाट फोटो/लोगो चयन गर्नुहोस्',
-                    meitei: 'গেলরীদগী ফোতো/লোগো খল্লু',
-                    mizo: 'Gallery atangin thlalak/logo thlang rawh',
-                    kashmiri: 'گیَلری منٛزٕ فوٹو/لوگو رۆٹو',
-                    ladakhi: 'འདྲ་པར་ཁང་ནས་འདྲ་པར/རྟགས་རིས་འདེམས།',
-                  ),
-                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
-                ),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                strings.localized(
-                  telugu: 'ఫోటోను వేలితో నచ్చిన స్థానానికి జరపవచ్చు',
-                  english: 'You can drag the photo to any position',
-                  hindi: 'आप फोटो को किसी भी स्थान पर खींच सकते हैं',
-                  tamil: 'நீங்கள் புகைப்படத்தை எந்த இடத்திற்கும் இழுக்கலாம்',
-                  kannada: 'ನೀವು ಫೋಟೋವನ್ನು ಯಾವುದೇ ಸ್ಥಾನಕ್ಕೆ ಎಳೆಯಬಹುದು',
-                  malayalam: 'നിങ്ങൾക്ക് ഫോട്ടോ ഏത് സ്ഥാനത്തേക്കും നീക്കാം',
-                  marathi: 'तुम्ही फोटो कोणत्याही स्थानावर ड्रॅग करू शकता',
-                  gujarati: 'તમે ફોટાને કોઈપણ જગ્યાએ ખેંચી શકો છો',
-                  bengali: 'আপনি ছবিটিকে যে কোনও অবস্থানে টেনে আনতে পারেন',
-                  punjabi: 'ਤੁਸੀਂ ਫੋਟੋ ਨੂੰ ਕਿਸੇ ਵੀ ਸਥਿਤੀ ਵਿੱਚ ਖਿੱਚ ਸਕਦੇ ਹੋ',
-                  odia: 'ଆପଣ ଫଟୋକୁ ଯେକୌଣସି ସ୍ଥାନକୁ ଟାଣି ପାରିବେ',
-                  assamese: 'আপুনি ফটোটো যিকোনো স্থানলৈ টানিব পাৰে',
-                  konkani: 'तुम्ही फोटो खंयचेय सुवातेर ओडूंक शकतात',
-                  nepali: 'तपाईं फोटोलाई कुनै पनि स्थानमा सार्न सक्नुहुन्छ',
-                  meitei: 'নহাক্না ফোতো অসি মফম অমদা চিংশিনবা য়াগনি',
-                  mizo: 'Thlalak hi duh tawka hmun dangah i pawt sawn thei',
-                  kashmiri: 'تہِ ہیٚکیو فوٹو کُنہِ تہِ جاے کھٔتِتھ کٔرِتھ',
-                  ladakhi: 'ཁྱེད་ཀྱིས་འདྲ་པར་གནས་གང་དུའང་འཐེན་ཐུབ།',
-                ),
-                style: const TextStyle(fontSize: 11, color: Color(0xFF64748B)),
-              ),
-            ],
-          ),
-        );
-
       case 3:
-        // Profile Tab Options
+        // Badges & Ribbons Shelf
+        final badges = [
+          {'label': '★ ప్రత్యేక శుభాకాంక్షలు ★', 'color': const Color(0xFFF59E0B)},
+          {'label': '⚡ SPECIAL OFFER 50% OFF ⚡', 'color': const Color(0xFFE11D48)},
+          {'label': '🎉 హృదయపూర్వక అభినందనలు 🎉', 'color': const Color(0xFF8B5CF6)},
+          {'label': '✦ GRAND OPENING ✦', 'color': const Color(0xFF0D9488)},
+          {'label': '🕉️ ఓం నమో వేంకటేశాయ 🕉️', 'color': const Color(0xFFEA580C)},
+          {'label': '✨ BEST WISHES ✨', 'color': const Color(0xFF2563EB)},
+        ];
+
+        return ListView.separated(
+          scrollDirection: Axis.horizontal,
+          itemCount: badges.length,
+          separatorBuilder: (_, _) => const SizedBox(width: 8),
+          itemBuilder: (context, index) {
+            final b = badges[index];
+            final label = b['label'] as String;
+            final color = b['color'] as Color;
+            return Center(
+              child: GestureDetector(
+                onTap: () => _addBadgeSticker(label, color),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: color,
+                    borderRadius: BorderRadius.circular(20),
+                    boxShadow: const [
+                      BoxShadow(color: Color(0x18000000), blurRadius: 6, offset: Offset(0, 2)),
+                    ],
+                  ),
+                  child: Text(
+                    label,
+                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: Colors.white),
+                  ),
+                ),
+              ),
+            );
+          },
+        );
+
+      case 4:
+        // Profile Branding Shelf
         return Center(
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
@@ -1956,344 +2622,33 @@ class _CustomPosterCreatorScreenState extends State<CustomPosterCreatorScreen> {
     }
   }
 
-  // View B: Contextual Text Inspector (When a text element IS selected)
-  Widget _buildContextualTextInspector(CanvasTextElement active) {
-    final strings = context.strings;
-
-    return Container(
-      padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-        boxShadow: [
-          BoxShadow(color: Color(0x0C000000), blurRadius: 16, offset: Offset(0, -3)),
-        ],
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // Row 1: Actions Header (Edit, Align, Bold, Italic, Underline, Delete)
-          Row(
-            children: [
-              FilledButton.tonalIcon(
-                onPressed: () => _editTextDialog(active),
-                style: FilledButton.styleFrom(
-                  backgroundColor: const Color(0xFFEFF6FF),
-                  foregroundColor: const Color(0xFF2563EB),
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                ),
-                icon: const Icon(Icons.edit_rounded, size: 16),
-                label: Text(
-                  strings.localized(
-                    telugu: 'మార్చండి',
-                    english: 'Edit',
-                    hindi: 'बदलें',
-                    tamil: 'மாற்று',
-                    kannada: 'ಬದಲಾಯಿಸಿ',
-                    malayalam: 'മാറ്റുക',
-                    marathi: 'बदला',
-                    gujarati: 'બદલો',
-                    bengali: 'পরিবর্তন',
-                    punjabi: 'ਬਦਲੋ',
-                    odia: 'ବଦଳାନ୍ତୁ',
-                    assamese: 'সলনি কৰক',
-                    konkani: 'बदलाત',
-                    nepali: 'परिवर्तन गर्नुहोस्',
-                    meitei: 'হোংদোকউ',
-                    mizo: 'Thlak rawh',
-                    kashmiri: 'بدلاویو',
-                    ladakhi: 'བསྒྱུར།',
-                  ),
-                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
-                ),
-              ),
-              const Spacer(),
-
-              // Text Style toggles (B, I, U)
-              _buildStyleToggle(
-                icon: Icons.format_bold_rounded,
-                isActive: active.fontWeight == FontWeight.bold,
-                onTap: () {
-                  _updateActiveText(
-                    (t) => t.copyWith(
-                      fontWeight: t.fontWeight == FontWeight.bold ? FontWeight.normal : FontWeight.bold,
-                    ),
-                  );
-                },
-              ),
-              const SizedBox(width: 4),
-              _buildStyleToggle(
-                icon: Icons.format_italic_rounded,
-                isActive: active.fontStyle == FontStyle.italic,
-                onTap: () {
-                  _updateActiveText(
-                    (t) => t.copyWith(
-                      fontStyle: t.fontStyle == FontStyle.italic ? FontStyle.normal : FontStyle.italic,
-                    ),
-                  );
-                },
-              ),
-              const SizedBox(width: 4),
-              _buildStyleToggle(
-                icon: Icons.format_underlined_rounded,
-                isActive: active.isUnderline,
-                onTap: () {
-                  _updateActiveText((t) => t.copyWith(isUnderline: !t.isUnderline));
-                },
-              ),
-              const SizedBox(width: 8),
-
-              // Alignment
-              _buildStyleToggle(
-                icon: active.textAlign == TextAlign.left
-                    ? Icons.format_align_left_rounded
-                    : active.textAlign == TextAlign.right
-                        ? Icons.format_align_right_rounded
-                        : Icons.format_align_center_rounded,
-                isActive: true,
-                onTap: () {
-                  TextAlign next = TextAlign.center;
-                  if (active.textAlign == TextAlign.center) {
-                    next = TextAlign.left;
-                  } else if (active.textAlign == TextAlign.left) {
-                    next = TextAlign.right;
-                  } else {
-                    next = TextAlign.center;
-                  }
-                  _updateActiveText((t) => t.copyWith(textAlign: next));
-                },
-              ),
-              const SizedBox(width: 8),
-
-              // Delete text
-              IconButton(
-                style: IconButton.styleFrom(
-                  backgroundColor: const Color(0xFFFEE2E2),
-                  foregroundColor: const Color(0xFFDC2626),
-                  padding: const EdgeInsets.all(8),
-                ),
-                icon: const Icon(Icons.delete_outline_rounded, size: 18),
-                onPressed: _deleteActiveText,
-              ),
-            ],
-          ),
-
-          const SizedBox(height: 10),
-
-          // Row 2: Native Fonts Selector
-          SizedBox(
-            height: 32,
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              itemCount: _nativeFonts.length,
-              separatorBuilder: (_, _) => const SizedBox(width: 6),
-              itemBuilder: (context, index) {
-                final font = _nativeFonts[index];
-                final isSelected = active.fontFamily == font['family'];
-                return ChoiceChip(
-                  label: Text(
-                    font['name']!,
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontFamily: font['family'],
-                      fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                      color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF475569),
-                    ),
-                  ),
-                  selected: isSelected,
-                  selectedColor: const Color(0xFFEFF6FF),
-                  backgroundColor: const Color(0xFFF1F5F9),
-                  side: BorderSide(
-                    color: isSelected ? const Color(0xFF3B82F6) : const Color(0xFFE2E8F0),
-                    width: 1.2,
-                  ),
-                  onSelected: (_) {
-                    _updateActiveText((t) => t.copyWith(fontFamily: font['family']));
-                  },
-                );
-              },
-            ),
-          ),
-
-          const SizedBox(height: 10),
-
-          // Row 3: Font Size Steppers & Color Palette
-          Row(
-            children: [
-              // Size steppers
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFF1F5F9),
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    IconButton(
-                      icon: const Icon(Icons.remove, size: 16, color: Color(0xFF334155)),
-                      padding: EdgeInsets.zero,
-                      constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
-                      onPressed: () {
-                        if (active.fontSize > 12) {
-                          _updateActiveText((t) => t.copyWith(fontSize: t.fontSize - 2));
-                        }
-                      },
-                    ),
-                    Text(
-                      '${active.fontSize.toInt()}',
-                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: Color(0xFF0F172A)),
-                    ),
-                    IconButton(
-                      icon: const Icon(Icons.add, size: 16, color: Color(0xFF334155)),
-                      padding: EdgeInsets.zero,
-                      constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
-                      onPressed: () {
-                        if (active.fontSize < 64) {
-                          _updateActiveText((t) => t.copyWith(fontSize: t.fontSize + 2));
-                        }
-                      },
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 8),
-
-              // Highlight box toggle
-              GestureDetector(
-                onTap: () {
-                  if (active.backgroundColor == null) {
-                    _updateActiveText((t) => t.copyWith(backgroundColor: Colors.black.withValues(alpha: 0.65)));
-                  } else {
-                    _updateActiveText((t) => t.copyWith(clearBackgroundColor: true));
-                  }
-                },
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                  decoration: BoxDecoration(
-                    color: active.backgroundColor != null ? const Color(0xFFEFF6FF) : const Color(0xFFF1F5F9),
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(
-                      color: active.backgroundColor != null ? const Color(0xFF3B82F6) : const Color(0xFFE2E8F0),
-                    ),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.highlight_rounded,
-                        size: 14,
-                        color: active.backgroundColor != null ? const Color(0xFF2563EB) : const Color(0xFF64748B),
-                      ),
-                      const SizedBox(width: 4),
-                      Text(
-                        strings.localized(
-                          telugu: 'బాక్స్',
-                          english: 'Box',
-                          hindi: 'बॉक्स',
-                          tamil: 'பெட்டி',
-                          kannada: 'ಬಾಕ್ಸ್',
-                          malayalam: 'ബോക്സ്',
-                          marathi: 'बॉक्स',
-                          gujarati: 'બોક્સ',
-                          bengali: 'বাক্স',
-                          punjabi: 'ਬਾਕਸ',
-                          odia: 'ବାକ୍ସ',
-                          assamese: 'বাকচ',
-                          konkani: 'बॉक्स',
-                          nepali: 'बक्स',
-                          meitei: 'বোক্স',
-                          mizo: 'Bawm',
-                          kashmiri: 'باکس',
-                          ladakhi: 'སྒམ།',
-                        ),
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.bold,
-                          color: active.backgroundColor != null ? const Color(0xFF2563EB) : const Color(0xFF64748B),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-
-              const SizedBox(width: 8),
-
-              // Color Swatches
-              Expanded(
-                child: SizedBox(
-                  height: 30,
-                  child: ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: _swatchColors.length,
-                    separatorBuilder: (_, _) => const SizedBox(width: 6),
-                    itemBuilder: (context, index) {
-                      final col = _swatchColors[index];
-                      final isSelected = active.textColor == col;
-                      return GestureDetector(
-                        onTap: () {
-                          _updateActiveText((t) => t.copyWith(textColor: col));
-                        },
-                        child: Container(
-                          width: 28,
-                          height: 28,
-                          decoration: BoxDecoration(
-                            color: col,
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              color: isSelected ? const Color(0xFF2563EB) : const Color(0xFFCBD5E1),
-                              width: isSelected ? 2.5 : 1,
-                            ),
-                            boxShadow: const [
-                              BoxShadow(color: Color(0x10000000), blurRadius: 3, offset: Offset(0, 1)),
-                            ],
-                          ),
-                          child: isSelected
-                              ? Icon(
-                                  Icons.check,
-                                  size: 15,
-                                  color: col == Colors.white ? Colors.black : Colors.white,
-                                )
-                              : null,
-                        ),
-                      );
-                    },
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildStyleToggle({
+  Widget _buildTonalToolButton({
     required IconData icon,
-    required bool isActive,
+    bool isActive = false,
+    String? tooltip,
     required VoidCallback onTap,
   }) {
     return Material(
       color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(12),
-        child: Container(
-          padding: const EdgeInsets.all(7),
-          decoration: BoxDecoration(
-            color: isActive ? const Color(0xFFEFF6FF) : const Color(0xFFF1F5F9),
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: isActive ? const Color(0xFF3B82F6) : const Color(0xFFE2E8F0),
+      child: Tooltip(
+        message: tooltip ?? '',
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(12),
+          child: Container(
+            padding: const EdgeInsets.all(7),
+            decoration: BoxDecoration(
+              color: isActive ? const Color(0xFFEFF6FF) : const Color(0xFFF1F5F9),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(
+                color: isActive ? const Color(0xFF3B82F6) : const Color(0xFFE2E8F0),
+              ),
             ),
-          ),
-          child: Icon(
-            icon,
-            size: 17,
-            color: isActive ? const Color(0xFF2563EB) : const Color(0xFF64748B),
+            child: Icon(
+              icon,
+              size: 17,
+              color: isActive ? const Color(0xFF2563EB) : const Color(0xFF64748B),
+            ),
           ),
         ),
       ),
