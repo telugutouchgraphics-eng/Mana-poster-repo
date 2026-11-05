@@ -49,11 +49,18 @@ class AppPublicInfo {
   );
   static bool get hasHomeExportRewardedAdUnitId =>
       adMobHomeExportRewardedAdUnitId.isNotEmpty;
+  static const String adMobShareInterstitialAdUnitId = String.fromEnvironment(
+    'MANA_POSTER_SHARE_INTERSTITIAL_AD_UNIT_ID',
+    defaultValue: 'ca-app-pub-3940256099942544/1033173712',
+  );
+  static bool get hasShareInterstitialAdUnitId =>
+      adMobShareInterstitialAdUnitId.isNotEmpty;
   static bool get hasAnyAdMobConfig =>
       hasHomeBannerAdUnitId ||
       hasEditorBannerAdUnitId ||
       hasEditorRewardedAdUnitId ||
-      hasHomeExportRewardedAdUnitId;
+      hasHomeExportRewardedAdUnitId ||
+      hasShareInterstitialAdUnitId;
   static const String demoUrl = String.fromEnvironment(
     'MANA_POSTER_DEMO_URL',
     defaultValue: '',

@@ -1878,4 +1878,212 @@ static String detectingLocationTitle(BuildContext context) {
 
   static String festivalSignificance(BuildContext context) =>
       PanchangamAstronomicalTranslations.getFestivalSignificance(context);
+
+  static String sharePopupTitle(BuildContext context) {
+    return context.strings.localized(
+      telugu: 'వాట్సాప్ లో షేర్ చేయండి',
+      english: 'Share on WhatsApp',
+      hindi: 'व्हाट्सएप पर शेयर करें',
+      tamil: 'வாட்ஸ்அப்பில் பகிரவும்',
+      kannada: 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ',
+      malayalam: 'വാട്ട്‌സ്ആപ്പിൽ പങ്കിടുക',
+      marathi: 'व्हॉट्सअ‍ॅपवर शेअर करा',
+      gujarati: 'વોટ્સએપ પર શેર કરો',
+      bengali: 'হোয়াটসঅ্যাপে শেয়ার করুন',
+      punjabi: 'ਵਟਸਐਪ \'ਤੇ ਸ਼ੇਅਰ ਕਰੋ',
+      odia: 'ହ୍ୱାଟ୍ସଆପ୍‌ରେ ଶେୟାର କରନ୍ତୁ',
+      assamese: 'হোৱাটছএপত শ্বেয়াৰ কৰক',
+      konkani: 'व्हॉट्सअ‍ॅपाचेर शेअर करात',
+      nepali: 'व्हाट्सएपमा सेयर गर्नुहोस्',
+      meitei: 'ৱাটসএপতা শিয়র তৌবিয়ু',
+      mizo: 'WhatsApp-ah share rawh',
+      kashmiri: 'واٹس ایپَس پؠٹھ کٔرِو شیئر',
+      ladakhi: 'WhatsApp nang na share byed',
+    );
+  }
+
+  static String sharePopupSubtitle(BuildContext context) {
+    return context.strings.localized(
+      telugu: 'మీరు ఎలా షేర్ చేయాలనుకుంటున్నారో ఎంచుకోండి',
+      english: 'Choose how you want to share',
+      hindi: 'चुनें कि आप कैसे शेयर करना चाहते हैं',
+      tamil: 'நீங்கள் எவ்வாறு பகிர விரும்புகிறீர்கள் என்பதைத் தேர்வுசெய்க',
+      kannada: 'ನೀವು ಹೇಗೆ ಹಂಚಿಕೊಳ್ಳಲು ಬಯಸುತ್ತೀರಿ ಎಂಬುದನ್ನು ಆಯ್ಕೆಮಾಡಿ',
+      malayalam: 'നിങ്ങൾ എങ്ങനെ പങ്കിടാൻ ആഗ്രഹിക്കുന്നുവെന്ന് തിരഞ്ഞെടുക്കുക',
+      marathi: 'तुम्ही कसे शेअर करू इच्छिता ते निवडा',
+      gujarati: 'તમે કેવી રીતે શેર કરવા માંગો છો તે પસંદ કરો',
+      bengali: 'আপনি কীভাবে শেয়ার করতে চান তা চয়ন করুন',
+      punjabi: 'ਚੁਣੋ ਕਿ ਤੁਸੀਂ ਕਿਵੇਂ ਸ਼ੇਅਰ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ',
+      odia: 'ଆପଣ କିପରି ଶେୟାର କରିବାକୁ ଚାହାଁନ୍ତି ବାଛନ୍ତୁ',
+      assamese: 'আপুনি কেনেকৈ শ্বেয়াৰ কৰিব বিচাৰে বাছক',
+      konkani: 'तुमी कशें शेअर करूंक सोदतात तें वेंचून काडात',
+      nepali: 'तपाईं कसरी सेयर गर्न चाहनुहुन्छ छान्नुहोस्',
+      meitei: 'নহাক্না করম্না শিয়র তৌবা পাম্বগে খল্লু',
+      mizo: 'I share duh dan thlang rawh',
+      kashmiri: 'ژٲرِو تۄہہِ کِتھ کٔنۍ چھِو شیئر کَرُن یژھان',
+      ladakhi: 'Rang gi khor tsul thon',
+    );
+  }
+
+  static String freeShareHeading(BuildContext context) {
+    return context.strings.localized(
+      telugu: 'ఉచితంగా షేర్ చేయండి',
+      english: 'Share for Free',
+      hindi: 'मुफ्त में शेयर करें',
+      tamil: 'இலவசமாக பகிரவும்',
+      kannada: 'ಉಚಿತವಾಗಿ ಹಂಚಿಕೊಳ್ಳಿ',
+      malayalam: 'സൗജന്യമായി പങ്കിടുക',
+      marathi: 'मोफत शेअर करा',
+      gujarati: 'મફતમાં શેર કરો',
+      bengali: 'বিনামূল্যে শেয়ার করুন',
+      punjabi: 'ਮੁਫ਼ਤ ਵਿੱਚ ਸ਼ੇਅਰ ਕਰੋ',
+      odia: 'ମାଗଣାରେ ଶେୟାର କରନ୍ତୁ',
+      assamese: 'বিনামূলীয়াকৈ শ্বেয়াৰ কৰক',
+      konkani: 'फुकट शेअर करात',
+      nepali: 'निःशुल्क सेयर गर्नुहोस्',
+      meitei: 'মমাক নত্তনা শিয়র তৌবিয়ু',
+      mizo: 'A thlawnin share rawh',
+      kashmiri: 'مُفتس منٛز کٔرِو شیئر',
+      ladakhi: 'Thong ba med par share byed',
+    );
+  }
+
+  static String freeShareDescription(BuildContext context) {
+    return context.strings.localized(
+      telugu: 'చిన్న ప్రకటన (Ad) చూసి ఉచితంగా షేర్ చేయండి.',
+      english: 'Watch a short ad to share for free.',
+      hindi: 'मुफ्त में शेयर करने के लिए एक छोटा विज्ञापन देखें।',
+      tamil: 'இலவசமாக பகிர ஒரு சிறிய விளம்பரத்தைப் பாருங்கள்.',
+      kannada: 'ಉಚಿತವಾಗಿ ಹಂಚಿಕೊಳ್ಳಲು ಒಂದು ಸಣ್ಣ ಜಾಹೀರಾತು ವೀಕ್ಷಿಸಿ.',
+      malayalam: 'സൗജന്യമായി പങ്കിടുന്നതിന് ചെറിയ പരസ്യം കാണുക.',
+      marathi: 'मोफत शेअर करण्यासाठी एक छोटी जाहिरात पहा.',
+      gujarati: 'મફતમાં શેર કરવા માટે એક નાની જાહેરાત જુઓ.',
+      bengali: 'বিনামূল্যে শেয়ার করতে একটি ছোট বিজ্ঞাপন দেখুন।',
+      punjabi: 'ਮੁਫ਼ਤ ਸ਼ੇਅਰ ਕਰਨ ਲਈ ਇੱਕ ਛੋਟਾ ਇਸ਼ਤਿਹਾਰ ਦੇਖੋ।',
+      odia: 'ମାଗଣାରେ ଶେୟାର କରିବାକୁ ଏକ ଛୋଟ ବିଜ୍ଞାପନ ଦେଖନ୍ତୁ।',
+      assamese: 'বিনামূলীয়াকৈ শ্বেয়াৰ কৰিবলৈ এটা চুটি বিজ্ঞাপন চাওক।',
+      konkani: 'फुकट शेअर करपाक एक ल्हान जाहिरात पळयात.',
+      nepali: 'निःशुल्क सेयर गर्न एउटा छोटो विज्ञापन हेर्नुहोस्।',
+      meitei: 'মমাক নত্তনা শিয়র তৌনবা অপীকপা এদ অমা য়েংবীয়ু।',
+      mizo: 'A thlawn a share turin ad tawi en rawh.',
+      kashmiri: 'مُفت شیئر کرنہ خٲطر وُچھِو اَکھ لۄکُٹ اشتہار۔',
+      ladakhi: 'Free share bya la ad thungnu zhig thos.',
+    );
+  }
+
+  static String watchAdAndShareBtn(BuildContext context) {
+    return context.strings.localized(
+      telugu: 'ప్రకటన చూసి షేర్ చేయండి',
+      english: 'Watch Ad & Share',
+      hindi: 'विज्ञापन देखकर शेयर करें',
+      tamil: 'விளம்பரம் பார்த்து பகிரவும்',
+      kannada: 'ಜಾಹೀರಾತು ನೋಡಿ ಹಂಚಿಕೊಳ್ಳಿ',
+      malayalam: 'പരസ്യം കണ്ട് പങ്കിടുക',
+      marathi: 'जाहिरात पाहून शेअर करा',
+      gujarati: 'જાહેરાત જોઈને શેર કરો',
+      bengali: 'বিজ্ঞাপন দেখে শেয়ার করুন',
+      punjabi: 'ਇਸ਼ਤਿਹਾਰ ਦੇਖ ਕੇ ਸ਼ੇਅਰ ਕਰੋ',
+      odia: 'ବିଜ୍ଞାପନ ଦେଖି ଶେୟାର କରନ୍ତୁ',
+      assamese: 'বিজ্ঞাপন চাই শ্বেয়াৰ কৰক',
+      konkani: 'जाहिरात पळवून शेअर करात',
+      nepali: 'विज्ञापन हेरेर सेयर गर्नुहोस्',
+      meitei: 'এদ য়েংলগা শিয়র তৌবিয়ু',
+      mizo: 'Ad en zawhah share rawh',
+      kashmiri: 'اشتہار وُچھِتھ کٔرِو شیئر',
+      ladakhi: 'Ad thos te share byed',
+    );
+  }
+
+  static String proShareHeading(BuildContext context) {
+    return context.strings.localized(
+      telugu: 'ప్రకటనలు లేకుండా షేర్ చేయండి',
+      english: 'Share Without Ads',
+      hindi: 'बिना विज्ञापन के शेयर करें',
+      tamil: 'விளம்பரங்கள் இல்லாமல் பகிரவும்',
+      kannada: 'ಜಾಹೀರಾತುಗಳಿಲ್ಲದೆ ಹಂಚಿಕೊಳ್ಳಿ',
+      malayalam: 'പരസ്യങ്ങളില്ലാതെ പങ്കിടുക',
+      marathi: 'जाहिरातींशिवाय शेअर करा',
+      gujarati: 'જાહેરાતો વિના શેર કરો',
+      bengali: 'বিজ্ঞাপন ছাড়া শেয়ার করুন',
+      punjabi: 'ਬਿਨਾਂ ਇਸ਼ਤਿਹਾਰਾਂ ਦੇ ਸ਼ੇਅਰ ਕਰੋ',
+      odia: 'ବିନା ବିଜ୍ଞାପନରେ ଶେୟାର କରନ୍ତୁ',
+      assamese: 'বিজ্ঞাপন নোহোৱাকৈ শ্বেয়াৰ কৰক',
+      konkani: 'जाहिरातीं बगर शेअर करात',
+      nepali: 'विज्ञापन बिना सेयर गर्नुहोस्',
+      meitei: 'এদশিং য়াওদনা শিয়র তৌবিয়ু',
+      mizo: 'Ad awm lovin share rawh',
+      kashmiri: 'اشتہارَن وَرٲے کٔرِو شیئر',
+      ladakhi: 'Ad med par share byed',
+    );
+  }
+
+  static String proShareDescription(BuildContext context) {
+    return context.strings.localized(
+      telugu: 'యాడ్స్ లేని అనుభవం, మీ ఫోటో & పేరుతో అపరిమిత పోస్టర్లు (1 నెల / 1 సంవత్సరం ప్లాన్).',
+      english: 'Ad-free experience, unlimited posters with your photo & name (1 Month / 1 Year plan).',
+      hindi: 'विज्ञापन-मुक्त अनुभव, आपकी फोटो और नाम के साथ असीमित पोस्टर (1 माह / 1 वर्ष प्लान)।',
+      tamil: 'விளம்பரமில்லா அனுபவம், உங்கள் புகைப்படம் மற்றும் பெயருடன் வரம்பற்ற போஸ்டர்கள் (1 மாதம் / 1 ஆண்டு திட்டம்).',
+      kannada: 'ಜಾಹೀರಾತು ಮುಕ್ತ ಅನುಭವ, ನಿಮ್ಮ ಫೋಟೋ ಮತ್ತು ಹೆಸರಿನೊಂದಿಗೆ ಅನಿಯಮಿತ ಪೋಸ್ಟರ್‌ಗಳು (1 ತಿಂಗಳು / 1 ವರ್ಷ ಯೋಜನೆ).',
+      malayalam: 'പരസ്യരഹിത അനുഭവം, നിങ്ങളുടെ ഫോട്ടോയും പേരും സഹിതം പരിധിയില്ലാത്ത പോസ്റ്ററുകൾ (1 മാസം / 1 വർഷം പ്ലാൻ).' ,
+      marathi: 'जाहिरात-मुक्त अनुभव, तुमच्या फोटो आणि नावासह अमर्यादित पोस्टर्स (1 महिना / 1 वर्ष प्लॅन).',
+      gujarati: 'જાહેરાત મુક્ત અનુભવ, તમારા ફોટો અને નામ સાથે અમર્યાદિત પોસ્ટર્સ (1 મહિનો / 1 વર્ષ પ્લાન).',
+      bengali: 'বিজ্ঞাপনমুক্ত অভিজ্ঞতা, আপনার ছবি ও নামসহ আনলিমিটেড পোস্টার (১ মাস / ১ বছর প্ল্যান)।',
+      punjabi: 'ਇਸ਼ਤਿਹਾਰ-ਮੁਕਤ ਅਨੁਭਵ, ਤੁਹਾਡੀ ਫੋਟੋ ਅਤੇ ਨਾਮ ਨਾਲ ਅਸੀਮਤ ਪੋਸਟਰ (1 ਮਹੀਨਾ / 1 ਸਾਲ ਪਲਾਨ)।',
+      odia: 'ବିଜ୍ଞାପନ-ମୁକ୍ତ ଅନୁଭୂତି, ଆପଣଙ୍କ ଫଟୋ ଏବଂ ନାମ ସହ ଅସୀମିତ ପୋଷ୍ଟର୍ (୧ ମାସ / ୧ ବର୍ଷ ପ୍ଲାନ୍)।',
+      assamese: 'বিজ্ঞাপনহীন অভিজ্ঞতা, আপোনাৰ ফটো আৰু নামৰ সৈতে সীমাহীন পোষ্টাৰ (১ মাহ / ১ বছৰৰ প্লেন)।',
+      konkani: 'जाहिरात-मुक्त अणभव, तुमच्या फोटो आनी नांवासयत अमर्यादित पोस्टर्स (1 म्हयनो / 1 वर्स प्लॅन).',
+      nepali: 'विज्ञापन-रहित अनुभव, आफ्नो फोटो र नामसहित असीमित पोस्टरहरू (१ महिना / १ वर्ष योजना)।',
+      meitei: 'এদ-লৈতবা এক্সপীরিয়েন্স, নহাক্কী ফটো অমসুং মমিংগা লোয়ননা অহুমশুবা পোস্তরশিং (১ থা / ১ চহি প্লান)।',
+      mizo: 'Ad awm lohna, i photo leh hming nen poster tam tak (thla 1 / kum 1 plan).',
+      kashmiri: 'اشتہارَن وَرٲے تجرُبہ، تۄہندِس فوٹو تہ ناو سٲتھ بے شمار پوسٹر (1 رؠتھ / 1 ؤری پلٛان)۔',
+      ladakhi: 'Ad med pai experience, rang gi photo dang ming che poster mangpo (zla-ba 1 / lo 1 plan).',
+    );
+  }
+
+  static String subscribeNowBtn(BuildContext context) {
+    return context.strings.localized(
+      telugu: 'సబ్‌స్క్రయిబ్ చేసుకోండి',
+      english: 'Subscribe Now',
+      hindi: 'अभी सब्सक्राइब करें',
+      tamil: 'இப்போதே சந்தா செலுத்துங்கள்',
+      kannada: 'ಈಗಲೇ ಸಬ್‌ಸ್ಕ್ರೈಬ್ ಮಾಡಿ',
+      malayalam: 'ഇപ്പോൾ സബ്സ്ക്രൈബ് ചെയ്യുക',
+      marathi: 'आत्ताच सबस्क्राइब करा',
+      gujarati: 'હવે સબ્સ્ક્રાઇબ કરો',
+      bengali: 'এখনই সাবস্ক্রাইব করুন',
+      punjabi: 'ਹੁਣੇ ਸਬਸਕ੍ਰਾਈਬ ਕਰੋ',
+      odia: 'ବର୍ତ୍ତମାନ ସବସ୍କ୍ରାଇବ କରନ୍ତୁ',
+      assamese: 'এতিয়াই চাবস্ক্ৰাইব কৰক',
+      konkani: 'आताच सबस्क्राइब करात',
+      nepali: 'अहिले सदस्यता लिनुहोस्',
+      meitei: 'হৌজিক সাবস্ক্রাইব তৌবিয়ু',
+      mizo: 'Tunah subscribe rawh',
+      kashmiri: 'وۄنۍ کٔرِو سبسکرائب',
+      ladakhi: 'Da-lta subscribe byed',
+    );
+  }
+
+  static String preparingAdToast(BuildContext context) {
+    return context.strings.localized(
+      telugu: 'ప్రకటన సిద్ధమవుతోంది...',
+      english: 'Preparing ad...',
+      hindi: 'विज्ञापन तैयार हो रहा है...',
+      tamil: 'விளம்பரம் தயாராகிறது...',
+      kannada: 'ಜಾಹೀರಾತು ಸಿದ್ಧವಾಗುತ್ತಿದೆ...',
+      malayalam: 'പരസ്യം തയ്യാറാകുന്നു...',
+      marathi: 'जाहिरात तयार होत आहे...',
+      gujarati: 'જાહેરાત તૈયાર થઈ રહી છે...',
+      bengali: 'বিজ্ঞাপন তৈরি হচ্ছে...',
+      punjabi: 'ਇਸ਼ਤਿਹਾਰ ਤਿਆਰ ਹੋ ਰਿਹਾ ਹੈ...',
+      odia: 'ବିଜ୍ଞାପନ ପ୍ରସ୍ତୁତ ହେଉଛି...',
+      assamese: 'বিজ্ঞাপন প্ৰস্তুত হৈছে...',
+      konkani: 'जाहिरात तयार जाता...',
+      nepali: 'विज्ञापन तयार हुँदैछ...',
+      meitei: 'এদ শেম-শাবা তৌরি...',
+      mizo: 'Ad buatsaih mek a ni...',
+      kashmiri: 'اشتہار چھُ تیار گژھان...',
+      ladakhi: 'Ad thungnu thon...',
+    );
+  }
+
 }
