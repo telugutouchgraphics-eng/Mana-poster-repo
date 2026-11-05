@@ -1736,6 +1736,29 @@ static String detectingLocationTitle(BuildContext context) {
     );
   }
 
+  static String simpleShareButton(BuildContext context) {
+    return context.strings.localized(
+      telugu: 'షేర్',
+      english: 'Share',
+      hindi: 'शेयर',
+      tamil: 'பகிர்',
+      kannada: 'ಹಂಚಿಕೊಳ್ಳಿ',
+      malayalam: 'പങ്കിടുക',
+      marathi: 'शेअर',
+      gujarati: 'શેર',
+      bengali: 'শেয়ার',
+      punjabi: 'ਸ਼ੇਅਰ',
+      odia: 'ଶେୟାର',
+      assamese: 'শ্বেয়াৰ',
+      konkani: 'शेअर',
+      nepali: 'सेयर',
+      meitei: 'শিয়র',
+      mizo: 'Share',
+      kashmiri: 'شیئر',
+      ladakhi: 'བགོ་འགྲེམས',
+    );
+  }
+
   static String jathakamShareButton(BuildContext context) {
     return context.strings.localized(
       telugu: '📲 నా జాతకం వాట్సాప్ లో షేర్ చేయండి',

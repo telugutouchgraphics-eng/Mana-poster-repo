@@ -1960,11 +1960,10 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
   // --- STICKY BOTTOM SHARE BAR ---
   Widget _buildBottomShareBar() {
     final activeTab = _tabController.index;
-    final String shareLabel;
+    final shareLabel = PanchangamLocalization.simpleShareButton(context);
     final VoidCallback shareAction;
 
     if (activeTab == 1) {
-      shareLabel = PanchangamLocalization.jathakamShareButton(context);
       shareAction = () {
         if (_userKundaliData != null) {
           _shareJathakamWhatsApp(_userKundaliData!, _userBirthProfile);
@@ -1973,36 +1972,43 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
         }
       };
     } else if (activeTab == 2) {
-      shareLabel = PanchangamLocalization.rasiPhalamShareButton(context);
       shareAction = _shareRasiPhalamWhatsApp;
     } else {
-      shareLabel = PanchangamLocalization.panchangamShareButton(context);
       shareAction = _shareWhatsAppStatusPoster;
     }
 
     return Container(
-      padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, 10),
       decoration: const BoxDecoration(
         color: Color(0xFF131E3A),
         border: Border(top: BorderSide(color: Color(0xFF334155))),
       ),
       child: SafeArea(
         top: false,
-        child: ElevatedButton.icon(
-          onPressed: shareAction,
-          style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFF10B981),
-            foregroundColor: Colors.white,
-            padding: const EdgeInsets.symmetric(vertical: 14),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-            elevation: 4,
-          ),
-          icon: _isSharing
-              ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
-              : const Icon(Icons.share, size: 20),
-          label: Text(
-            shareLabel,
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+        child: SizedBox(
+          height: 48,
+          child: ElevatedButton.icon(
+            onPressed: shareAction,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: const Color(0xFF25D366),
+              foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+              elevation: 4,
+            ),
+            icon: _isSharing
+                ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
+                : Image.asset(
+                    'assets/branding/whatsapp_icon.png',
+                    width: 25,
+                    height: 25,
+                    fit: BoxFit.contain,
+                    errorBuilder: (_, _, _) => const Icon(Icons.share, size: 22),
+                  ),
+            label: Text(
+              shareLabel,
+              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16.5, letterSpacing: 0.4),
+            ),
           ),
         ),
       ),

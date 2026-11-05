@@ -1206,19 +1206,26 @@ class _PersonalHoroscopeViewWidgetState extends State<PersonalHoroscopeViewWidge
           if (widget.onShareRequested != null) ...[
             SizedBox(
               width: double.infinity,
+              height: 48,
               child: ElevatedButton.icon(
                 onPressed: () => widget.onShareRequested!(data, _profile),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF10B981),
+                  backgroundColor: const Color(0xFF25D366),
                   foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
                   elevation: 4,
                 ),
-                icon: const Icon(Icons.share, size: 20),
+                icon: Image.asset(
+                  'assets/branding/whatsapp_icon.png',
+                  width: 25,
+                  height: 25,
+                  fit: BoxFit.contain,
+                  errorBuilder: (_, _, _) => const Icon(Icons.share, size: 22),
+                ),
                 label: Text(
-                  PanchangamLocalization.jathakamShareButton(context),
-                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                  PanchangamLocalization.simpleShareButton(context),
+                  style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16.5, letterSpacing: 0.4),
                 ),
               ),
             ),
