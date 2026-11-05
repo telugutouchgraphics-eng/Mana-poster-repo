@@ -62,7 +62,6 @@ import 'package:mana_poster/features/prehome/models/political_party.dart';
 import 'package:mana_poster/features/prehome/screens/political_parties_screen.dart';
 import 'package:mana_poster/features/prehome/screens/profile_screen.dart';
 import 'package:mana_poster/features/prehome/screens/subscription_plan_screen.dart';
-import 'package:mana_poster/features/prehome/screens/custom_poster_creator_screen.dart';
 import 'package:mana_poster/features/prehome/services/poster_downloads_service.dart';
 import 'package:mana_poster/features/prehome/services/approved_creator_template_service.dart';
 import 'package:mana_poster/features/prehome/services/app_flow_service.dart';
@@ -5050,17 +5049,6 @@ class _HomeScreenState extends State<HomeScreen>
     return output;
   }
 
-  void _openCustomPosterCreator() {
-    final isPro = _TemplateFeedItem.subscriptionBackendService.cachedEntitlement?.hasAccess ?? false;
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (context) => CustomPosterCreatorScreen(
-          viewerPosterProfile: _viewerPosterProfile,
-          isPro: isPro,
-        ),
-      ),
-    );
-  }
 
   Future<void> _openProfile() async {
     final updatedProfile = await Navigator.of(context).push<PosterProfileData>(
@@ -9296,7 +9284,6 @@ class _HomeScreenState extends State<HomeScreen>
                   child: _HomeHeader(
                     onHeaderTap: () => unawaited(_scrollHomeFeedToTop()),
                     onProfileTap: _openProfile,
-                    onCreatePosterTap: _openCustomPosterCreator,
                     viewerPosterProfile: _viewerPosterProfile,
                     searchController: _searchController,
                     searchFocusNode: _searchFocusNode,
