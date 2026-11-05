@@ -2086,4 +2086,143 @@ static String detectingLocationTitle(BuildContext context) {
     );
   }
 
+
+  static String simplePopupTitle(BuildContext context) {
+    return context.strings.localized(
+      telugu: 'వాట్సాప్ షేర్',
+      english: 'WhatsApp Share',
+      hindi: 'व्हाट्सएप शेयर',
+      tamil: 'வாட்ஸ்அப் பகிர்வு',
+      kannada: 'ವಾಟ್ಸಾಪ್ ಹಂಚಿಕೆ',
+      malayalam: 'വാട്ട്‌സ്ആപ്പ് ഷെയർ',
+      marathi: 'व्हॉट्सअ‍ॅप शेअर',
+      gujarati: 'વોટ્સએપ શેર',
+      bengali: 'হোয়াটসঅ্যাপ শেয়ার',
+      punjabi: 'ਵਟਸਐਪ ਸ਼ੇਅਰ',
+      odia: 'ହ୍ୱାଟ୍ସଆପ୍ ଶେୟାର',
+      assamese: 'হোৱাটছএপ শ্বেয়াৰ',
+      konkani: 'व्हॉट्सअ‍ॅप शेअर',
+      nepali: 'व्हाट्सएप सेयर',
+      meitei: 'ৱাটসএপ শিয়র',
+      mizo: 'WhatsApp Share',
+      kashmiri: 'واٹس ایپ شیئر',
+      ladakhi: 'WhatsApp Share',
+    );
+  }
+
+  static String simplePopupSubtitle(BuildContext context) {
+    return context.strings.localized(
+      telugu: 'ఎలా షేర్ చేయాలనుకుంటున్నారు?',
+      english: 'How would you like to share?',
+      hindi: 'आप कैसे शेयर करना चाहते हैं?',
+      tamil: 'எவ்வாறு பகிர விரும்புகிறீர்கள்?',
+      kannada: 'ಹೇಗೆ ಹಂಚಿಕೊಳ್ಳಲು ಬಯಸುತ್ತೀರಿ?',
+      malayalam: 'എങ്ങനെ പങ്കിടാൻ ആഗ്രഹിക്കുന്നു?',
+      marathi: 'तुम्ही कसे शेअर करू इच्छिता?',
+      gujarati: 'તમે કેવી રીતે શેર કરવા માંગો છો?',
+      bengali: 'কীভাবে শেয়ার করতে চান?',
+      punjabi: 'ਤੁਸੀਂ ਕਿਵੇਂ ਸ਼ੇਅਰ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?',
+      odia: 'କିପରି ଶେୟାର କରିବାକୁ ଚାହାଁନ୍ତି?',
+      assamese: 'কেনেকৈ শ্বেয়াৰ কৰিব বিচাৰে?',
+      konkani: 'कशें शेअर करूंक सोदतात?',
+      nepali: 'कसरी सेयर गर्न चाहनुहुन्छ?',
+      meitei: 'করম্না শিয়র তৌবা পাম্বগে?',
+      mizo: 'I share duh dan thlang rawh',
+      kashmiri: 'کِتھ کٔنۍ چھِو شیئر کَرُن یژھان؟',
+      ladakhi: 'Tsul thon',
+    );
+  }
+
+  static String simpleFreeShareBtn(BuildContext context) {
+    return context.strings.localized(
+      telugu: 'యాడ్ చూసి షేర్ చేయండి (ఉచితం)',
+      english: 'Watch Ad & Share (Free)',
+      hindi: 'विज्ञापन देखकर शेयर करें (मुफ्त)',
+      tamil: 'விளம்பரம் பார்த்து பகிரவும் (இலவசம்)',
+      kannada: 'ಜಾಹೀರಾತು ನೋಡಿ ಹಂಚಿಕೊಳ್ಳಿ (ಉಚಿತ)',
+      malayalam: 'പരസ്യം കണ്ട് പങ്കിടുക (സൗജന്യം)',
+      marathi: 'जाहिरात पाहून शेअर करा (मोफत)',
+      gujarati: 'જાહેરાત જોઈને શેર કરો (મફત)',
+      bengali: 'বিজ্ঞাপন দেখে শেয়ার করুন (ফ্রি)',
+      punjabi: 'ਇਸ਼ਤਿਹਾਰ ਦੇਖ ਕੇ ਸ਼ੇਅਰ ਕਰੋ (ਮੁਫ਼ਤ)',
+      odia: 'ବିଜ୍ଞାପନ ଦେଖି ଶେୟାର କରନ୍ତୁ (ମାଗଣା)',
+      assamese: 'বিজ্ঞাপন চাই শ্বেয়াৰ কৰক (বিনামূলীয়া)',
+      konkani: 'जाहिरात पळवून शेअर करात (फुकट)',
+      nepali: 'विज्ञापन हेरेर सेयर गर्नुहोस् (निःशुल्क)',
+      meitei: 'এদ য়েংলগা শিয়র তৌবিয়ু (ফ্রি)',
+      mizo: 'Ad en zawhah share rawh (Free)',
+      kashmiri: 'اشتہار وُچھِتھ کٔرِو شیئر (مُفت)',
+      ladakhi: 'Ad thos te share byed (Free)',
+    );
+  }
+
+  static String simpleProSubscribeBtn(BuildContext context) {
+    return context.strings.localized(
+      telugu: 'సబ్‌స్క్రయిబ్ - నో యాడ్స్',
+      english: 'Subscribe - No Ads',
+      hindi: 'सब्सक्राइब करें - कोई विज्ञापन नहीं',
+      tamil: 'சந்தா செலுத்துங்கள் - விளம்பரமில்லை',
+      kannada: 'ಸಬ್‌ಸ್ಕ್ರೈಬ್ - ಜಾಹೀರಾತುಗಳಿಲ್ಲ',
+      malayalam: 'സബ്സ്ക്രൈബ് ചെയ്യുക - പരസ്യങ്ങളില്ല',
+      marathi: 'सबस्क्राइब करा - जाहिराती नाहीत',
+      gujarati: 'સબ્સ્ક્રાઇબ કરો - જાહેરાત મુક્ત',
+      bengali: 'সাবস্ক্রাইব করুন - নো অ্যাডস',
+      punjabi: 'ਸਬਸਕ੍ਰਾਈਬ ਕਰੋ - ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਨਹੀਂ',
+      odia: 'ସବସ୍କ୍ରାଇବ କରନ୍ତୁ - ନୋ ଆଡ୍ସ',
+      assamese: 'চাবস্ক্ৰাইব কৰক - বিজ্ঞাপনহীন',
+      konkani: 'सबस्क्राइब करात - जाहिराती ना',
+      nepali: 'सदस्यता लिनुहोस् - विज्ञापन बिना',
+      meitei: 'সাবস্ক্রাইব তৌবিয়ু - এদ লৈতবা',
+      mizo: 'Subscribe rawh - Ad awm lo',
+      kashmiri: 'سبسکرائب کٔرِو - اشتہارَن وَرٲے',
+      ladakhi: 'Subscribe byed - Ad med',
+    );
+  }
+
+  static String simpleCancelBtn(BuildContext context) {
+    return context.strings.localized(
+      telugu: 'రద్దు',
+      english: 'Cancel',
+      hindi: 'रद्द करें',
+      tamil: 'ரத்து',
+      kannada: 'ರದ್ದುಮಾಡಿ',
+      malayalam: 'റദ്ദാക്കുക',
+      marathi: 'रद्द करा',
+      gujarati: 'રદ કરો',
+      bengali: 'বাতিল',
+      punjabi: 'ਰੱਦ ਕਰੋ',
+      odia: 'ବାତିଲ୍ କରନ୍ତୁ',
+      assamese: 'বাতিল কৰক',
+      konkani: 'रद्द करात',
+      nepali: 'रद्द गर्नुहोस्',
+      meitei: 'তৌদবা',
+      mizo: 'Sut rawh',
+      kashmiri: 'کینسل',
+      ladakhi: 'Cancel',
+    );
+  }
+
+  static String subscriptionSuccessToast(BuildContext context) {
+    return context.strings.localized(
+      telugu: 'సబ్‌స్క్రిప్షన్ విజయవంతమైంది!',
+      english: 'Subscription successful!',
+      hindi: 'सदस्यता सफल!',
+      tamil: 'சந்தா வெற்றிகரமாக முடிந்தது!',
+      kannada: 'ಚಂದಾದಾರಿಕೆ ಯಶಸ್ವಿಯಾಗಿದೆ!',
+      malayalam: 'സബ്‌സ്‌ക്രിപ്ഷൻ വിജയകരമായി!',
+      marathi: 'सदस्यता यशस्वी!',
+      gujarati: 'સબ્સ્ક્રિપ્શન સફળ થયું!',
+      bengali: 'সাবস্ক্রিপশন সফল হয়েছে!',
+      punjabi: 'ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਸਫਲ ਰਹੀ!',
+      odia: 'ସବସ୍କ୍ରିପସନ୍ ସଫଳ ହେଲା!',
+      assamese: 'চাবস্ক্ৰিপচন সফল হ’ল!',
+      konkani: 'वर्गणी यशस्वी जाली!',
+      nepali: 'सदस्यता सफल भयो!',
+      meitei: 'সবস্ক্রিপসন মায় পাক্লে!',
+      mizo: 'Subscription a hlawhtling!',
+      kashmiri: 'سبسکرپشن کامیاب!',
+      ladakhi: 'མངགས་ཉོ་ལེགས་འགྲུབ་བྱུང!',
+    );
+  }
+
 }

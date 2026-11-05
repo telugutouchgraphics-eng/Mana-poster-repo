@@ -51,7 +51,7 @@ class AppPublicInfo {
       adMobHomeExportRewardedAdUnitId.isNotEmpty;
   static const String adMobShareInterstitialAdUnitId = String.fromEnvironment(
     'MANA_POSTER_SHARE_INTERSTITIAL_AD_UNIT_ID',
-    defaultValue: 'ca-app-pub-3940256099942544/1033173712',
+    defaultValue: 'ca-app-pub-6393573098485696/4249675037',
   );
   static bool get hasShareInterstitialAdUnitId =>
       adMobShareInterstitialAdUnitId.isNotEmpty;

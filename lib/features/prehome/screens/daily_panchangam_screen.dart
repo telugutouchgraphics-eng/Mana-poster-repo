@@ -3,8 +3,8 @@ import 'dart:io';
 
 import 'package:mana_poster/app/config/app_public_info.dart';
 import 'package:mana_poster/app/services/interstitial_access_service.dart';
+import 'package:mana_poster/features/image_editor/services/pro_purchase_gateway.dart';
 import 'package:mana_poster/features/image_editor/services/subscription_backend_service.dart';
-import 'package:mana_poster/features/prehome/screens/subscription_plan_screen.dart';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
@@ -1980,23 +1980,12 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
       return;
     }
 
-    // Free User: Present elegant choice sheet
-    final choice = await _showShareChoiceBottomSheet(context);
+    // Free User: Present ultra-simple choice dialog
+    final choice = await _showShareChoiceDialog(context);
     if (!mounted || choice == null) return;
 
     if (choice == _ShareChoiceOption.subscribe) {
-      await Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (_) => const SubscriptionPlanScreen(startPurchaseOnOpen: false),
-        ),
-      );
-      if (mounted) {
-        final freshEntitlement =
-            SubscriptionBackendService().cachedEntitlement?.hasAccess == true;
-        if (freshEntitlement) {
-          await shareAction();
-        }
-      }
+      await _startDirectPaymentAndShare(shareAction);
       return;
     }
 
@@ -2021,225 +2010,150 @@ class _DailyPanchangamScreenState extends State<DailyPanchangamScreen>
     }
   }
 
-  Future<_ShareChoiceOption?> _showShareChoiceBottomSheet(BuildContext context) {
-    return showModalBottomSheet<_ShareChoiceOption>(
+  Future<void> _startDirectPaymentAndShare(Future<void> Function() shareAction) async {
+    final purchaseGateway = InAppPurchaseGateway();
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await purchaseGateway.initialize();
+      if (!mounted) return;
+
+      // Directly triggers Google Play native billing bottom sheet over the screen
+      final outcome = await purchaseGateway.purchaseMonthlyPro();
+      if (!mounted) return;
+
+      if (outcome.result == PurchaseFlowResult.success && outcome.evidence != null) {
+        final verification = await SubscriptionBackendService().verifyPurchase(
+          evidence: outcome.evidence!,
+        );
+        if (!mounted) return;
+
+        if (verification.hasAccess) {
+          messenger.showSnackBar(
+            SnackBar(
+              content: Text(PanchangamLocalization.subscriptionSuccessToast(context)),
+              duration: const Duration(seconds: 2),
+              behavior: SnackBarBehavior.floating,
+            ),
+          );
+          await shareAction();
+        }
+      }
+    } catch (e) {
+      debugPrint('Direct payment flow error: $e');
+    }
+  }
+
+  Future<_ShareChoiceOption?> _showShareChoiceDialog(BuildContext context) {
+    return showDialog<_ShareChoiceOption>(
       context: context,
-      backgroundColor: Colors.transparent,
-      isScrollControlled: true,
-      builder: (sheetContext) {
-        return Container(
-          decoration: const BoxDecoration(
-            color: Color(0xFF131E3A),
-            borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black54,
-                blurRadius: 20,
-                offset: Offset(0, -5),
-              ),
-            ],
-          ),
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
-          child: SafeArea(
-            top: false,
+      barrierDismissible: true,
+      builder: (dialogContext) {
+        return Dialog(
+          backgroundColor: const Color(0xFF131E3A),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+          insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 24, 20, 16),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Center(
                   child: Container(
-                    width: 40,
-                    height: 4,
+                    width: 56,
+                    height: 56,
                     decoration: BoxDecoration(
-                      color: Colors.white24,
-                      borderRadius: BorderRadius.circular(2),
+                      color: const Color(0xFF25D366).withValues(alpha: 0.15),
+                      shape: BoxShape.circle,
                     ),
-                  ),
-                ),
-                const SizedBox(height: 16),
-                Row(
-                  children: [
-                    Image.asset(
-                      'assets/branding/whatsapp_icon.png',
-                      width: 28,
-                      height: 28,
-                      fit: BoxFit.contain,
-                      errorBuilder: (_, _, _) => const Icon(
-                        Icons.share_rounded,
-                        color: Color(0xFF25D366),
-                        size: 26,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            PanchangamLocalization.sharePopupTitle(sheetContext),
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 17,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            PanchangamLocalization.sharePopupSubtitle(sheetContext),
-                            style: const TextStyle(
-                              color: Color(0xFF94A3B8),
-                              fontSize: 12.5,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    IconButton(
-                      icon: const Icon(Icons.close_rounded, color: Colors.white54, size: 22),
-                      onPressed: () => Navigator.of(sheetContext).pop(null),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 18),
-                Container(
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF1E293B),
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: const Color(0xFF334155)),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                            decoration: BoxDecoration(
-                              color: const Color(0xFF0284C7).withValues(alpha: 0.2),
-                              borderRadius: BorderRadius.circular(6),
-                              border: Border.all(color: const Color(0xFF0284C7)),
-                            ),
-                            child: Text(
-                              PanchangamLocalization.freeShareHeading(sheetContext),
-                              style: const TextStyle(
-                                color: Color(0xFF38BDF8),
-                                fontSize: 12,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
-                          const Spacer(),
-                          const Icon(Icons.play_circle_fill_rounded, color: Color(0xFF38BDF8), size: 20),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        PanchangamLocalization.freeShareDescription(sheetContext),
-                        style: const TextStyle(color: Color(0xFFCBD5E1), fontSize: 13),
-                      ),
-                      const SizedBox(height: 12),
-                      SizedBox(
-                        width: double.infinity,
-                        height: 44,
-                        child: ElevatedButton.icon(
-                          onPressed: () => Navigator.of(sheetContext).pop(_ShareChoiceOption.watchAd),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF25D366),
-                            foregroundColor: Colors.white,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(22),
-                            ),
-                            elevation: 2,
-                          ),
-                          icon: Image.asset(
-                            'assets/branding/whatsapp_icon.png',
-                            width: 20,
-                            height: 20,
-                            fit: BoxFit.contain,
-                            errorBuilder: (_, _, _) => const Icon(Icons.share, size: 18),
-                          ),
-                          label: Text(
-                            PanchangamLocalization.watchAdAndShareBtn(sheetContext),
-                            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
-                          ),
+                    child: Center(
+                      child: Image.asset(
+                        'assets/branding/whatsapp_icon.png',
+                        width: 32,
+                        height: 32,
+                        fit: BoxFit.contain,
+                        errorBuilder: (_, _, _) => const Icon(
+                          Icons.share_rounded,
+                          color: Color(0xFF25D366),
+                          size: 28,
                         ),
                       ),
-                    ],
+                    ),
                   ),
                 ),
                 const SizedBox(height: 14),
-                Container(
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF1E293B),
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: const Color(0xFFF59E0B)),
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [
-                        const Color(0xFF1E293B),
-                        const Color(0xFFD97706).withValues(alpha: 0.12),
-                      ],
+                Text(
+                  PanchangamLocalization.simplePopupTitle(dialogContext),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 19,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  PanchangamLocalization.simplePopupSubtitle(dialogContext),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: Color(0xFF94A3B8),
+                    fontSize: 13.5,
+                  ),
+                ),
+                const SizedBox(height: 20),
+                SizedBox(
+                  width: double.infinity,
+                  height: 48,
+                  child: ElevatedButton.icon(
+                    onPressed: () => Navigator.of(dialogContext).pop(_ShareChoiceOption.watchAd),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF25D366),
+                      foregroundColor: Colors.white,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(24),
+                      ),
+                      elevation: 2,
+                    ),
+                    icon: const Icon(Icons.play_circle_fill_rounded, color: Colors.white, size: 22),
+                    label: Text(
+                      PanchangamLocalization.simpleFreeShareBtn(dialogContext),
+                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14.5),
                     ),
                   ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                            decoration: BoxDecoration(
-                              color: const Color(0xFFD97706).withValues(alpha: 0.25),
-                              borderRadius: BorderRadius.circular(6),
-                              border: Border.all(color: const Color(0xFFF59E0B)),
-                            ),
-                            child: Text(
-                              PanchangamLocalization.proShareHeading(sheetContext),
-                              style: const TextStyle(
-                                color: Color(0xFFFBBF24),
-                                fontSize: 12,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
-                          const Spacer(),
-                          const Icon(Icons.workspace_premium_rounded, color: Color(0xFFFBBF24), size: 22),
-                        ],
+                ),
+                const SizedBox(height: 12),
+                SizedBox(
+                  width: double.infinity,
+                  height: 48,
+                  child: ElevatedButton.icon(
+                    onPressed: () => Navigator.of(dialogContext).pop(_ShareChoiceOption.subscribe),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFFF59E0B),
+                      foregroundColor: Colors.black,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(24),
                       ),
-                      const SizedBox(height: 8),
-                      Text(
-                        PanchangamLocalization.proShareDescription(sheetContext),
-                        style: const TextStyle(color: Color(0xFFCBD5E1), fontSize: 12.5),
+                      elevation: 3,
+                    ),
+                    icon: const Icon(Icons.workspace_premium_rounded, color: Colors.black, size: 22),
+                    label: Text(
+                      PanchangamLocalization.simpleProSubscribeBtn(dialogContext),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 14.5,
+                        color: Colors.black,
                       ),
-                      const SizedBox(height: 12),
-                      SizedBox(
-                        width: double.infinity,
-                        height: 44,
-                        child: ElevatedButton.icon(
-                          onPressed: () => Navigator.of(sheetContext).pop(_ShareChoiceOption.subscribe),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFFF59E0B),
-                            foregroundColor: Colors.black,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(22),
-                            ),
-                            elevation: 3,
-                          ),
-                          icon: const Icon(Icons.auto_awesome, color: Colors.black87, size: 18),
-                          label: Text(
-                            PanchangamLocalization.subscribeNowBtn(sheetContext),
-                            style: const TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 14,
-                              color: Colors.black,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Center(
+                  child: TextButton(
+                    onPressed: () => Navigator.of(dialogContext).pop(null),
+                    child: Text(
+                      PanchangamLocalization.simpleCancelBtn(dialogContext),
+                      style: const TextStyle(color: Color(0xFF94A3B8), fontSize: 13.5),
+                    ),
                   ),
                 ),
               ],
