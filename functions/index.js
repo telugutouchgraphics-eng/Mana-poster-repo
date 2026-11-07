@@ -4485,7 +4485,8 @@ async function sendDailyPersonalizedReminder({
       let regionImage = await imageForRegion(regionConfig.id);
       // For universal categories like morning and night, if this region doesn't have an approved poster,
       // fallback to shared Telugu posters so users still receive a visual if available:
-      if (!regionImage && (categoryKey === "morning" || categoryKey === "night")) {
+      // Strictly preserve language matching: only Telugu states fallback to AP/TG posters
+      if (!regionImage && (categoryKey === "morning" || categoryKey === "night") && regionConfig.lang === "telugu") {
         regionImage = await imageForRegion("andhra_pradesh") || await imageForRegion("telangana") || "";
       }
 
