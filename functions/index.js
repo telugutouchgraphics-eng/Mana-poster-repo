@@ -4024,14 +4024,24 @@ async function getTieredPosterImagesForReminderCategory(categoryKey, regionId = 
 
     let docs = [];
     try {
-      const catSnap = await db.collection("creatorPosters")
-          .where("status", "==", "approved")
-          .where("categoryId", "in", aliases.slice(0, 10))
-          .orderBy("createdAt", "desc")
-          .limit(100)
-          .get();
-      docs = catSnap.docs;
-    } catch (_) {
+      const aliasQueries = aliases.slice(0, 5).map((alias) =>
+        db.collection("creatorPosters")
+            .where("categoryId", "==", alias)
+            .where("status", "==", "approved")
+            .orderBy("createdAt", "desc")
+            .limit(25)
+            .get(),
+      );
+      const aliasSnaps = await Promise.all(aliasQueries);
+      const docMap = new Map();
+      for (const s of aliasSnaps) {
+        for (const doc of s.docs) {
+          docMap.set(doc.id, doc);
+        }
+      }
+      docs = Array.from(docMap.values());
+    } catch (queryErr) {
+      logger.warn("Targeted category query failed, trying region scope fallback", queryErr);
       const snap = await applyRegionScope(db
           .collection("creatorPosters")
           .where("status", "==", "approved"), lookupRegionIds)
@@ -4472,10 +4482,18 @@ async function sendDailyPersonalizedReminder({
   // When targetReligion is specified, devices must match BOTH religion AND region.
   const regionJobs = ALL_APP_REGIONS.map(async (regionConfig) => {
     try {
-      const regionImage = await imageForRegion(regionConfig.id);
-      // STRICT MISMATCH PREVENTION: If no approved poster exists for this state, SKIP IT.
-      // Never send another state's image!
-      if (!regionImage) {
+      let regionImage = await imageForRegion(regionConfig.id);
+      // For universal categories like morning and night, if this region doesn't have an approved poster,
+      // fallback to shared Telugu posters so users still receive a visual if available:
+      if (!regionImage && (categoryKey === "morning" || categoryKey === "night")) {
+        regionImage = await imageForRegion("andhra_pradesh") || await imageForRegion("telangana") || "";
+      }
+
+      // STRICT MISMATCH PREVENTION:
+      // For political or localized events, never send another state's image. Skip if no poster exists.
+      // BUT for universal daily routine greetings (morning, night, tips), never drop the notification!
+      // Send the clean, localized text notification so users always receive their morning greeting.
+      if (!regionImage && categoryKey !== "morning" && categoryKey !== "night" && categoryKey !== "tips") {
         skippedCount++;
         return;
       }
@@ -7517,7 +7535,7 @@ exports.dailyGoodNightReminder2100 = onSchedule(
 exports.dailyReligionReminder0800 = onSchedule(
     {
       region: "asia-south1",
-      schedule: "0 8 * * *",
+      schedule: "30 9 * * *", // 09:30 AM IST (spaced 2.5h after morning reminder to avoid mobile notification stacking)
       timeZone: "Asia/Kolkata",
       memory: "512MiB",
       timeoutSeconds: 300,

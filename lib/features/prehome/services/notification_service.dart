@@ -288,7 +288,17 @@ class NotificationService {
       'route': route,
       'categoryKey': categoryKey,
     });
-    final int id = DateTime.now().millisecondsSinceEpoch.remainder(100000);
+    final String normCat = categoryKey.trim().toLowerCase();
+    final int categoryBase = normCat.contains('morning')
+        ? 1001
+        : (normCat.contains('dynamic') || normCat.contains('event')
+            ? 1002
+            : (normCat.contains('weekday') || normCat.contains('religion') ||
+                    normCat.contains('devotional') || normCat.contains('islam') ||
+                    normCat.contains('bible')
+                ? 1003
+                : (normCat.contains('tip') ? 1004 : (normCat.contains('night') ? 1005 : 1006))));
+    final int id = categoryBase * 10000 + (DateTime.now().millisecondsSinceEpoch.remainder(1000));
     await plugin.show(
       id: id,
       title: resolved.title.isNotEmpty ? resolved.title : _collapsedImageTitle,
@@ -612,12 +622,12 @@ class NotificationService {
     // 1. Subscribe to broadcast topic
     await messaging.subscribeToTopic(_topicAllUsers);
 
-    // 2. Subscribe to religion topic
+    // 2. Subscribe to religion topic (default to religion_all if unselected)
     final AppReligionPreference? currentReligion =
         await AppReligionService.loadSelection();
-    final String? newReligionTopic = currentReligion != null
+    final String newReligionTopic = currentReligion != null
         ? 'religion_${currentReligion.name}'
-        : null;
+        : 'religion_all';
     final String? lastReligionTopic = prefs?.getString(
       _lastSubscribedReligionTopicKey,
     );
@@ -627,17 +637,15 @@ class NotificationService {
       await messaging.unsubscribeFromTopic(lastReligionTopic);
       await prefs?.remove(_lastSubscribedReligionTopicKey);
     }
-    if (newReligionTopic != null && newReligionTopic.isNotEmpty) {
-      await messaging.subscribeToTopic(newReligionTopic);
-      await prefs?.setString(_lastSubscribedReligionTopicKey, newReligionTopic);
-    }
+    await messaging.subscribeToTopic(newReligionTopic);
+    await prefs?.setString(_lastSubscribedReligionTopicKey, newReligionTopic);
 
-    // 3. Subscribe to region topic
+    // 3. Subscribe to region topic (fallback to default Telugu region if unselected)
     final currentRegion = await AppRegionService.loadSelection();
-    final String? newRegionTopic =
-        (currentRegion != null && currentRegion.id.isNotEmpty)
-        ? 'region_${currentRegion.id}'
-        : null;
+    final String regionId = (currentRegion != null && currentRegion.id.isNotEmpty)
+        ? currentRegion.id
+        : AppRegionService.fallbackRegionId;
+    final String newRegionTopic = 'region_$regionId';
     final String? lastRegionTopic = prefs?.getString(
       _lastSubscribedRegionTopicKey,
     );
@@ -647,10 +655,8 @@ class NotificationService {
       await messaging.unsubscribeFromTopic(lastRegionTopic);
       await prefs?.remove(_lastSubscribedRegionTopicKey);
     }
-    if (newRegionTopic != null && newRegionTopic.isNotEmpty) {
-      await messaging.subscribeToTopic(newRegionTopic);
-      await prefs?.setString(_lastSubscribedRegionTopicKey, newRegionTopic);
-    }
+    await messaging.subscribeToTopic(newRegionTopic);
+    await prefs?.setString(_lastSubscribedRegionTopicKey, newRegionTopic);
 
     // 4. Subscribe to language topic
     final appFlowSnapshot = await AppFlowService.loadSnapshot();
@@ -2267,6 +2273,12 @@ class NotificationService {
         channelDescription: 'General reminders and event updates',
         importance: Importance.high,
         priority: Priority.high,
+        styleInformation: cleanBody.isNotEmpty
+            ? BigTextStyleInformation(
+                cleanBody,
+                contentTitle: cleanTitle.isNotEmpty ? cleanTitle : null,
+              )
+            : null,
         largeIcon: userPhotoPath != null
             ? FilePathAndroidBitmap(userPhotoPath)
             : null,

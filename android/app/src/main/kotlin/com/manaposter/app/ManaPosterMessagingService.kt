@@ -74,13 +74,13 @@ object ManaPosterNotificationRenderer {
             } else {
                 localizedReminderCopy(categoryKey, resolvedUserName, effectiveLanguageCode)
             }
-        val title = sanitizeNotificationText(data["title"].orEmpty().trim(), localizedCopy.title).ifEmpty { appName }
-        val body = sanitizeNotificationText(data["body"].orEmpty().trim(), localizedCopy.body)
-        val header = sanitizeNotificationText(data["headerText"].orEmpty().trim(), localizedCopy.header)
-        val footerText = sanitizeNotificationText(data["footerText"].orEmpty().trim(), localizedCopy.footer)
+        val resolvedTitle = sanitizeNotificationText(data["title"].orEmpty().trim(), localizedCopy.title).ifEmpty { localizedCopy.title.ifEmpty { appName } }
+        val resolvedBody = sanitizeNotificationText(data["body"].orEmpty().trim(), localizedCopy.body).ifEmpty { localizedCopy.body }
+        val resolvedHeader = sanitizeNotificationText(data["headerText"].orEmpty().trim(), localizedCopy.header).ifEmpty { localizedCopy.header.ifEmpty { resolvedTitle } }
+        val footerText = sanitizeNotificationText(data["footerText"].orEmpty().trim(), localizedCopy.footer).ifEmpty { localizedCopy.footer }
 
         if (posterImageUrl.isBlank()) {
-            showFallbackNotification(context, title, body, route, categoryKey, notificationId)
+            showFallbackNotification(context, resolvedTitle, resolvedBody, route, categoryKey, notificationId)
             return
         }
 
@@ -90,18 +90,24 @@ object ManaPosterNotificationRenderer {
             val paletteIndex = notificationPaletteIndex(categoryKey, data["paletteIndex"].orEmpty())
             val headerBackgroundRes = headerBackgroundRes(categoryKey, paletteIndex)
             val shareBackgroundRes = shareBackgroundRes(categoryKey, paletteIndex)
+
             compactViews.setInt(R.id.notification_compact_header, "setBackgroundResource", headerBackgroundRes)
-            compactViews.setTextViewText(R.id.notification_compact_title, appName)
-            compactViews.setTextViewText(R.id.notification_compact_text, header)
+            compactViews.setTextViewText(R.id.notification_compact_title, resolvedTitle)
+            compactViews.setTextViewText(R.id.notification_compact_text, resolvedBody.ifBlank { resolvedHeader })
+            compactViews.setViewVisibility(R.id.notification_compact_title, View.VISIBLE)
+            compactViews.setViewVisibility(R.id.notification_compact_text, View.VISIBLE)
 
             expandedViews.setInt(R.id.notification_expanded_header, "setBackgroundResource", headerBackgroundRes)
-            expandedViews.setTextViewText(R.id.notification_expanded_title, appName)
-            expandedViews.setTextViewText(R.id.notification_expanded_text, header)
+            expandedViews.setTextViewText(R.id.notification_expanded_title, resolvedTitle)
+            expandedViews.setTextViewText(R.id.notification_expanded_text, resolvedHeader)
+            expandedViews.setTextViewText(R.id.notification_expanded_body, resolvedBody.ifBlank { resolvedHeader })
+            expandedViews.setViewVisibility(R.id.notification_expanded_title, View.VISIBLE)
+            expandedViews.setViewVisibility(R.id.notification_expanded_text, View.VISIBLE)
+            expandedViews.setViewVisibility(R.id.notification_expanded_body, View.VISIBLE)
             expandedViews.setTextViewText(R.id.notification_expanded_name, resolvedUserName.ifBlank { "User" })
             expandedViews.setTextViewText(R.id.notification_expanded_share_bg, footerText.ifBlank { "Share" })
             expandedViews.setInt(R.id.notification_expanded_share_bg, "setBackgroundResource", shareBackgroundRes)
             expandedViews.setImageViewResource(R.id.notification_expanded_avatar, R.mipmap.ic_launcher)
-            expandedViews.setViewVisibility(R.id.notification_expanded_title, View.VISIBLE)
             expandedViews.setViewVisibility(R.id.notification_expanded_celebration_top, View.GONE)
             expandedViews.setViewVisibility(R.id.notification_expanded_celebration_bottom, View.GONE)
             expandedViews.setViewVisibility(R.id.notification_expanded_image_frame, View.VISIBLE)
@@ -114,7 +120,7 @@ object ManaPosterNotificationRenderer {
 
             val posterBitmap = downloadBitmap(posterImageUrl)
             if (posterBitmap == null) {
-                showFallbackNotification(context, title, body, route, categoryKey, notificationId)
+                showFallbackNotification(context, resolvedTitle, resolvedBody, route, categoryKey, notificationId)
                 return
             }
             if (posterBitmap != null) {
@@ -124,14 +130,15 @@ object ManaPosterNotificationRenderer {
             val contentIntent = buildContentIntent(context, route, categoryKey, resolvedUserName)
             val builder = NotificationCompat.Builder(context, channelId)
                 .setSmallIcon(R.mipmap.ic_launcher)
-                .setContentTitle(appName)
-                .setContentText(header)
+                .setContentTitle(resolvedTitle)
+                .setContentText(resolvedBody.ifBlank { resolvedHeader })
                 .setAutoCancel(true)
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
                 .setCategory(NotificationCompat.CATEGORY_SOCIAL)
                 .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                 .setDefaults(NotificationCompat.DEFAULT_ALL)
                 .setOnlyAlertOnce(false)
+                .setGroup("com.manaposter.app.NOTIFICATIONS")
                 .setContentIntent(contentIntent)
 
             if (posterBitmap != null) {
@@ -139,8 +146,8 @@ object ManaPosterNotificationRenderer {
                     NotificationCompat.BigPictureStyle()
                         .bigPicture(posterBitmap)
                         .bigLargeIcon(null as Bitmap?)
-                        .setBigContentTitle(appName)
-                        .setSummaryText(header),
+                        .setBigContentTitle(resolvedTitle)
+                        .setSummaryText(resolvedBody.ifBlank { resolvedHeader }),
                 )
             }
 
@@ -149,10 +156,10 @@ object ManaPosterNotificationRenderer {
             builder.setCustomBigContentView(expandedViews)
 
             postNotification(context, notificationId, builder.build())
-            Log.i("ManaPosterNotif", "custom notification posted")
+            Log.i("ManaPosterNotif", "custom notification posted id=$notificationId")
         } catch (t: Throwable) {
             Log.e("ManaPosterNotif", "custom render failed", t)
-            showFallbackNotification(context, title, body, route, categoryKey, notificationId)
+            showFallbackNotification(context, resolvedTitle, resolvedBody, route, categoryKey, notificationId)
         }
     }
 
@@ -165,29 +172,46 @@ object ManaPosterNotificationRenderer {
         notificationId: Int,
     ) {
         val contentIntent = buildContentIntent(context, route, categoryKey, "")
+        val safeTitle = title.ifBlank { "Mana Poster Ai" }
+        val safeBody = body.ifBlank { "మీ పోస్టర్ సిద్ధంగా ఉంది. ఓపెన్ చేసి వాట్సాప్‌లో షేర్ చేయండి." }
         val builder = NotificationCompat.Builder(context, channelId)
             .setSmallIcon(R.mipmap.ic_launcher)
-            .setContentTitle(title)
-            .setContentText(body)
-            .setStyle(NotificationCompat.BigTextStyle().bigText(body))
+            .setContentTitle(safeTitle)
+            .setContentText(safeBody)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(safeBody))
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setDefaults(NotificationCompat.DEFAULT_ALL)
             .setAutoCancel(true)
+            .setGroup("com.manaposter.app.NOTIFICATIONS")
             .setContentIntent(contentIntent)
         postNotification(context, notificationId, builder.build())
     }
 
     private fun uniqueNotificationId(message: RemoteMessage?, data: Map<String, String>): Int {
+        val categoryKey = data["categoryKey"].orEmpty().trim().lowercase()
+        val categoryBase = when {
+            categoryKey.contains("morning") -> 1001
+            categoryKey.contains("dynamic") || categoryKey.contains("event") -> 1002
+            categoryKey.contains("weekday") || categoryKey.contains("religion") ||
+                categoryKey.contains("devotional") || categoryKey.contains("islam") ||
+                categoryKey.contains("bible") -> 1003
+            categoryKey.contains("tip") -> 1004
+            categoryKey.contains("night") -> 1005
+            else -> 1006
+        }
         val stableSeed = listOf(
             message?.messageId.orEmpty().trim(),
             data["messageId"].orEmpty().trim(),
             data["sentAt"].orEmpty().trim(),
             data["renderedAt"].orEmpty().trim(),
-        ).firstOrNull { it.isNotEmpty() } ?: System.currentTimeMillis().toString()
-        val mixed = "$stableSeed:${data["categoryKey"].orEmpty()}:${data["posterImage"].orEmpty()}".hashCode()
-        val positive = mixed and 0x7fffffff
-        return if (positive == 0) 1001 else positive
+        ).firstOrNull { it.isNotEmpty() }
+        if (stableSeed != null) {
+            val mixed = "$stableSeed:$categoryKey:${data["posterImage"].orEmpty()}".hashCode()
+            val offset = (mixed and 0x7fffffff) % 1000
+            return categoryBase * 10000 + offset
+        }
+        return categoryBase
     }
 
     private fun buildContentIntent(
