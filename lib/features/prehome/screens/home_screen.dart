@@ -76,6 +76,7 @@ import 'package:mana_poster/features/prehome/services/dynamic_category_service.d
 import 'package:mana_poster/features/prehome/services/dynamic_event_schedule_service.dart';
 import 'package:mana_poster/features/prehome/services/dynamic_lunar_event_dates.dart';
 import 'package:mana_poster/features/prehome/services/home_export_ad_settings_service.dart';
+import 'package:mana_poster/features/prehome/services/home_header_config_service.dart';
 import 'package:mana_poster/features/prehome/services/manual_event_category_service.dart';
 import 'package:mana_poster/features/prehome/services/notification_service.dart';
 import 'package:mana_poster/features/prehome/services/permission_service.dart';
@@ -1771,6 +1772,7 @@ class _HomeScreenState extends State<HomeScreen>
     );
     _attachHomeAuthStateSubscriptionIfReady();
     unawaited(AppFlowService.recordZeroCostDailyHeartbeat());
+    unawaited(HomeHeaderConfigService.instance.initialize());
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _searchFocusNode.unfocus();
       FocusManager.instance.primaryFocus?.unfocus();
@@ -2955,7 +2957,12 @@ class _HomeScreenState extends State<HomeScreen>
     }
 
     if (selectedCategory.slug == _politicalCategorySlug) {
-      return !_isJokesTemplate(item);
+      if (_isJokesTemplate(item) ||
+          _isTipsTemplate(item) ||
+          _isWeekdayTemplate(item)) {
+        return false;
+      }
+      return item.personalizationConfig?.showPoliticalProtocol == true;
     }
 
     if (_normalizeTag(selectedCategory.slug).startsWith('party_')) {
@@ -2985,11 +2992,97 @@ class _HomeScreenState extends State<HomeScreen>
         signals.contains('comedy');
   }
 
+  bool _isTipsTemplate(_TemplateItem item) {
+    final signals = _templateCategorySignalsForMatching(item);
+    if (signals.contains('tips') ||
+        signals.contains('tip') ||
+        signals.contains('life_advice') ||
+        signals.contains('advice') ||
+        signals.contains('health_tips') ||
+        signals.contains('daily_tips') ||
+        signals.contains('health_tip') ||
+        signals.contains('lifestyle_tips')) {
+      return true;
+    }
+    final primary = _normalizeTag(item.primaryFirestoreCategoryId ?? '');
+    return primary == 'tips' ||
+        primary == 'tip' ||
+        primary == 'life_advice' ||
+        primary == 'health_tips' ||
+        primary == 'daily_tips';
+  }
+
+  bool _isTipsCategorySlug(String slug) {
+    final norm = _normalizeTag(slug);
+    return norm == 'tips' ||
+        norm == 'tip' ||
+        norm == 'life_advice' ||
+        norm == 'health_tips' ||
+        norm == 'daily_tips' ||
+        norm == 'advice' ||
+        norm.contains('tip');
+  }
+
+  bool _isWeekdayTemplate(_TemplateItem item) {
+    final primary = _normalizeTag(item.primaryFirestoreCategoryId ?? '');
+    if (_isWeekdayCategorySlug(primary)) {
+      return true;
+    }
+    for (final tag in item.categoryTags) {
+      if (_isWeekdayCategorySlug(_normalizeTag(tag))) {
+        return true;
+      }
+    }
+    final signals = _templateCategorySignalsForMatching(item);
+    for (final sig in signals) {
+      if (_isWeekdayCategorySlug(sig)) {
+        return true;
+      }
+    }
+    final title = '${item.titleTe} ${item.titleEn} ${item.titleHi}'.toLowerCase();
+    return title.contains('శనివారం స్పెషల్') ||
+        title.contains('ఆదివారం స్పెషల్') ||
+        title.contains('శుక్రవారం స్పెషల్') ||
+        title.contains('సోమవారం స్పెషల్') ||
+        title.contains('మంగళవారం స్పెషల్') ||
+        title.contains('బుధవారం స్పెషల్') ||
+        title.contains('గురువారం స్పెషల్') ||
+        title.contains('saturday special') ||
+        title.contains('sunday special') ||
+        title.contains('friday special') ||
+        title.contains('monday special') ||
+        title.contains('tuesday special') ||
+        title.contains('wednesday special') ||
+        title.contains('thursday special') ||
+        title.contains('శనివారం') ||
+        title.contains('ఆదివారం');
+  }
+
+  bool _isWeekdayCategorySlug(String slug) {
+    final norm = _normalizeTag(slug);
+    if (norm.startsWith('weekday_') || norm.contains('weekday_special')) {
+      return true;
+    }
+    return norm == 'saturday_special' ||
+        norm == 'sunday_special' ||
+        norm == 'friday_special' ||
+        norm == 'monday_special' ||
+        norm == 'tuesday_special' ||
+        norm == 'wednesday_special' ||
+        norm == 'thursday_special' ||
+        norm == 'weekday_special';
+  }
+
   bool _matchesPoliticalPartyFeedAllowedCategory(
     _TemplateItem item,
     AppLanguage language,
   ) {
-    if (_isJokesTemplate(item)) {
+    if (_isJokesTemplate(item) ||
+        _isTipsTemplate(item) ||
+        _isWeekdayTemplate(item)) {
+      return false;
+    }
+    if (item.personalizationConfig?.showPoliticalProtocol != true) {
       return false;
     }
 
@@ -3006,6 +3099,11 @@ class _HomeScreenState extends State<HomeScreen>
     allowedEventSignals.add('today_special');
 
     void addDynamicCategorySignals(DynamicCategory category) {
+      if (_isTipsCategorySlug(category.slug) ||
+          _isWeekdayCategorySlug(category.slug) ||
+          category.type == DynamicCategoryType.weekdaySpecial) {
+        return;
+      }
       final chip = _CategoryChipData(
         slug: category.slug,
         label: category.label,
@@ -3013,7 +3111,44 @@ class _HomeScreenState extends State<HomeScreen>
         presenceTags: _dynamicPresenceTags(category).toList(growable: false),
         isDynamic: true,
       );
+      allowedEventSignals.add(_normalizeTag(category.slug));
+      for (final tag in category.tags) {
+        final norm = _normalizeTag(tag);
+        if (norm.isNotEmpty) allowedEventSignals.add(norm);
+      }
       allowedEventSignals.addAll(_strictDynamicCategorySignals(chip));
+    }
+
+    void addChipSignals(_CategoryChipData chip) {
+      if (_isTipsCategorySlug(chip.slug) ||
+          _isTipsCategorySlug(chip.effectiveSelectionSlug) ||
+          _isWeekdayCategorySlug(chip.slug) ||
+          _isWeekdayCategorySlug(chip.effectiveSelectionSlug)) {
+        return;
+      }
+      final normSlug = _normalizeTag(chip.slug);
+      if (normSlug.isNotEmpty) allowedEventSignals.add(normSlug);
+      final normSelection = _normalizeTag(chip.effectiveSelectionSlug);
+      if (normSelection.isNotEmpty) allowedEventSignals.add(normSelection);
+      for (final tag in chip.matchTags) {
+        final norm = _normalizeTag(tag);
+        if (norm.isNotEmpty) allowedEventSignals.add(norm);
+      }
+      allowedEventSignals.addAll(_strictDynamicCategorySignals(chip));
+    }
+
+    // Include all active template-driven dynamic categories
+    for (final chip in _buildLoadedTemplateDynamicCategories(language)) {
+      addChipSignals(chip);
+    }
+
+    // Include all active scheduled dynamic categories
+    for (final chip in _buildDynamicCategories(
+      now,
+      language,
+      templatesLoading: _templatesLoading,
+    )) {
+      addChipSignals(chip);
     }
 
     for (final category in _dynamicPreviewCategoryService.categoriesForDate(
@@ -3021,57 +3156,20 @@ class _HomeScreenState extends State<HomeScreen>
       language: language,
       selectedRegionId: _selectedRegionId,
     )) {
-      if (category.type == DynamicCategoryType.weekdaySpecial) {
+      if (category.type == DynamicCategoryType.weekdaySpecial ||
+          _isWeekdayCategorySlug(category.slug)) {
         continue;
       }
       addDynamicCategorySignals(category);
     }
     if (_isBonaluSharedVisibleForPoliticalFeed(now)) {
-      const bonaluCategory = DynamicCategory(
-        id: 'bonalu',
-        slug: 'bonalu',
-        label: 'Bonalu',
-        type: DynamicCategoryType.festival,
-        scope: DynamicEventScope.bothTeluguStates,
-        labelsByLanguage: <String, String>{
-          'telugu': 'బోనాలు',
-          'english': 'Bonalu',
-          'hindi': 'बोनालु',
-          'tamil': 'போனாலு',
-          'kannada': 'ಬೋನಾಲು',
-          'malayalam': 'ബോണാലു',
-          'marathi': 'बोनालू',
-          'gujarati': 'બોનાલુ',
-          'bengali': 'বোনালু',
-          'punjabi': 'ਬੋਨਾਲੂ',
-          'odia': 'ବୋନାଲୁ',
-          'assamese': 'বোনালো',
-          'konkani': 'बोनालू',
-          'nepali': 'बोनालु',
-          'meitei': 'বোনালু',
-          'mizo': 'Bonalu',
-          'kashmiri': 'بونالوٗ',
-          'ladakhi': 'བོ་ན་ལུ',
-        },
-        tags: <String>[
-          'bonalu',
-          'festival',
-          'devotional',
-          'andhra_pradesh',
-          'telangana',
-          'regional_special',
-        ],
-      );
-      addDynamicCategorySignals(bonaluCategory);
+      final bonalu = _buildBonaluSharedCategory(now);
+      if (bonalu != null) addChipSignals(bonalu);
     }
-    for (final category in _manualEventCategories.where(
-      (item) => item.allowPoliticalProtocol,
-    )) {
+    for (final category in _manualEventCategories) {
       addDynamicCategorySignals(category);
     }
-    for (final category in _permanentCategories.where(
-      (item) => item.allowPoliticalProtocol,
-    )) {
+    for (final category in _permanentCategories) {
       addDynamicCategorySignals(category);
     }
 
@@ -3104,37 +3202,68 @@ class _HomeScreenState extends State<HomeScreen>
 
     void addCategoryId(String raw) {
       final normalized = _normalizeTag(raw);
-      if (normalized.isNotEmpty) {
+      if (normalized.isNotEmpty &&
+          !_isTipsCategorySlug(normalized) &&
+          !_isWeekdayCategorySlug(normalized)) {
         categoryIds.add(normalized);
       }
     }
 
     addCategoryId('today_special');
 
+    // 1. Add all template-driven dynamic categories
+    for (final chip in _buildLoadedTemplateDynamicCategories(language)) {
+      if (_isWeekdayCategorySlug(chip.slug) ||
+          _isWeekdayCategorySlug(chip.effectiveSelectionSlug)) {
+        continue;
+      }
+      addCategoryId(chip.slug);
+      for (final tag in chip.matchTags) {
+        addCategoryId(tag);
+      }
+    }
+
+    // 2. Add all scheduled dynamic categories
+    for (final chip in _buildDynamicCategories(
+      now,
+      language,
+      templatesLoading: _templatesLoading,
+    )) {
+      if (_isWeekdayCategorySlug(chip.slug) ||
+          _isWeekdayCategorySlug(chip.effectiveSelectionSlug)) {
+        continue;
+      }
+      addCategoryId(chip.slug);
+      for (final tag in chip.matchTags) {
+        addCategoryId(tag);
+      }
+    }
+
+    // 3. Add all preview categories for current date
     for (final category in _dynamicPreviewCategoryService.categoriesForDate(
       now,
       language: language,
       selectedRegionId: _selectedRegionId,
     )) {
-      if (category.type == DynamicCategoryType.weekdaySpecial) {
+      if (category.type == DynamicCategoryType.weekdaySpecial ||
+          _isWeekdayCategorySlug(category.slug)) {
         continue;
       }
       addCategoryId(category.slug);
+      for (final tag in category.tags) {
+        addCategoryId(tag);
+      }
     }
 
     if (_isBonaluSharedVisibleForPoliticalFeed(now)) {
       addCategoryId('bonalu');
     }
 
-    for (final category in _manualEventCategories.where(
-      (item) => item.allowPoliticalProtocol,
-    )) {
+    for (final category in _manualEventCategories) {
       addCategoryId(category.slug);
     }
 
-    for (final category in _permanentCategories.where(
-      (item) => item.allowPoliticalProtocol,
-    )) {
+    for (final category in _permanentCategories) {
       addCategoryId(category.slug);
     }
 
@@ -4790,6 +4919,8 @@ class _HomeScreenState extends State<HomeScreen>
           !allowedSlugs.contains(slug) ||
           (slug != _moreCategorySlug &&
               slug != _allCategorySlug &&
+              !slug.startsWith('party_') &&
+              slug != _selectedCategorySlug &&
               !_categoryHasVisiblePosters(chip)) ||
           (slug == _moreCategorySlug &&
               _morePopupCategories(
@@ -4815,10 +4946,10 @@ class _HomeScreenState extends State<HomeScreen>
       addChip(_allCategoryChip());
     }
 
-    addChip(_politicalCategoryChip());
     for (final chip in partyCategories) {
       addChip(chip);
     }
+    addChip(_politicalCategoryChip());
     final selectedMoreSlug = _selectedMoreCategorySlug;
     for (final chip in staticCategories.skip(1)) {
       if (selectedMoreSlug != null &&
@@ -7621,7 +7752,9 @@ class _HomeScreenState extends State<HomeScreen>
   }
 
   bool _categoryHasVisiblePosters(_CategoryChipData category) {
-    if (category.slug == _allCategorySlug) {
+    if (category.slug == _allCategorySlug ||
+        category.slug.startsWith('party_') ||
+        category.slug == _politicalCategorySlug) {
       return true;
     }
     final templates = _publishedCategoryTemplates ?? _remoteApprovedTemplates;
@@ -7692,6 +7825,8 @@ class _HomeScreenState extends State<HomeScreen>
           _templateProjectionCache = null;
           _templateProjectionIdentity = null;
           if (_selectedCategorySlug != _allCategorySlug &&
+              !_selectedCategorySlug.startsWith('party_') &&
+              _selectedCategorySlug != _politicalCategorySlug &&
               !_categoryHasVisiblePosters(
                 _categoryForSlug(
                   _selectedCategorySlug,
@@ -8726,11 +8861,18 @@ class _HomeScreenState extends State<HomeScreen>
     if (!mounted) {
       return;
     }
+    setState(() {
+      _categoryListCache = null;
+      _categoryListIdentity = null;
+      _templateProjectionCache = null;
+      _templateProjectionIdentity = null;
+    });
     final selectedPartyId = _selectedPoliticalPartyId();
-    if (selectedPartyId == null || selectedPartyId.trim().isEmpty) {
-      return;
+    if (selectedPartyId != null && selectedPartyId.trim().isNotEmpty) {
+      _selectCategory('party_$selectedPartyId');
+    } else {
+      _selectCategory(_allCategorySlug);
     }
-    _selectCategory('party_$selectedPartyId');
   }
 
   Future<void> _openMoreCategorySheet() async {
