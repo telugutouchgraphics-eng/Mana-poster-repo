@@ -27,29 +27,78 @@ class _HomeHeader extends StatelessWidget {
     final strings = context.strings;
     final topInset = MediaQuery.of(context).padding.top;
 
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.fromLTRB(
-        10,
-        topInset + (compact ? 4 : 8),
-        10,
-        compact ? 5 : 9,
-      ),
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: <Color>[
-            Color(0xFFD81B60),
-            Color(0xFFFF6F3C),
-            Color(0xFFFFB703),
-          ],
-          stops: <double>[0.0, 0.58, 1.0],
-        ),
-        borderRadius: BorderRadius.vertical(bottom: Radius.circular(16)),
-      ),
-      child: Row(
-        children: <Widget>[
+    return ValueListenableBuilder<HomeHeaderConfig>(
+      valueListenable: HomeHeaderConfigService.instance.configNotifier,
+      builder: (context, config, _) {
+        final bool hasCustomImage =
+            config.enabled && config.imageUrl.trim().isNotEmpty;
+        final bool isCustomVideo = config.enabled &&
+            config.mediaType == 'video' &&
+            config.videoUrl.trim().isNotEmpty;
+
+        return ClipRRect(
+          borderRadius: const BorderRadius.vertical(bottom: Radius.circular(16)),
+          child: Stack(
+            children: <Widget>[
+              // Base background layer (gradient)
+              Positioned.fill(
+                child: Container(
+                  decoration: const BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: <Color>[
+                        Color(0xFFD81B60),
+                        Color(0xFFFF6F3C),
+                        Color(0xFFFFB703),
+                      ],
+                      stops: <double>[0.0, 0.58, 1.0],
+                    ),
+                  ),
+                ),
+              ),
+
+              // Custom uploaded image layer (acts as primary banner or video poster frame)
+              if (hasCustomImage)
+                Positioned.fill(
+                  child: CachedNetworkImage(
+                    imageUrl: config.imageUrl.trim(),
+                    fit: BoxFit.cover,
+                    placeholder: (_, _) => const SizedBox.shrink(),
+                    errorWidget: (_, url, error) {
+                      debugPrint('CachedNetworkImage failed for header: $url, error: $error');
+                      return const SizedBox.shrink();
+                    },
+                  ),
+                ),
+
+              // Animated video loop layer if active
+              if (isCustomVideo)
+                Positioned.fill(
+                  child: _HeaderVideoBackground(videoUrl: config.videoUrl.trim()),
+                ),
+
+              // Contrast scrim overlay if custom artwork is active
+              if (hasCustomImage || isCustomVideo)
+                Positioned.fill(
+                  child: Container(
+                    color: Colors.black.withValues(
+                      alpha: config.overlayOpacity.clamp(0.0, 0.6),
+                    ),
+                  ),
+                ),
+
+              // Foreground content: Search bar and Profile Avatar
+              Container(
+                width: double.infinity,
+                padding: EdgeInsets.fromLTRB(
+                  10,
+                  topInset + (compact ? 4 : 8),
+                  10,
+                  compact ? 5 : 9,
+                ),
+                child: Row(
+                  children: <Widget>[
           Expanded(
             child: GestureDetector(
               behavior: HitTestBehavior.translucent,
@@ -154,6 +203,81 @@ class _HomeHeader extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _HeaderVideoBackground extends StatefulWidget {
+  const _HeaderVideoBackground({required this.videoUrl});
+  final String videoUrl;
+
+  @override
+  State<_HeaderVideoBackground> createState() => _HeaderVideoBackgroundState();
+}
+
+class _HeaderVideoBackgroundState extends State<_HeaderVideoBackground> {
+  VideoPlayerController? _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _initVideo();
+  }
+
+  @override
+  void didUpdateWidget(_HeaderVideoBackground oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.videoUrl != widget.videoUrl) {
+      _controller?.dispose();
+      _controller = null;
+      _initVideo();
+    }
+  }
+
+  void _initVideo() {
+    final url = widget.videoUrl.trim();
+    if (url.isEmpty) return;
+    final controller = VideoPlayerController.networkUrl(Uri.parse(url));
+    _controller = controller;
+    controller.initialize().then((_) {
+      if (mounted && _controller == controller) {
+        controller.setLooping(true);
+        controller.setVolume(0.0);
+        controller.play();
+        setState(() {});
+      }
+    }).catchError((_) {
+      // Graceful fallback to gradient on network or decoder glitch
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final controller = _controller;
+    if (controller == null || !controller.value.isInitialized) {
+      return const SizedBox.shrink();
+    }
+    return SizedBox.expand(
+      child: FittedBox(
+        fit: BoxFit.cover,
+        clipBehavior: Clip.hardEdge,
+        child: SizedBox(
+          width: controller.value.size.width,
+          height: controller.value.size.height,
+          child: VideoPlayer(controller),
+        ),
       ),
     );
   }
