@@ -826,6 +826,14 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // Remote app configuration documents (e.g. /appConfig/homeHeader).
+    // Publicly readable so client apps can render dynamic headers and settings.
+    // Writes are restricted to administrators.
+    match /appConfig/{configId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
     // Public app banners for home/category promotional surfaces.
     match /appBanners/{bannerId} {
       allow read: if resource.data.active == true;

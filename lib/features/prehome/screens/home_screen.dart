@@ -2871,6 +2871,26 @@ class _HomeScreenState extends State<HomeScreen>
       return false;
     }
 
+    // 0. Check Today Special and Weekday Special categories next-day expiration
+    final isTodaySpecial = candidateKeys.contains('today_special');
+    final isWeekdaySpecial = candidateKeys.any((k) => k.startsWith('weekday_'));
+    if (isTodaySpecial || isWeekdaySpecial) {
+      final timeMillis = item.publishAtMillis > 0
+          ? item.publishAtMillis
+          : item.createdAtMillis;
+      if (timeMillis > 0) {
+        final posterIst = IstTimeService.toIst(
+          DateTime.fromMillisecondsSinceEpoch(timeMillis),
+        );
+        final posterDay = DateTime(posterIst.year, posterIst.month, posterIst.day);
+        if (today.isAfter(posterDay)) {
+          return true;
+        }
+      } else {
+        return true;
+      }
+    }
+
     var matchedEventCount = 0;
     var pastEventCount = 0;
 
@@ -2920,7 +2940,25 @@ class _HomeScreenState extends State<HomeScreen>
       }
     }
 
-    return matchedEventCount > 0 && pastEventCount == matchedEventCount;
+    if (matchedEventCount > 0) {
+      return pastEventCount == matchedEventCount;
+    }
+
+    // 3. For remaining regular categories, enforce 7-day rolling retention
+    if (item.imageAssetPath == null) {
+      final timeMillis = item.publishAtMillis > 0
+          ? item.publishAtMillis
+          : item.createdAtMillis;
+      if (timeMillis > 0) {
+        const maxAgeMillis = 7 * 24 * 60 * 60 * 1000;
+        final nowMillis = IstTimeService.nowEpochMillis();
+        if (nowMillis - timeMillis > maxAgeMillis) {
+          return true;
+        }
+      }
+    }
+
+    return false;
   }
 
   bool _matchesTemplate(
@@ -7673,11 +7711,11 @@ class _HomeScreenState extends State<HomeScreen>
       _searchController.text,
       _religionPreference,
       _religionSelectionReady,
+      DateTime.now().year,
+      DateTime.now().month,
+      DateTime.now().day,
       selectedCategory.slug == _allCategorySlug
           ? Object.hash(
-              DateTime.now().year,
-              DateTime.now().month,
-              DateTime.now().day,
               _activeHomeFeedTimeSlot.name,
               _allFeedPersonalizationRevision,
               _allFeedSessionSeed,
@@ -9434,19 +9472,21 @@ class _HomeScreenState extends State<HomeScreen>
                     compact: useCompactLandscapeHome,
                   ),
                 ),
-                _HomePinnedFeedControls(
-                  categories: categories,
-                  activeCategorySlug: activeCategorySlug,
-                  scrollController: _categoryScrollController,
-                  onCategoryTap: _selectCategory,
-                  banners: _homeBanners,
-                  onBannerViewed: _recordHomeBannerView,
-                  showAdFallback: _adFallbackSlotEnabled,
-                  shouldShowAdFallback: _shouldShowHomeBannerAdFallback(
-                    effectiveEntitlement,
+                RepaintBoundary(
+                  child: _HomePinnedFeedControls(
+                    categories: categories,
+                    activeCategorySlug: activeCategorySlug,
+                    scrollController: _categoryScrollController,
+                    onCategoryTap: _selectCategory,
+                    banners: _homeBanners,
+                    onBannerViewed: _recordHomeBannerView,
+                    showAdFallback: _adFallbackSlotEnabled,
+                    shouldShowAdFallback: _shouldShowHomeBannerAdFallback(
+                      effectiveEntitlement,
+                    ),
+                    homeRefreshing: _homeRefreshing,
+                    compact: useCompactLandscapeHome,
                   ),
-                  homeRefreshing: _homeRefreshing,
-                  compact: useCompactLandscapeHome,
                 ),
                 Expanded(
                   child: hidePosterFeed || loadingSelectedCategory

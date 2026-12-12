@@ -3224,17 +3224,33 @@ class ApprovedCreatorTemplateService {
 
       }
 
-      final usesRollingRetention =
+      final isTodaySpecial = category == 'today_special';
+      final isWeekdaySpecial = category.startsWith('weekday_');
+      if (isTodaySpecial || isWeekdaySpecial) {
+        final timeMs = publishAt > 0 ? publishAt : template.createdAtMillis;
+        if (timeMs > 0) {
+          final posterIst = IstTimeService.toIst(
+            DateTime.fromMillisecondsSinceEpoch(timeMs),
+          );
+          final posterDay = DateTime(posterIst.year, posterIst.month, posterIst.day);
+          final today = DateTime(nowDate.year, nowDate.month, nowDate.day);
+          if (today.isAfter(posterDay)) {
+            if (collectDebugCounts) {
+              eventEndedByCategory![category] =
+                  (eventEndedByCategory[category] ?? 0) + 1;
+            }
+            continue;
+          }
+        } else {
+          if (collectDebugCounts) {
+            eventEndedByCategory![category] =
+                (eventEndedByCategory[category] ?? 0) + 1;
+          }
+          continue;
+        }
+      }
 
-          category.isNotEmpty &&
-
-          knownExactDynamicCategoryIds.contains(category);
-
-      final retentionMs = usesRollingRetention
-
-          ? _posterRetentionWindowMillis
-
-          : 365 * 24 * 60 * 60 * 1000;
+      const retentionMs = _posterRetentionWindowMillis;
 
       if (eventEndAt <= 0 && visibleFrom + retentionMs <= now) {
 
@@ -4433,6 +4449,8 @@ class ApprovedCreatorTemplateService {
   Set<String> _knownExactDynamicCategoryIds() {
 
     final output = <String>{
+
+      'today_special',
 
       'weekday_monday_special',
 

@@ -64,6 +64,8 @@ class _HomeHeader extends StatelessWidget {
                   child: CachedNetworkImage(
                     imageUrl: config.imageUrl.trim(),
                     fit: BoxFit.cover,
+                    memCacheWidth: 1080,
+                    memCacheHeight: 240,
                     placeholder: (_, _) => const SizedBox.shrink(),
                     errorWidget: (_, url, error) {
                       debugPrint('CachedNetworkImage failed for header: $url, error: $error');

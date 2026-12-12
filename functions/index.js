@@ -75,6 +75,7 @@ const manualLifetimeWhitelistedEmails = new Set([
   "shaiknaziya973@gmail.com",
   "shaiknaziya71950@gmail.com",
   "snsiva609@gmail.com",
+  "gopibommidi007@gmail.com",
 ]);
 const manualLifetimeWhitelistedPhones = new Set([]);
 const allowedCorsOrigins = parseAllowedOrigins(
@@ -4058,7 +4059,13 @@ async function getTieredPosterImagesForReminderCategory(categoryKey, regionId = 
       const categoryId = String(data.categoryId || "");
       const categoryLabel = String(data.categoryLabel || "");
       const imageUrl = String(data.imageUrl || "").trim();
-      if (!imageUrl || !posterIsCurrentlyVisible(data, nowMillis)) {
+      if (!imageUrl ||
+          !posterIsCurrentlyVisible(data, nowMillis) ||
+          !isGoodNightPosterReleased({
+            ...data,
+            publishAt: toMillis(data.publishAt),
+            createdAt: toMillis(data.createdAt),
+          }, nowMillis)) {
         continue;
       }
       const posterRegionId = normalizeRegionId(data.regionId);
@@ -4490,11 +4497,10 @@ async function sendDailyPersonalizedReminder({
         regionImage = await imageForRegion("andhra_pradesh") || await imageForRegion("telangana") || "";
       }
 
-      // STRICT MISMATCH PREVENTION:
-      // For political or localized events, never send another state's image. Skip if no poster exists.
-      // BUT for universal daily routine greetings (morning, night, tips), never drop the notification!
-      // Send the clean, localized text notification so users always receive their morning greeting.
-      if (!regionImage && categoryKey !== "morning" && categoryKey !== "night" && categoryKey !== "tips") {
+      // A notification is a promise that a poster can be opened. Never send a
+      // text-only reminder when this category has no currently visible poster
+      // for the recipient's region.
+      if (!regionImage) {
         skippedCount++;
         return;
       }
@@ -7615,10 +7621,11 @@ exports.dailyDynamicEventReminder0730 = onSchedule(
           const topicRegion = topic.startsWith("region_") ?
             topic.replace(/^region_/, "") :
             dynamicEventPrimaryRegion(event);
+          // Match the uploaded poster to this exact event. Generic keywords
+          // such as "festival" or "jayanthi" can otherwise select a poster
+          // from a different event and trigger a false notification.
           const imageUrl = await pickImageForReminder(
-              Array.isArray(event.keywords) && event.keywords.length > 0 ?
-                event.keywords :
-                [eventTitle],
+              [event.id, event.slug, eventTitle],
               `${eventTitle}-${dayKey}-${topicRegion}`,
               topicRegion,
           );
